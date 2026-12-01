@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+build/
+.next/
+coverage/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Playwright y Crawlee
+playwright-report/
+test-results/
+storage/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
