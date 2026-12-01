@@ -1,0 +1,37 @@
+name: Historia de usuario
+description: Una funcionalidad vista desde el usuario
+title: "HU: "
+labels: ["historia"]
+body:
+  - type: textarea
+    id: historia
+    attributes:
+      label: Historia
+      description: Como <usuario>, quiero <acción>, para <beneficio>.
+      placeholder: Como persona con presupuesto limitado, quiero ...
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación (Gherkin)
+      render: gherkin
+    validations:
+      required: true
+  - type: input
+    id: reglas
+    attributes:
+      label: Reglas de negocio relacionadas
+      placeholder: BR-01, BR-06
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options: [web, api, scraper, mcp, docs]
+    validations:
+      required: true
+  - type: dropdown
+    id: responsable
+    attributes:
+      label: Responsable propuesto
+      options: [Directora del proyecto, product-owner, ux-designer, architect, frontend-dev, backend-dev, scraper-engineer, qa-tester]

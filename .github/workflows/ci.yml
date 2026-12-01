@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, qa, main]
+  push:
+    branches: [dev, qa, main]
+
+jobs:
+  docs:
+    name: Specs y documentación
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar que existen las specs requeridas
+        run: |
+          for f in outcome architecture business-rules data-model api acceptance-criteria ai-log; do
+            test -s "docs/specs/$f.md" || { echo "Falta docs/specs/$f.md"; exit 1; }
+          done
+      - name: Revisar formato de Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: "**/*.md"
+
+  apps:
+    name: Lint, pruebas y build
+    runs-on: ubuntu-latest
+    needs: docs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Detectar paquetes
+        id: detect
+        run: |
+          if ls apps/*/package.json packages/*/package.json >/dev/null 2>&1; then
+            echo "has_code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_code=false" >> "$GITHUB_OUTPUT"
+            echo "Todavía no hay aplicaciones; se omiten lint, pruebas y build."
+          fi
+      - if: steps.detect.outputs.has_code == 'true'
+        run: npm install
+      - if: steps.detect.outputs.has_code == 'true'
+        run: npm run lint
+      - if: steps.detect.outputs.has_code == 'true'
+        run: npm test
+      - if: steps.detect.outputs.has_code == 'true'
+        run: npm run build

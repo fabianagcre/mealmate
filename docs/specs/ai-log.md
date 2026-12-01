@@ -1,0 +1,60 @@
+# AI Development Log
+
+Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trabajó, con qué objetivo, qué produjo y **qué decidió la directora del proyecto** (la estudiante, que trabaja de forma individual).
+
+| Campo | Contenido |
+|---|---|
+| Fecha | Día de la sesión |
+| Agente / modelo | Rol del agente y modelo usado |
+| Fase | Fase del ciclo (idea, requerimientos, UX/UI, arquitectura, desarrollo, review, testing, deploy, feedback) |
+| Objetivo | Qué se le pidió |
+| Resultado | Qué produjo |
+| Decisión humana | Qué se aceptó, cambió o rechazó |
+| Evidencia | Commits, PRs, issues o archivos |
+
+---
+
+## 2026-11-27 · Propuesta visual (v1)
+
+- **Agente / modelo:** UX/UI Designer · Claude Opus 5.5 (Claude Design)
+- **Fase:** UX/UI
+- **Objetivo:** diseñar identidad visual y 8 pantallas: landing, acceso, dashboard, configuración, generación, menú, lista de compras y comparador.
+- **Resultado:** identidad con verde bosque, lima y papaya, tipografía Manrope + Inter, platos ilustrados como motivo de marca.
+- **Decisión humana:** **rechazada.** La directora pidió más impacto visual y un estilo "como si lo hubiera hecho un diseñador de Apple en Figma".
+- **Evidencia:** [`docs/design/README.md`](../design/README.md)
+
+## 2026-11-27 · Propuesta visual (v2, estilo Apple)
+
+- **Agente / modelo:** UX/UI Designer · Claude Opus 5.5 (Claude Design)
+- **Fase:** UX/UI
+- **Objetivo:** rehacer la identidad y las pantallas con lenguaje visual de Apple.
+- **Resultado:** tipografía SF Pro, fondos negro, blanco y #F5F5F7, tres colores de señal (verde presupuesto, mandarina nutrición, frambuesa ahorro), anillos de progreso, iconos estilo SF Symbols, tarjetas tipo bento. Pantallas interactivas con datos de demostración.
+- **Decisión humana:** aprobada. El agente cambió el nombre de la marca a "MealMate" en vez de "MEALMATE"; la directora lo mantuvo.
+- **Evidencia:** [`docs/design/README.md`](../design/README.md)
+
+## 2026-12-01 · Diagrama de arquitectura (v1) y outcome
+
+- **Agente / modelo:** Arquitecto y Product Owner · Claude Opus 5.5
+- **Fase:** Arquitectura y requerimientos
+- **Objetivo:** diagrama de arquitectura de alto nivel que incluya el scraping, y el texto de problema y outcome para entregar al profesor.
+- **Resultado:** diagrama de 4 capas (experiencia, servicios, datos, ingesta de precios) y documento de outcome con métricas de éxito.
+- **Decisión humana:** aprobado y enviado al profesor por MS Teams. Las métricas de éxito quedan como metas propuestas.
+- **Evidencia:** [`docs/diagrams/arquitectura-v1-original.png`](../diagrams/arquitectura-v1-original.png), [`outcome.md`](outcome.md)
+
+## 2026-12-01 · Creación del repositorio y specs
+
+- **Agente / modelo:** Arquitecto y Product Owner · Claude Opus 5.5 (Claude Code)
+- **Fase:** Requerimientos, backlog y arquitectura
+- **Objetivo:** crear la estructura del repositorio, las specs, los roles de los agentes, las plantillas de GitHub y el backlog inicial.
+- **Resultado:** monorepo con `apps/` y `packages/`; specs de arquitectura, reglas de negocio, modelo de datos, API y criterios de aceptación; 8 agentes y 2 skills; plantillas de issues y PRs; CI; backlog en GitHub Issues.
+- **Decisión humana:** pendiente de revisión en el PR inicial.
+- **Evidencia:** PR `agent/architect/1-bootstrap-repo`
+
+## 2026-12-01 · Reglas de autoría y estilo de commits
+
+- **Agente / modelo:** Arquitecto · Claude Opus 5.5 (Claude Code)
+- **Fase:** Proceso de desarrollo
+- **Objetivo:** aplicar tres reglas de la directora: títulos de commit claros y profesionales, ella como autora de todos los commits, y un flujo de ramas `dev → qa → main`.
+- **Resultado:** se reescribieron los commits del PR inicial con su autoría y títulos revisados; las reglas quedaron documentadas en `CONTRIBUTING.md`, `AGENTS.md` y la skill `conventional-commit`. La rama `develop` se renombró a `dev` y se creó `qa`. La participación de los agentes se sigue identificando con los trailers `Agent:` y `Co-Authored-By:`.
+- **Decisión humana:** reglas definidas por la directora.
+- **Evidencia:** PR #20
