@@ -7,5 +7,5 @@ config:
   MD041: false        # el primer renglón no tiene que ser título (plantillas)
   MD060: false        # estilo de separadores en tablas
 ignores:
-  - "node_modules/**"
+  - "**/node_modules/**"
   - ".github/pull_request_template.md"
