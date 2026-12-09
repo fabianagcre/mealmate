@@ -1,0 +1,69 @@
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+import { renderRoute } from '../test/render';
+
+describe('pantallas', () => {
+  it('la landing muestra la propuesta de valor', async () => {
+    renderRoute('/');
+    expect(await screen.findByRole('heading', { level: 1, name: /come mejor/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /crear mi plan gratis|empezar|comenzar gratis/i }).length).toBeGreaterThan(0);
+  });
+
+  it('el acceso valida el correo y la contraseña', async () => {
+    const user = userEvent.setup();
+    renderRoute('/acceso');
+    await user.click(await screen.findByRole('button', { name: 'Continuar' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('correo válido');
+    await user.type(screen.getByLabelText('Correo electrónico'), 'maria@correo.com');
+    await user.type(screen.getByLabelText('Contraseña'), 'corta');
+    await user.click(screen.getByRole('button', { name: 'Continuar' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('8 caracteres');
+  });
+
+  it('el dashboard muestra lo que queda del presupuesto', async () => {
+    renderRoute('/app');
+    expect(await screen.findByText('Esta semana te quedan')).toBeInTheDocument();
+    expect(screen.getAllByText('$56.90').length).toBeGreaterThan(0);
+  });
+
+  it('nuevo plan recalcula el costo por persona por día', async () => {
+    const user = userEvent.setup();
+    renderRoute('/app/nuevo-plan');
+    expect(await screen.findByText('$7.14')).toBeInTheDocument(); // $150 / (7 días × 3 personas)
+    await user.click(screen.getByRole('button', { name: 'Más personas' }));
+    expect(screen.getByText('$5.35')).toBeInTheDocument(); // $150 / 28
+  });
+
+  it('nuevo plan avisa cuando el presupuesto es ajustado (BR-03)', async () => {
+    const user = userEvent.setup();
+    renderRoute('/app/nuevo-plan');
+    await user.click(await screen.findByRole('button', { name: '$50' }));
+    expect(screen.getByText(/Ajustado: priorizaremos granos/)).toHaveAttribute('role', 'status');
+  });
+
+  it('el menú cambia de receta al elegir otra comida', async () => {
+    const user = userEvent.setup();
+    renderRoute('/app/menu');
+    expect(await screen.findByRole('heading', { level: 2, name: 'Arroz con pollo' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Cena.*Tortilla de vegetales/ }));
+    expect(screen.getByRole('heading', { level: 2, name: 'Tortilla de vegetales' })).toBeInTheDocument();
+    expect(screen.getByText(/estimada/)).toBeInTheDocument(); // BR-15
+  });
+
+  it('la lista de compras marca productos como comprados', async () => {
+    const user = userEvent.setup();
+    renderRoute('/app/lista');
+    const item = await screen.findByRole('checkbox', { name: /Falda de res/ });
+    expect(item).toHaveAttribute('aria-checked', 'false');
+    await user.click(item);
+    await waitFor(() => expect(screen.getByRole('checkbox', { name: /Falda de res/ })).toHaveAttribute('aria-checked', 'true'));
+  });
+
+  it('el comparador muestra la combinación recomendada y la tabla de precios', async () => {
+    renderRoute('/app/comparador');
+    expect(await screen.findByText('Combinación MealMate')).toBeInTheDocument();
+    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(screen.getAllByText('(más barato)').length).toBe(30);
+  });
+});
