@@ -24,7 +24,7 @@ Proyecto final de **Tópicos Especiales II** (U.T.P. – F.I.S.C., grupo 1GS-241
 | UX/UI | Listo: [propuesta visual](docs/design/README.md) |
 | Arquitectura | Listo (v1): [diagrama](docs/diagrams/arquitectura-v1-original.png) |
 | Backlog | En GitHub Issues |
-| Desarrollo | Pendiente |
+| Desarrollo | En curso: frontend con las 8 pantallas sobre datos de demostración |
 | Testing, deploy y feedback | Pendiente |
 
 ## Ramas y ambientes
@@ -66,7 +66,7 @@ Detalle en [`docs/specs/architecture.md`](docs/specs/architecture.md).
 ```text
 mealmate/
 ├── apps/
-│   ├── web/            # Frontend React (pendiente)
+│   ├── web/            # Frontend React
 │   └── api/            # API NestJS (pendiente)
 ├── packages/
 │   ├── scraper/        # Workers de scraping por supermercado (pendiente)
