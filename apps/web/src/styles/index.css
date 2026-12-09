@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens del sistema visual de MealMate (docs/design/README.md).
+ * Cada color de señal tiene un uso fijo: verde = presupuesto y acción,
+ * mandarina = nutrición, frambuesa = ahorro y alertas.
+ */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', Inter, 'Helvetica Neue',
+    Arial, sans-serif;
+
+  --color-mm-green: #30d158;
+  --color-mm-green-ink: #1a7f37;
+  --color-mm-tangerine: #ff9f0a;
+  --color-mm-tangerine-ink: #c26a00;
+  --color-mm-raspberry: #ff375f;
+  --color-mm-raspberry-ink: #c4153c;
+  --color-mm-blue: #0a84ff;
+  --color-mm-link: #0071e3;
+  --color-mm-teal: #40c8e0;
+  --color-mm-purple: #bf5af2;
+
+  --color-ink: #1d1d1f;
+  --color-ink-2: #6e6e73;
+  --color-ink-3: #86868b;
+  --color-ink-dark-2: #a1a1a6;
+  --color-fog: #f5f5f7;
+  --color-fill: #f2f2f5;
+  --color-fill-2: #e9e9ee;
+  --color-line: #e5e5ea;
+  --color-line-2: #d2d2d7;
+  --color-graphite: #1c1c1e;
+  --color-graphite-2: #2c2c2e;
+
+  --radius-control: 10px;
+  --radius-card: 24px;
+  --radius-card-lg: 28px;
+
+  --tracking-tightest: -0.055em;
+  --tracking-display: -0.045em;
+  --tracking-title: -0.03em;
+
+  --animate-spin-slow: spin 2.4s linear infinite;
+  --animate-spin-rev: spin-rev 3s linear infinite;
+  --animate-spin-fast: spin 1.8s linear infinite;
+
+  @keyframes spin-rev {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+  body {
+    @apply bg-fog font-sans text-ink;
+    margin: 0;
+  }
+  button {
+    font-family: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-mm-blue) 60%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-gradient-green {
+    background: linear-gradient(90deg, #30d158, #40c8e0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-hero {
+    background: linear-gradient(90deg, #30d158 0%, #40c8e0 55%, #0a84ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-spin {
+    animation: none !important;
+  }
+}
