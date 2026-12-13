@@ -60,6 +60,7 @@ async function scrapeStore(a: StoreAdapter, maxPages: number) {
   const products: ScrapedProduct[] = [];
   const visited = new Set<string>();
   let pages = 0;
+  let emptySaved = 0;
   await mkdir(join(DATA_DIR, 'html', a.id), { recursive: true });
 
   for (const start of a.start) {
@@ -83,8 +84,9 @@ async function scrapeStore(a: StoreAdapter, maxPages: number) {
           const items = extractItems(text, key, a.isProductUrl);
           products.push(...items.map((it) => toProduct(a.id, start.category, it, now)));
           console.log(`  ✓ ${items.length.toString().padStart(3)} productos · ${url.pathname}${url.search}`);
-          if (!savedSample) {
-            const file = start.url.replace(/^https?:\/\/[^/]+\//, '').replace(/[^a-z0-9]+/gi, '_').slice(0, 60);
+          if (!savedSample || (items.length === 0 && emptySaved < 3)) {
+            if (items.length === 0 && savedSample) emptySaved++;
+            const file = key.replace(/^https?:\/\/[^/]+\//, '').replace(/[^a-z0-9]+/gi, '_').slice(0, 60);
             await writeFile(join(DATA_DIR, 'html', a.id, `${file}.html`), text);
             savedSample = true;
           }

@@ -11,6 +11,12 @@ export interface RawItem {
 
 const PRICE_RE = /(?:B\/\.|\$|USD)\s?\d{1,3}(?:[.,]\d{3})*[.,]\d{2}/g;
 
+function pricesIn(text: string): number[] {
+  return [...text.replace(/\s+/g, ' ').matchAll(PRICE_RE)].map((m) => parsePriceCents(m[0])).filter((p): p is number => p !== null);
+}
+
+const BADGES = /^(oferta|nuevo|agotado|promo(cion)?|descuento|-?\d+ ?%)$/i;
+
 /**
  * Estrategia 1: listados de Magento 2 (Super 99).
  * Cada producto es un `.product-item` con el enlace `.product-item-link`
@@ -25,9 +31,14 @@ function fromMagento($: cheerio.CheerioAPI, base: string): RawItem[] {
     const href = link.attr('href') ?? item.find('a').first().attr('href');
     const finalAmount = item.find('[data-price-type="finalPrice"]').first().attr('data-price-amount');
     const oldAmount = item.find('[data-price-type="oldPrice"]').first().attr('data-price-amount');
-    const price = finalAmount ? Math.round(Number(finalAmount) * 100) : parsePriceCents(item.find('.price').first().text());
+    // Super 99 no usa data-price-amount: el precio va como texto ("Precio/Unidad $1.65").
+    const textPrices = pricesIn(item.find('.product-item-details').text() || item.text());
+    const price = finalAmount
+      ? Math.round(Number(finalAmount) * 100)
+      : (parsePriceCents(item.find('.price').first().text()) ?? (textPrices.length ? Math.min(...textPrices) : null));
     if (!name || !href || !price) return;
-    const regular = oldAmount ? Math.round(Number(oldAmount) * 100) : null;
+    const textMax = textPrices.length ? Math.max(...textPrices) : null;
+    const regular = oldAmount ? Math.round(Number(oldAmount) * 100) : textMax && textMax > price ? textMax : null;
     out.push({ name, url: new URL(href, base).toString(), price_cents: price, regular_price_cents: regular && regular > price ? regular : null });
   });
   return out;
@@ -77,8 +88,7 @@ function fromHeuristic($: cheerio.CheerioAPI, base: string, isProductUrl: (u: UR
     if (seen.has(key)) return;
     let node: cheerio.Cheerio<AnyNode> = $(a);
     for (let depth = 0; depth < 6 && node.length; depth++) {
-      const text = node.text().replace(/\s+/g, ' ');
-      const prices = [...text.matchAll(PRICE_RE)].map((m) => parsePriceCents(m[0])).filter((p): p is number => p !== null);
+      const prices = pricesIn(node.text());
       const productLinks = new Set(
         node
           .find('a[href]')
@@ -95,15 +105,16 @@ function fromHeuristic($: cheerio.CheerioAPI, base: string, isProductUrl: (u: UR
       );
       if (productLinks.size > 1) break; // subimos demasiado: ya es la grilla
       if (prices.length) {
-        const name =
-          $(a).attr('title')?.trim() ||
-          $(a).text().replace(/\s+/g, ' ').trim() ||
-          node.find('img[alt]').first().attr('alt')?.trim() ||
-          node.find('h2, h3, h4, [class*="name"], [class*="nombre"], [class*="title"]').first().text().trim();
-        if (!name || PRICE_RE.test(name)) {
-          PRICE_RE.lastIndex = 0;
-          break;
-        }
+        // El nombre completo (con la presentación) suele estar en el título de la tarjeta,
+        // no en el enlace de la imagen, que a veces solo trae una etiqueta como "OFERTA".
+        const candidates = [
+          node.find('h2, h3, h4, [class*="name"], [class*="nombre"]').first().text(),
+          $(a).attr('title'),
+          $(a).text(),
+          node.find('img[alt]').first().attr('alt'),
+        ].map((s) => (s ?? '').replace(/\s+/g, ' ').trim());
+        const name = candidates.find((s) => s && !BADGES.test(s) && pricesIn(s).length === 0);
+        if (!name) break;
         const current = Math.min(...prices);
         const max = Math.max(...prices);
         seen.set(key, { name, url: key, price_cents: current, regular_price_cents: max > current ? max : null });
@@ -117,6 +128,7 @@ function fromHeuristic($: cheerio.CheerioAPI, base: string, isProductUrl: (u: UR
 
 export function extractItems(html: string, pageUrl: string, isProductUrl: (u: URL) => boolean): RawItem[] {
   const $ = cheerio.load(html);
+  $('style, script, noscript, svg').remove();
   for (const strategy of [() => fromMagento($, pageUrl), () => fromJsonLd($, pageUrl), () => fromHeuristic($, pageUrl, isProductUrl)]) {
     const items = strategy();
     if (items.length) return items;

@@ -22,6 +22,15 @@ export const super99: StoreAdapter = {
   name: 'Super 99',
   origin: 'https://www.super99.com',
   start: [
+    // Primero las subcategorías que usan las recetas; luego las secciones completas.
+    { url: 'https://www.super99.com/despensa/arroz', category: 'Granos' },
+    { url: 'https://www.super99.com/despensa/frijoles-y-otros-granos', category: 'Granos' },
+    { url: 'https://www.super99.com/despensa/pastas', category: 'Granos' },
+    { url: 'https://www.super99.com/despensa/aceites-y-vinagres/aceites', category: 'Despensa' },
+    { url: 'https://www.super99.com/despensa/enlatados-y-conservas/tuna-pescados-y-mariscos-en-conserva', category: 'Despensa' },
+    { url: 'https://www.super99.com/despensa/enlatados-y-conservas/vegetales-en-conserva', category: 'Despensa' },
+    { url: 'https://www.super99.com/despensa/cereales/avenas-y-cremas', category: 'Granos' },
+    { url: 'https://www.super99.com/despensa/azucar-y-endulzantes', category: 'Despensa' },
     { url: 'https://www.super99.com/despensa', category: 'Despensa' },
     { url: 'https://www.super99.com/lacteos-y-huevos', category: 'Lácteos y huevos' },
     { url: 'https://www.super99.com/productos-frescos', category: 'Frescos' },

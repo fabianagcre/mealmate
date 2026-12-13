@@ -55,6 +55,33 @@ describe('extracción', () => {
     expect(items[1]).toMatchObject({ url: 'https://www.super99.com/20011111-arroz-10-lb', price_cents: 649, regular_price_cents: 725 });
   });
 
+  it('lee la estructura real de Super 99 (precio como texto)', () => {
+    const html = `<ol class="product-items widget-product-grid"><li class="product-item"><div class="product-item-info">
+      <a href="https://www.super99.com/20041610-dm-guandu-c-coco-lata-15-oz" class="product-item-photo"><img alt="DM GUANDU C COCO LATA 15 OZ"/>
+      <style>.product-image-container-42690 { width: 180px; }</style></a>
+      <div class="product-item-details"><strong class="product-item-name"><a href="https://www.super99.com/20041610-dm-guandu-c-coco-lata-15-oz" class="product-item-link">DM GUANDU C COCO LATA 15 OZ</a></strong>
+      <span class="unit-measure">Precio/Unidad</span> $1.65 </div></div></li></ol>`;
+    const items = extractItems(html, 'https://www.super99.com/despensa', super99.isProductUrl);
+    expect(items).toEqual([
+      { name: 'DM GUANDU C COCO LATA 15 OZ', url: 'https://www.super99.com/20041610-dm-guandu-c-coco-lata-15-oz', price_cents: 165, regular_price_cents: null },
+    ]);
+  });
+
+  it('lee la estructura real de Riba Smith (nombre en el h3, etiqueta OFERTA en la imagen)', () => {
+    const html = `<div class="grid">
+      <div class="group"><div><a class="block" href="/producto/lentejas-23278"><img alt="LENTEJAS"/></a>
+        <div><p>CAMELLIA</p><a href="/producto/lentejas-23278"><h3>LENTEJAS 1 LBS</h3></a><p>$<!-- -->1.49</p></div></div>
+        <button>Agregar</button></div>
+      <div class="group"><div><a class="block" href="/producto/aceite-girasol-clasico-67241"><span>OFERTA</span><img alt="ACEITE GIRASOL"/></a>
+        <div><a href="/producto/aceite-girasol-clasico-67241"><h3>ACEITE GIRASOL CLASICO 1 LT</h3></a><p>$4.50</p><p>$3.92</p></div></div></div>
+    </div>`;
+    const items = extractItems(html, 'https://www.ribasmith.com/dep_product/despensa-2', ribaSmith.isProductUrl);
+    expect(items.map((i) => [i.name, i.price_cents, i.regular_price_cents])).toEqual([
+      ['LENTEJAS 1 LBS', 149, null],
+      ['ACEITE GIRASOL CLASICO 1 LT', 392, 450],
+    ]);
+  });
+
   it('lee una grilla genérica (Riba Smith)', () => {
     const html = `
       <div class="grid">
