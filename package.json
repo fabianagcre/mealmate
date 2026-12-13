@@ -8,12 +8,16 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev --workspaces --if-present",
+    "dev": "concurrently -k -n api,web -c green,blue \"npm run dev -w @mealmate/api\" \"npm run dev -w @mealmate/web\"",
+    "scrape": "npm run scrape -w @mealmate/scraper --",
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present"
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
   }
 }
