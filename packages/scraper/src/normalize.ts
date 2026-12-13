@@ -68,6 +68,10 @@ export function parseSize(name: string): Size | null {
     if (u) found = { amount: round(Number(m[1]) * u[1]), unit: u[0] };
   }
   if (found) return found;
+  // Frutas, verduras y carnes a granel: "Papa Importada por Kilo", "Ñame por libra".
+  if (/\bpor (kilo|kg|kilogramo)\b/.test(n)) return { amount: 1000, unit: 'g' };
+  if (/\bpor (libra|lb)\b/.test(n)) return { amount: 453.59, unit: 'g' };
+  if (/\bkilo\b/.test(n)) return { amount: 1000, unit: 'g' };
   if (/\bdocena\b/.test(n)) return { amount: 12, unit: 'unit' };
   if (/\bmedia docena\b/.test(n)) return { amount: 6, unit: 'unit' };
   return null;

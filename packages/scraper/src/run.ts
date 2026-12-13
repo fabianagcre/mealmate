@@ -4,6 +4,7 @@
  *   npm run scrape                     # todas las tiendas
  *   npm run scrape -- --store super-99 # una tienda
  *   npm run scrape -- --max-pages 5    # prueba corta
+ *   npm run scrape -- --renormalize    # recalcula presentaciones sin consultar las tiendas
  *
  * Escribe packages/scraper/data/prices.json, que la API lee al arrancar.
  * Guarda además el HTML de la primera página de cada categoría en
@@ -14,7 +15,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { adapters, type StoreAdapter } from './adapters';
 import { extractItems, extractLinks, extractProductPage, pickByKeywords, sitemapLocs, toProduct } from './extract';
-import type { ScrapedProduct } from './normalize';
+import { normalizeText, parseSize, type ScrapedProduct } from './normalize';
 import { checkQuality, dedupe } from './quality';
 import { parseRobots, type Robots } from './robots';
 
@@ -145,7 +146,22 @@ async function scrapeStore(a: StoreAdapter, maxPages: number) {
   return { products: dedupe(products), pages, scrapedAt: now };
 }
 
+/** Recalcula nombre normalizado y presentación sin volver a consultar las tiendas. */
+async function renormalize() {
+  const file = JSON.parse(await readFile(PRICES_FILE, 'utf8')) as PricesFile;
+  let fixed = 0;
+  for (const p of file.products) {
+    const size = parseSize(p.name);
+    if (size && !p.size) fixed++;
+    p.size = size;
+    p.normalized_name = normalizeText(p.name);
+  }
+  await writeFile(PRICES_FILE, JSON.stringify(file, null, 2));
+  console.log(`Presentaciones recalculadas: ${fixed} productos nuevos con presentación.`);
+}
+
 async function main() {
+  if (process.argv.includes('--renormalize')) return renormalize();
   const only = arg('store');
   const maxPages = Number(arg('max-pages') ?? 0) || undefined;
   await mkdir(DATA_DIR, { recursive: true });

@@ -25,6 +25,9 @@ describe('normalizador', () => {
     ['Bebida de almendra 3 x 1 L', { amount: 3000, unit: 'ml' }],
     ['HARINA MAIZ BLANCA 1KG', { amount: 1000, unit: 'g' }],
     ['Huevos blancos docena', { amount: 12, unit: 'unit' }],
+    ['Papa Importada por Kilo', { amount: 1000, unit: 'g' }],
+    ['NAME DIAMANTE KILO', { amount: 1000, unit: 'g' }],
+    ['Ñame Baboso por libra', { amount: 453.59, unit: 'g' }],
   ])('presentación de "%s"', (name, size) => {
     expect(parseSize(name)).toEqual(size);
   });
