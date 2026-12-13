@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ribaSmith, super99 } from './adapters';
-import { extractItems, toProduct } from './extract';
+import { extractItems, extractProductPage, pickByKeywords, sitemapLocs, toProduct } from './extract';
 import { normalizeText, parsePriceCents, parseSize } from './normalize';
 import { checkQuality } from './quality';
 import { parseRobots } from './robots';
@@ -133,5 +133,34 @@ describe('control de calidad (BR-10)', () => {
     const r = checkQuality([{ ...base, price_cents: 900 }], [base]);
     expect(r.quarantined[0]!.previous_price_cents).toBe(400);
     expect(r.accepted[0]!.price_cents).toBe(400);
+  });
+});
+
+describe('sitemap (Super 99)', () => {
+  it('lee índices y URL', () => {
+    const idx = sitemapLocs('<?xml version="1.0"?><sitemapindex><sitemap><loc>https://x/s1.xml</loc></sitemap></sitemapindex>');
+    expect(idx.sitemaps).toEqual(['https://x/s1.xml']);
+    const set = sitemapLocs('<urlset><url><loc>https://www.super99.com/20041610-arroz-10-lb</loc></url></urlset>');
+    expect(set.urls).toEqual(['https://www.super99.com/20041610-arroz-10-lb']);
+  });
+
+  it('elige productos por ingrediente, los de nombre más corto primero', () => {
+    const urls = [
+      'https://www.super99.com/1001-arroz-especial-super-99-10-lb',
+      'https://www.super99.com/1002-arroz-5-lb',
+      'https://www.super99.com/1003-galletas-de-arroz-chocolate',
+      'https://www.super99.com/1004-sal-refinada-1-kg',
+      'https://www.super99.com/1005-salsa-de-tomate',
+    ];
+    expect(pickByKeywords(urls, ['arroz'], 2)).toEqual([urls[1], urls[0]]);
+    expect(pickByKeywords(urls, ['sal-'], 5)).toEqual([urls[3]]);
+  });
+
+  it('lee la página de un producto', () => {
+    const html = `<html><head><meta property="og:title" content="Arroz 5 lb"><meta property="product:price:amount" content="3.49"></head>
+      <body><h1 class="page-title"><span>Arroz Especial 5 lb</span></h1><div class="product-info-main"><span class="price">$3.49</span></div></body></html>`;
+    expect(extractProductPage(html, 'https://www.super99.com/1002-arroz-5-lb')).toEqual({
+      name: 'Arroz Especial 5 lb', url: 'https://www.super99.com/1002-arroz-5-lb', price_cents: 349, regular_price_cents: null,
+    });
   });
 });

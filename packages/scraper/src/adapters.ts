@@ -13,7 +13,20 @@ export interface StoreAdapter {
   isProductUrl: (u: URL) => boolean;
   shouldFollow: (u: URL, from: URL) => boolean;
   maxPages: number;
+  /**
+   * Si la tienda arma sus listados con JavaScript, se usa su sitemap: se toman
+   * las URL de productos cuyo nombre coincide con algún ingrediente de las recetas.
+   */
+  sitemap?: { url: string; keywords: string[]; perKeyword: number };
 }
+
+/** Palabras de los ingredientes del catálogo de la API, tal como aparecen en las URL. */
+export const INGREDIENT_KEYWORDS = [
+  'arroz', 'lenteja', 'frijol', 'poroto', 'garbanzo', 'avena', 'spaghetti', 'pasta', 'coditos', 'harina-de-maiz', 'harina-maiz',
+  'pan-molde', 'pan-blanco', 'pan-integral', 'huevo', 'pollo', 'muslo', 'pechuga', 'carne-molida', 'molida', 'atun', 'tuna', 'leche',
+  'queso', 'aceite', 'cebolla', 'tomate', 'papa', 'platano', 'guineo', 'banano', 'name', 'yuca', 'zanahoria', 'repollo', 'pimenton',
+  'ajo', 'culantro', 'limon', 'sal-', 'azucar', 'pepino', 'maiz', 'guisante', 'arveja', 'espinaca', 'mantequilla',
+];
 
 const FOOD_SECTIONS = /(despensa|lacteos|huevos|carnes|embutidos|frutas|verduras|productos-frescos|panes|panaderia|congelado|refrigerado|granos|maiz|mariscos|pescado)/;
 
@@ -38,6 +51,8 @@ export const super99: StoreAdapter = {
   ],
   // Magento: los productos cuelgan de la raíz y empiezan con su código, p. ej. /20041610-dm-guandu-lata
   isProductUrl: (u) => u.hostname.endsWith('super99.com') && /^\/\d{5,}-[a-z0-9-]+(\.html)?$/.test(u.pathname),
+  // Los listados de Super 99 se cargan con JavaScript; su sitemap (publicado en robots.txt) sí trae los productos.
+  sitemap: { url: 'https://www.super99.com/media/sitemap/sitemap.xml', keywords: INGREDIENT_KEYWORDS, perKeyword: 4 },
   shouldFollow: (u, from) => {
     if (!u.hostname.endsWith('super99.com')) return false;
     if (/^\/(catalog|customer|checkout|index\.php|review|sendfriend)/.test(u.pathname) || u.search.includes('SID=')) return false;
@@ -46,7 +61,7 @@ export const super99: StoreAdapter = {
     const onlyPaging = [...u.searchParams.keys()].every((k) => k === 'p' || k === 'product_list_limit');
     return sameSection && onlyPaging;
   },
-  maxPages: 60,
+  maxPages: 160,
 };
 
 export const ribaSmith: StoreAdapter = {

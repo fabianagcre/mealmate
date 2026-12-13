@@ -13,7 +13,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { adapters, type StoreAdapter } from './adapters';
-import { extractItems, extractLinks, toProduct } from './extract';
+import { extractItems, extractLinks, extractProductPage, pickByKeywords, sitemapLocs, toProduct } from './extract';
 import type { ScrapedProduct } from './normalize';
 import { checkQuality, dedupe } from './quality';
 import { parseRobots, type Robots } from './robots';
@@ -54,8 +54,47 @@ async function loadRobots(a: StoreAdapter): Promise<Robots> {
   }
 }
 
+async function scrapeFromSitemap(a: StoreAdapter, robots: Robots, maxPages: number) {
+  const now = new Date().toISOString();
+  const cfg = a.sitemap!;
+  const urls: string[] = [];
+  const queue = [cfg.url];
+  for (let i = 0; queue.length && i < 12; i++) {
+    const { status, text } = await fetchText(queue.shift()!);
+    if (status !== 200) continue;
+    const locs = sitemapLocs(text);
+    queue.push(...locs.sitemaps);
+    urls.push(...locs.urls.filter((u) => a.isProductUrl(new URL(u))));
+    await sleep(DELAY_MS);
+  }
+  const picked = pickByKeywords(urls, cfg.keywords, cfg.perKeyword).slice(0, maxPages);
+  console.log(`  sitemap: ${urls.length} productos, se consultan ${picked.length} relacionados con las recetas`);
+  const products: ScrapedProduct[] = [];
+  await mkdir(join(DATA_DIR, 'html', a.id), { recursive: true });
+  let pages = 0;
+  for (const u of picked) {
+    const url = new URL(u);
+    if (!robots.allowed(url.pathname)) continue;
+    try {
+      const { status, text } = await fetchText(u);
+      pages++;
+      const item = status === 200 ? extractProductPage(text, u) : null;
+      if (pages === 1) await writeFile(join(DATA_DIR, 'html', a.id, 'producto_ejemplo.html'), text);
+      if (item) {
+        products.push(toProduct(a.id, 'Supermercado', item, now));
+        console.log(`  ✓ ${item.name} · $${(item.price_cents / 100).toFixed(2)}`);
+      } else console.log(`  ✗ ${status} sin precio · ${url.pathname}`);
+    } catch (e) {
+      console.log(`  ✗ error en ${url.pathname}: ${(e as Error).message}`);
+    }
+    await sleep(DELAY_MS);
+  }
+  return { products: dedupe(products), pages, scrapedAt: now };
+}
+
 async function scrapeStore(a: StoreAdapter, maxPages: number) {
   const robots = await loadRobots(a);
+  if (a.sitemap) return scrapeFromSitemap(a, robots, maxPages);
   const now = new Date().toISOString();
   const products: ScrapedProduct[] = [];
   const visited = new Set<string>();
@@ -126,7 +165,7 @@ async function main() {
     }
     console.log(`\n${a.name} (${a.origin})`);
     try {
-      const { products, pages, scrapedAt } = await scrapeStore(a, maxPages ?? a.maxPages);
+      const { products, pages, scrapedAt } = await scrapeStore(a, a.sitemap ? a.maxPages : (maxPages ?? a.maxPages));
       if (products.length === 0) throw new Error('no se encontraron productos; revisa data/html/ y el adaptador');
       const q = checkQuality(products, prevProducts);
       result.products.push(...q.accepted);

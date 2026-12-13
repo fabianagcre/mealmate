@@ -168,3 +168,50 @@ export function toProduct(store: string, category: string, item: RawItem, scrape
     scraped_at: scrapedAt,
   };
 }
+
+/**
+ * Página de un producto (Super 99): nombre del título o de og:title y precio de
+ * los metadatos `product:price:amount`, de JSON-LD o del primer precio visible.
+ */
+export function extractProductPage(html: string, pageUrl: string): RawItem | null {
+  const $ = cheerio.load(html);
+  const ld = fromJsonLd($, pageUrl)[0];
+  if (ld) return { ...ld, url: pageUrl };
+  $('style, script, noscript, svg').remove();
+  const name = ($('h1').first().text() || $('meta[property="og:title"]').attr('content') || '').replace(/\s+/g, ' ').trim();
+  const meta = $('meta[property="product:price:amount"]').attr('content') ?? $('[itemprop="price"]').attr('content');
+  const amount = $('[data-price-type="finalPrice"]').first().attr('data-price-amount');
+  const main = $('.product-info-main, .product-info-price, main').first();
+  const textPrices = pricesIn((main.length ? main : $('body')).text());
+  const price = meta ? Math.round(Number(meta) * 100) : amount ? Math.round(Number(amount) * 100) : textPrices[0] ?? null;
+  if (!name || !price) return null;
+  const old = $('[data-price-type="oldPrice"]').first().attr('data-price-amount');
+  const regular = old ? Math.round(Number(old) * 100) : null;
+  return { name, url: pageUrl, price_cents: price, regular_price_cents: regular && regular > price ? regular : null };
+}
+
+/** URL de un sitemap (o de un índice de sitemaps). */
+export function sitemapLocs(xml: string): { sitemaps: string[]; urls: string[] } {
+  const $ = cheerio.load(xml, { xml: true });
+  return {
+    sitemaps: $('sitemap > loc').toArray().map((e) => $(e).text().trim()),
+    urls: $('url > loc').toArray().map((e) => $(e).text().trim()),
+  };
+}
+
+/** Elige hasta `perKeyword` productos por palabra clave, prefiriendo los nombres más cortos (más genéricos). */
+export function pickByKeywords(urls: string[], keywords: string[], perKeyword: number): string[] {
+  const chosen = new Set<string>();
+  for (const k of keywords) {
+    const re = new RegExp(`(^|-)${k.replace(/-$/, '')}(-|$)`);
+    const slug = (u: string) => new URL(u).pathname.replace(/^\/\d+-/, '').replace(/\.html$/, '');
+    // Primero los que empiezan con el ingrediente ("arroz-5-lb" antes que "galletas-de-arroz"), luego los más cortos.
+    const score = (u: string) => (slug(u).search(re) <= 0 ? 0 : 1000) + u.length;
+    urls
+      .filter((u) => re.test(slug(u)))
+      .sort((a, b) => score(a) - score(b))
+      .slice(0, perKeyword)
+      .forEach((u) => chosen.add(u));
+  }
+  return [...chosen];
+}
