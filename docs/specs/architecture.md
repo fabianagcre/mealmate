@@ -85,7 +85,7 @@ Según los requisitos del curso, toda integración con IA generativa usa **MCP**
 | ADR-07 | Sin Redis ni BullMQ por ahora | La generación dura segundos; basta un proceso en memoria con consulta de progreso. Menos piezas para desplegar. |
 | ADR-08 | Planificador por búsqueda voraz con niveles de variedad | Prueba primero con más variedad y, si no cabe, permite repetir hasta el límite de BR-05. Si aun así no cabe, rechaza el plan: nunca entrega uno sobre el presupuesto (BR-01). Reemplaza a ADR-03 para esta entrega. |
 | ADR-09 | Persistencia local en JSON mientras no esté Prisma | `PlansStore` y el archivo de precios tienen la misma interfaz que tendrán con PostgreSQL (#5). |
-| ADR-10 | Scraping de Super 99 y Riba Smith | Son las dos tiendas con tienda web y precios en el HTML. El Rey no tiene tienda web propia en Panamá y Xtra queda pendiente de evaluar. |
+| ADR-10 | Scraping de Super 99 y Riba Smith | Son las dos tiendas con tienda web y precios en el HTML. En Super 99 los listados se cargan con JavaScript, así que se usa su sitemap y la página de cada producto. El Rey no tiene tienda web propia en Panamá y Xtra queda pendiente de evaluar. |
 
 ## Cambios respecto a la versión original
 

@@ -88,3 +88,15 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Limitación:** desde los entornos del agente no se puede llegar a los sitios de los supermercados (proxy), así que el scraper se prueba con HTML de muestra y la primera corrida real la hace la directora con `npm run scrape`.
 - **Decisión humana:** la directora aprobó recortar el alcance (sin Redis, BullMQ, Sentry, Grafana ni Apple) y priorizar el scraping real.
 - **Evidencia:** rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Primera corrida real del scraper
+
+- **Agente / modelo:** Scraper Engineer · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo y pruebas
+- **Objetivo:** correr el scraper contra las tiendas reales desde la computadora de la directora y corregir lo que fallara.
+- **Resultado:**
+  - Riba Smith: el nombre con la presentación estaba en el `<h3>` de la tarjeta, no en el enlace de la imagen, que a veces traía "OFERTA". Corregido: 40 de 40 productos por página con presentación.
+  - Super 99: el precio venía como texto y los listados de categoría se arman con JavaScript. Se cambió a leer el sitemap de la tienda y la página de cada producto.
+  - El límite de páginas se reparte entre categorías para cubrir lácteos, carnes y verduras.
+- **Decisión humana:** la directora pidió levantar el servidor local en su computadora; se hizo con un lanzador (`iniciar-mealmate.cmd`).
+- **Evidencia:** commits `fix(scraper)` y `feat(scraper)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
