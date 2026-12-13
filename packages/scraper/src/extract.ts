@@ -7,6 +7,16 @@ export interface RawItem {
   url: string;
   price_cents: number;
   regular_price_cents: number | null;
+  image_url?: string | null;
+}
+
+function absolute(src: string | undefined, base: string): string | null {
+  if (!src || src.startsWith('data:')) return null;
+  try {
+    return new URL(src, base).toString();
+  } catch {
+    return null;
+  }
 }
 
 const PRICE_RE = /(?:B\/\.|\$|USD)\s?\d{1,3}(?:[.,]\d{3})*[.,]\d{2}/g;
@@ -39,7 +49,14 @@ function fromMagento($: cheerio.CheerioAPI, base: string): RawItem[] {
     if (!name || !href || !price) return;
     const textMax = textPrices.length ? Math.max(...textPrices) : null;
     const regular = oldAmount ? Math.round(Number(oldAmount) * 100) : textMax && textMax > price ? textMax : null;
-    out.push({ name, url: new URL(href, base).toString(), price_cents: price, regular_price_cents: regular && regular > price ? regular : null });
+    const img = item.find('img.product-image-photo, img').first();
+    out.push({
+      name,
+      url: new URL(href, base).toString(),
+      price_cents: price,
+      regular_price_cents: regular && regular > price ? regular : null,
+      image_url: absolute(img.attr('data-src') ?? img.attr('src'), base),
+    });
   });
   return out;
 }
@@ -56,7 +73,9 @@ function fromJsonLd($: cheerio.CheerioAPI, base: string): RawItem[] {
       const price = offers?.price ?? offers?.lowPrice;
       const cents = price !== undefined ? Math.round(Number(price) * 100) : null;
       const url = typeof o.url === 'string' ? o.url : typeof offers?.url === 'string' ? (offers.url as string) : null;
-      if (cents && url) out.push({ name: o.name, url: new URL(url, base).toString(), price_cents: cents, regular_price_cents: null });
+      const image = Array.isArray(o.image) ? o.image[0] : o.image;
+      if (cents && url)
+        out.push({ name: o.name, url: new URL(url, base).toString(), price_cents: cents, regular_price_cents: null, image_url: absolute(typeof image === 'string' ? image : undefined, base) });
     }
     Object.values(o).forEach(visit);
   };
@@ -117,7 +136,8 @@ function fromHeuristic($: cheerio.CheerioAPI, base: string, isProductUrl: (u: UR
         if (!name) break;
         const current = Math.min(...prices);
         const max = Math.max(...prices);
-        seen.set(key, { name, url: key, price_cents: current, regular_price_cents: max > current ? max : null });
+        const img = node.find('img').first();
+        seen.set(key, { name, url: key, price_cents: current, regular_price_cents: max > current ? max : null, image_url: absolute(img.attr('src'), base) });
         break;
       }
       node = node.parent();
@@ -160,6 +180,7 @@ export function toProduct(store: string, category: string, item: RawItem, scrape
     name: item.name,
     normalized_name: normalizeText(item.name),
     url: item.url,
+    image_url: item.image_url ?? null,
     price_cents: item.price_cents,
     regular_price_cents: item.regular_price_cents,
     on_sale: item.regular_price_cents !== null,
@@ -187,7 +208,8 @@ export function extractProductPage(html: string, pageUrl: string): RawItem | nul
   if (!name || !price) return null;
   const old = $('[data-price-type="oldPrice"]').first().attr('data-price-amount');
   const regular = old ? Math.round(Number(old) * 100) : null;
-  return { name, url: pageUrl, price_cents: price, regular_price_cents: regular && regular > price ? regular : null };
+  const image = absolute($('meta[property="og:image"]').attr('content') ?? $('img.gallery-placeholder__image, .product.media img').first().attr('src'), pageUrl);
+  return { name, url: pageUrl, price_cents: price, regular_price_cents: regular && regular > price ? regular : null, image_url: image };
 }
 
 /** URL de un sitemap (o de un índice de sitemaps). */

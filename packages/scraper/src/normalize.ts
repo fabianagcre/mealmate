@@ -92,6 +92,7 @@ export interface ScrapedProduct {
   name: string;
   normalized_name: string;
   url: string;
+  image_url: string | null;
   price_cents: number;
   regular_price_cents: number | null;
   on_sale: boolean;

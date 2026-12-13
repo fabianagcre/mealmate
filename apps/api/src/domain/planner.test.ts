@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { INGREDIENTS } from './ingredients';
 import { allowedRecipes, generatePlan, validateConfig, type PlanConfig } from './planner';
-import { costFor, isStale, packsFor, PriceIndex, type PricesFile, type ScrapedProduct } from './pricing';
+import { costFor, isStale, packsFor, PriceIndex, productImage, type PricesFile, type ScrapedProduct } from './pricing';
 import { RECIPES } from './recipes';
 import { matchesPhrase, tokens } from './text';
 
@@ -66,6 +66,12 @@ describe('precios', () => {
     expect(packsFor(225, offer)).toBe(0.25);
     expect(costFor(225, offer)).toBe(162);
     expect(costFor(1100, offer)).toBe(810);
+  });
+
+  it('arma la foto del producto con su código', () => {
+    expect(productImage({ store: 'riba-smith', url: 'https://www.ribasmith.com/producto/lentejas-23278', image_url: null })).toBe('https://imgrs.eresmasrs.com/imgrs/23278.jpg');
+    expect(productImage({ store: 'super-99', url: 'https://www.super99.com/20041610-dm-guandu', image_url: null })).toMatch(/\/media\/catalog\/product\/2\/0\/20041610\.png/);
+    expect(productImage({ store: 'super-99', url: 'https://x/y', image_url: 'https://img/1.jpg' })).toBe('https://img/1.jpg');
   });
 
   it('BR-09: marca precios de más de 48 horas', () => {

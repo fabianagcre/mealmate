@@ -7,6 +7,7 @@ export interface ScrapedProduct {
   external_id: string;
   name: string;
   url: string;
+  image_url?: string | null;
   price_cents: number;
   regular_price_cents: number | null;
   on_sale: boolean;
@@ -28,6 +29,7 @@ export interface Offer {
   store: string;
   product_name: string;
   url: string | null;
+  image_url?: string | null;
   pack_amount: number;
   pack_label: string;
   price_cents: number;
@@ -36,6 +38,28 @@ export interface Offer {
   reference: boolean;
   /** Se vende a granel ("por kilo"): se paga el peso que se pide, no un paquete entero. */
   bulk?: boolean;
+}
+
+/**
+ * Foto del producto. Si el scraper no la guardó, se arma con el código del
+ * producto, que es como la nombran las dos tiendas.
+ */
+export function productImage(p: Pick<ScrapedProduct, 'store' | 'url' | 'image_url'>): string | null {
+  if (p.image_url) return p.image_url;
+  try {
+    const path = new URL(p.url).pathname;
+    if (p.store === 'riba-smith') {
+      const id = path.match(/-(\d+)$/)?.[1];
+      return id ? `https://imgrs.eresmasrs.com/imgrs/${id}.jpg` : null;
+    }
+    if (p.store === 'super-99') {
+      const sku = path.match(/^\/(\d{5,})-/)?.[1];
+      return sku ? `https://www.super99.com/media/catalog/product/${sku[0]}/${sku[1]}/${sku}.png?quality=80&fit=bounds&height=180&width=180&canvas=180:180&format=jpeg` : null;
+    }
+  } catch {
+    return null;
+  }
+  return null;
 }
 
 const BULK_RE = /\b(por|precio por) (kilo|kilogramo|kg|libra|lb)\b|\bkilo\b/;
@@ -96,6 +120,7 @@ export class PriceIndex {
           store: p.store,
           product_name: p.name,
           url: p.url,
+          image_url: productImage(p),
           pack_amount: p.size!.amount,
           pack_label: formatAmount(p.size!.amount, ing.unit),
           price_cents: p.price_cents,

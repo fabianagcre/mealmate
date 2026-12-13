@@ -45,6 +45,7 @@ export interface ShoppingItem {
   checked: boolean;
   stale: boolean;
   url: string | null;
+  image_url: string | null;
   reference: boolean;
 }
 
@@ -263,6 +264,7 @@ function build(
       checked: checked.has(id),
       stale: isStale(l.offer.scraped_at),
       url: l.offer.url,
+      image_url: l.offer.image_url ?? null,
       reference: l.offer.reference,
     };
     groups.set(l.offer.store, [...(groups.get(l.offer.store) ?? []), item]);

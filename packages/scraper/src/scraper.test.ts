@@ -66,19 +66,20 @@ describe('extracción', () => {
       <span class="unit-measure">Precio/Unidad</span> $1.65 </div></div></li></ol>`;
     const items = extractItems(html, 'https://www.super99.com/despensa', super99.isProductUrl);
     expect(items).toEqual([
-      { name: 'DM GUANDU C COCO LATA 15 OZ', url: 'https://www.super99.com/20041610-dm-guandu-c-coco-lata-15-oz', price_cents: 165, regular_price_cents: null },
+      { name: 'DM GUANDU C COCO LATA 15 OZ', url: 'https://www.super99.com/20041610-dm-guandu-c-coco-lata-15-oz', price_cents: 165, regular_price_cents: null, image_url: null },
     ]);
   });
 
   it('lee la estructura real de Riba Smith (nombre en el h3, etiqueta OFERTA en la imagen)', () => {
     const html = `<div class="grid">
-      <div class="group"><div><a class="block" href="/producto/lentejas-23278"><img alt="LENTEJAS"/></a>
+      <div class="group"><div><a class="block" href="/producto/lentejas-23278"><img alt="LENTEJAS" src="https://imgrs.eresmasrs.com/imgrs/23278.jpg"/></a>
         <div><p>CAMELLIA</p><a href="/producto/lentejas-23278"><h3>LENTEJAS 1 LBS</h3></a><p>$<!-- -->1.49</p></div></div>
         <button>Agregar</button></div>
       <div class="group"><div><a class="block" href="/producto/aceite-girasol-clasico-67241"><span>OFERTA</span><img alt="ACEITE GIRASOL"/></a>
         <div><a href="/producto/aceite-girasol-clasico-67241"><h3>ACEITE GIRASOL CLASICO 1 LT</h3></a><p>$4.50</p><p>$3.92</p></div></div></div>
     </div>`;
     const items = extractItems(html, 'https://www.ribasmith.com/dep_product/despensa-2', ribaSmith.isProductUrl);
+    expect(items[0]!.image_url).toBe('https://imgrs.eresmasrs.com/imgrs/23278.jpg');
     expect(items.map((i) => [i.name, i.price_cents, i.regular_price_cents])).toEqual([
       ['LENTEJAS 1 LBS', 149, null],
       ['ACEITE GIRASOL CLASICO 1 LT', 392, 450],
@@ -95,8 +96,8 @@ describe('extracción', () => {
       </div>`;
     const items = extractItems(html, 'https://www.ribasmith.com/dep_product/despensa-2', ribaSmith.isProductUrl);
     expect(items).toEqual([
-      { name: 'LENTEJAS 1 LBS', url: 'https://www.ribasmith.com/producto/lentejas-1-lbs-123', price_cents: 149, regular_price_cents: null },
-      { name: 'ARROZ ESPECIAL 2 KG', url: 'https://www.ribasmith.com/producto/arroz-especial-2-kg-456', price_cents: 377, regular_price_cents: 410 },
+      { name: 'LENTEJAS 1 LBS', url: 'https://www.ribasmith.com/producto/lentejas-1-lbs-123', price_cents: 149, regular_price_cents: null, image_url: null },
+      { name: 'ARROZ ESPECIAL 2 KG', url: 'https://www.ribasmith.com/producto/arroz-especial-2-kg-456', price_cents: 377, regular_price_cents: 410, image_url: null },
     ]);
     const p = toProduct('riba-smith', 'Despensa', items[1]!, '2026-12-13T00:00:00Z');
     expect(p).toMatchObject({ external_id: 'arroz-especial-2-kg-456', on_sale: true, size: { amount: 2000, unit: 'g' } });
@@ -160,10 +161,11 @@ describe('sitemap (Super 99)', () => {
   });
 
   it('lee la página de un producto', () => {
-    const html = `<html><head><meta property="og:title" content="Arroz 5 lb"><meta property="product:price:amount" content="3.49"></head>
+    const html = `<html><head><meta property="og:image" content="https://www.super99.com/media/catalog/product/1/0/1002.png"><meta property="og:title" content="Arroz 5 lb"><meta property="product:price:amount" content="3.49"></head>
       <body><h1 class="page-title"><span>Arroz Especial 5 lb</span></h1><div class="product-info-main"><span class="price">$3.49</span></div></body></html>`;
     expect(extractProductPage(html, 'https://www.super99.com/1002-arroz-5-lb')).toEqual({
       name: 'Arroz Especial 5 lb', url: 'https://www.super99.com/1002-arroz-5-lb', price_cents: 349, regular_price_cents: null,
+      image_url: 'https://www.super99.com/media/catalog/product/1/0/1002.png',
     });
   });
 });
