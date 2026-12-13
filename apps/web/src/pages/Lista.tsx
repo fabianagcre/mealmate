@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Icon } from '../components/Icon';
 import { Button, ButtonLink, Card, ErrorState, PageHeader, SegmentedControl, Skeleton } from '../components/ui';
-import { STORE_META } from '../lib/catalog';
-import { getCurrentPlanId } from '../lib/current-plan';
+import { storeMeta } from '../lib/catalog';
+import { PlanGate } from '../components/PlanGate';
 import { money, pct } from '../lib/format';
 import { filterStores, shoppingProgress } from '../lib/shopping';
 import { useShoppingList, useToggleItem } from '../services/queries';
@@ -10,12 +10,15 @@ import type { ShoppingList, StoreId } from '../services/types';
 
 function listAsText(list: ShoppingList): string {
   return list.stores
-    .map((s) => [`${STORE_META[s.store].name} (${money(s.subtotal_cents)})`, ...s.items.map((i) => `- ${i.product_name}, ${i.quantity}`)].join('\n'))
+    .map((s) => [`${storeMeta(s.store).name} (${money(s.subtotal_cents)})`, ...s.items.map((i) => `- ${i.product_name}, ${i.quantity}`)].join('\n'))
     .join('\n\n');
 }
 
 export default function Lista() {
-  const planId = getCurrentPlanId();
+  return <PlanGate>{(planId) => <ListaView planId={planId} />}</PlanGate>;
+}
+
+function ListaView({ planId }: { planId: string }) {
   const { data, isPending, error, refetch } = useShoppingList(planId);
   const toggle = useToggleItem(planId);
   const [filter, setFilter] = useState<StoreId | 'all'>('all');
@@ -41,7 +44,7 @@ export default function Lista() {
   return (
     <>
       <PageHeader
-        eyebrow={`Plan · ${data.stores.length} supermercados`}
+        eyebrow={`Plan · ${data.stores.filter((s) => s.store !== 'referencia').length} supermercados`}
         eyebrowColor="#C4153C"
         title="Lista de compras"
         subtitle="Cada producto, en el supermercado donde sale más barato hoy."
@@ -50,7 +53,7 @@ export default function Lista() {
             label="Filtrar por supermercado"
             value={filter}
             onChange={setFilter}
-            options={[{ value: 'all' as const, label: 'Todos' }, ...data.stores.map((s) => ({ value: s.store, label: STORE_META[s.store].name }))]}
+            options={[{ value: 'all' as const, label: 'Todos' }, ...data.stores.map((s) => ({ value: s.store, label: storeMeta(s.store).name }))]}
           />
         }
       />
@@ -58,7 +61,7 @@ export default function Lista() {
       <div className="flex flex-wrap items-start gap-5">
         <div className="flex min-w-0 flex-[3_1_520px] flex-col gap-5">
           {filterStores(data, filter).map((g) => {
-            const meta = STORE_META[g.store];
+            const meta = storeMeta(g.store);
             return (
               <Card key={g.store} className="overflow-hidden">
                 <div className="flex items-center gap-3 border-b border-fill px-5 py-[18px]">
@@ -67,7 +70,9 @@ export default function Lista() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <h2 className="m-0 text-[19px] font-bold tracking-title">{meta.name}</h2>
-                    <span className="block text-[13px] text-ink-2">{g.items.length} productos</span>
+                    <span className="block text-[13px] text-ink-2">
+                      {g.store === 'referencia' ? 'No encontrados en línea hoy · precio estimado' : `${g.items.length} productos`}
+                    </span>
                   </span>
                   <span className="text-[19px] font-bold tracking-title whitespace-nowrap">{money(g.subtotal_cents)}</span>
                 </div>
@@ -94,6 +99,8 @@ export default function Lista() {
                           <span className="block text-[13px] text-ink-2">
                             {it.quantity} · {it.category}
                             {it.stale && <span className="text-mm-tangerine-ink"> · precio desactualizado</span>}
+                            {it.reference && <span className="text-mm-tangerine-ink"> · precio estimado</span>}
+                            {it.reference && <span className="text-mm-tangerine-ink"> · precio estimado</span>}
                           </span>
                         </span>
                         {it.on_sale && (
@@ -103,6 +110,11 @@ export default function Lista() {
                           {money(it.price_cents)}
                         </span>
                       </button>
+                      {it.url && (
+                        <a href={it.url} target="_blank" rel="noreferrer" className="block px-12 pb-2 text-xs text-mm-link no-underline">
+                          Ver en {meta.name} ›
+                        </a>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -120,14 +132,14 @@ export default function Lista() {
             </div>
             <div aria-hidden="true" className="mt-[22px] flex h-2 gap-0.5 overflow-hidden rounded-full bg-graphite-2">
               {data.stores.map((s) => (
-                <span key={s.store} style={{ width: `${(s.subtotal_cents / data.total_cents) * 100}%`, background: STORE_META[s.store].color }} />
+                <span key={s.store} style={{ width: `${(s.subtotal_cents / data.total_cents) * 100}%`, background: storeMeta(s.store).color }} />
               ))}
             </div>
             <ul className="mt-3.5 mb-0 flex list-none flex-col gap-2.5 p-0">
               {data.stores.map((s) => (
                 <li key={s.store} className="flex items-center gap-2.5 text-[15px]">
-                  <span className="size-2.5 rounded-full" style={{ background: STORE_META[s.store].color }} />
-                  <span className="flex-1">{STORE_META[s.store].name}</span>
+                  <span className="size-2.5 rounded-full" style={{ background: storeMeta(s.store).color }} />
+                  <span className="flex-1">{storeMeta(s.store).name}</span>
                   <span className="font-semibold">{money(s.subtotal_cents)}</span>
                 </li>
               ))}

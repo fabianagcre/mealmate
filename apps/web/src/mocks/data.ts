@@ -74,10 +74,10 @@ const basket: Row[] = [
   ['riba-smith', 'Canela, achiote y especias', '3 frascos', 'Especias', 360],
 ];
 
-const STORE_ORDER: StoreId[] = ['el-rey', 'super-99', 'xtra', 'riba-smith'];
+const STORE_ORDER: Exclude<StoreId, 'referencia'>[] = ['el-rey', 'super-99', 'xtra', 'riba-smith'];
 
 /** Recargo determinista de las otras tiendas sobre el mejor precio. */
-const markup: Record<StoreId, number[]> = {
+const markup: Record<Exclude<StoreId, 'referencia'>, number[]> = {
   'el-rey': [0.04, 0.06, 0.08, 0.03],
   'super-99': [0.05, 0.07, 0.04, 0.09],
   xtra: [0.06, 0.03, 0.09, 0.05],

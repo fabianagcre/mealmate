@@ -6,7 +6,12 @@ export const STORE_META: Record<StoreId, { name: string; initials: string; color
   'super-99': { name: 'Super 99', initials: '99', color: '#0A84FF', note: 'Granos, panadería y despensa' },
   xtra: { name: 'Xtra', initials: 'XT', color: '#C26A00', note: 'Frutas y verduras' },
   'riba-smith': { name: 'Riba Smith', initials: 'RS', color: '#1A7F37', note: 'Especias' },
+  referencia: { name: 'Precio de referencia', initials: '≈', color: '#6E6E73', note: 'Sin precio en línea hoy' },
 };
+
+export function storeMeta(id: string) {
+  return STORE_META[id as StoreId] ?? { name: id, initials: id.slice(0, 2).toUpperCase(), color: '#6E6E73', note: '' };
+}
 
 export const MEAL_META: Record<MealType, { label: string; tone: string }> = {
   breakfast: { label: 'Desayuno', tone: '#C26A00' },

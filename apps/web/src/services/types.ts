@@ -3,14 +3,15 @@
  * Los montos siempre van en centavos (`*_cents`) y en snake_case, igual que la API.
  */
 
-export type StoreId = 'super-99' | 'riba-smith' | 'el-rey' | 'xtra';
+/** Tiendas conocidas; `referencia` agrupa productos sin precio en línea hoy. */
+export type StoreId = 'super-99' | 'riba-smith' | 'el-rey' | 'xtra' | 'referencia';
 export type MealType = 'breakfast' | 'lunch' | 'dinner';
 export type PlanStatus = 'generating' | 'ready' | 'failed';
 
 export interface Store {
   id: StoreId;
   name: string;
-  prices_updated_at: string;
+  prices_updated_at: string | null;
 }
 
 export interface Appliance {
@@ -50,6 +51,8 @@ export interface PlanSummary {
   warnings: string[];
   /** Solo mientras `status` es `generating`. */
   progress?: PlanProgress;
+  /** Solo si `status` es `failed`. */
+  error?: { code: string; message: string; details?: Record<string, unknown> };
 }
 
 export interface PlanProgress {
@@ -108,6 +111,10 @@ export interface ShoppingItem {
   checked: boolean;
   /** BR-09: precio con más de 48 h. */
   stale: boolean;
+  /** Enlace al producto en la tienda. */
+  url?: string | null;
+  /** Sin precio en línea: se usa un precio de referencia. */
+  reference?: boolean;
 }
 
 export interface ShoppingStoreGroup {
@@ -134,9 +141,9 @@ export interface ComparisonItem {
 export interface Comparison {
   budget_cents: number;
   recommended: { total_cents: number; stores: StoreId[] };
-  single_store: { store: StoreId; total_cents: number; complete: boolean }[];
+  single_store: { store: StoreId; total_cents: number; complete: boolean; missing?: number }[];
   items: ComparisonItem[];
-  prices_updated_at: string;
+  prices_updated_at: string | null;
 }
 
 export interface MeSummary {
@@ -150,6 +157,7 @@ export interface MeSummary {
   categories: { label: string; cents: number }[];
   today: { day_index: number; days: number; meals: MenuMeal[] } | null;
   activity: { kind: 'plan' | 'price' | 'list' | 'prefs'; title: string; when: string }[];
+  current_plan_id?: string | null;
 }
 
 export interface ApiErrorBody {

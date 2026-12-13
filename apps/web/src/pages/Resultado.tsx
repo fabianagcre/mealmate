@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Plate } from '../components/Plate';
 import { ButtonLink, Card, ErrorState, PageHeader, Skeleton, Stat } from '../components/ui';
 import { MEAL_META, applianceLabel } from '../lib/catalog';
-import { getCurrentPlanId } from '../lib/current-plan';
+import { PlanGate } from '../components/PlanGate';
 import { dateRange, dayChip, money } from '../lib/format';
 import { useAppliances, useMenu, usePlan } from '../services/queries';
 
@@ -13,7 +13,10 @@ const MACROS = [
 ] as const;
 
 export default function Resultado() {
-  const planId = getCurrentPlanId();
+  return <PlanGate>{(planId) => <ResultadoView planId={planId} />}</PlanGate>;
+}
+
+function ResultadoView({ planId }: { planId: string }) {
   const plan = usePlan(planId);
   const menu = useMenu(planId);
   const { data: appliances = [] } = useAppliances();

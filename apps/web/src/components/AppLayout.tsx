@@ -52,7 +52,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </li>
         ))}
       </ul>
-      {week && (
+      {week && week.budget_cents > 0 && (
         <div className="mt-auto flex items-center gap-3.5 rounded-[18px] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)]">
           <Rings
             size={58}

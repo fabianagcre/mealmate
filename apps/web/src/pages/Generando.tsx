@@ -1,7 +1,9 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Icon } from '../components/Icon';
 import { Rings } from '../components/Ring';
+import { ButtonLink } from '../components/ui';
 import { moneyShort } from '../lib/format';
 import { usePlan } from '../services/queries';
 import type { PlanProgress } from '../services/types';
@@ -18,13 +20,15 @@ export default function Generando() {
   const { planId = '' } = useParams();
   const { data, error } = usePlan(planId);
   const navigate = useNavigate();
+  const qc = useQueryClient();
 
   useEffect(() => {
     if (data?.status === 'ready') {
+      void qc.invalidateQueries({ queryKey: ['me'] });
       const t = setTimeout(() => navigate('/app/menu', { replace: true }), 600);
       return () => clearTimeout(t);
     }
-  }, [data?.status, navigate]);
+  }, [data?.status, navigate, qc]);
 
   const percent = data?.status === 'ready' ? 100 : (data?.progress?.percent ?? 0);
   const current = data?.status === 'ready' ? STEPS.length : STEPS.findIndex((s) => s.id === data?.progress?.step);
@@ -37,11 +41,19 @@ export default function Generando() {
         style={{ background: 'radial-gradient(closest-side, rgba(48,209,88,0.30), rgba(255,159,10,0.12) 55%, rgba(0,0,0,0))' }}
       />
       <div className="relative w-full max-w-[620px] text-center">
-        <Rings size={200} stroke={14} values={[0.41, 0.4, 0.36]} spinning label="Generando tu plan" className="mx-auto" />
+        <Rings size={200} stroke={14} values={[0.41, 0.4, 0.36]} spinning={data?.status !== 'failed'} label="Generando tu plan" className="mx-auto" />
         <h1 className="mt-8 mb-0 text-[clamp(40px,5vw,56px)] leading-[1.02] font-bold tracking-[-0.05em]">
           {data?.status === 'failed' ? 'No pudimos armar tu plan.' : 'Preparando tu semana.'}
         </h1>
-        {data && (
+        {data?.status === 'failed' && (
+          <div className="mt-4 flex flex-col items-center gap-5">
+            <p role="alert" className="m-0 text-[19px] leading-[1.45] text-[#FFB3C1]">
+              {data.error?.message ?? 'Algo salió mal al generar el plan.'}
+            </p>
+            <ButtonLink to="/app/nuevo-plan" size="lg">Ajustar el plan</ButtonLink>
+          </div>
+        )}
+        {data && data.status !== 'failed' && (
           <p className="mt-3 mb-0 text-[19px] leading-[1.45] text-ink-dark-2">
             Comparando precios de hoy y armando {data.meals_count} comidas para {data.people}{' '}
             {data.people === 1 ? 'persona' : 'personas'} con {moneyShort(data.budget_cents)}.
@@ -53,6 +65,8 @@ export default function Generando() {
           </p>
         )}
 
+        {data?.status !== 'failed' && (
+        <>
         <div className="mx-auto mt-8 max-w-[460px]">
           <div
             role="progressbar"
@@ -101,8 +115,10 @@ export default function Generando() {
             );
           })}
         </ol>
-        <Link to="/app/menu" className="mt-7 inline-block text-[17px] text-[#2997FF] no-underline hover:text-[#5AB0FF]">
-          Ver mi menú cuando esté listo ›
+        </>
+        )}
+        <Link to="/app" className="mt-7 inline-block text-[17px] text-[#2997FF] no-underline hover:text-[#5AB0FF]">
+          Volver al resumen ›
         </Link>
       </div>
     </div>

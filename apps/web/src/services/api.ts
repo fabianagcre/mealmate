@@ -16,13 +16,13 @@ import type {
 /**
  * Cliente tipado de la API REST (docs/specs/api.md).
  *
- * Mientras `apps/api` no exista, el frontend usa los datos de `src/mocks/`.
- * Para hablar con la API real: `VITE_API_URL=http://localhost:3000` y
- * `VITE_USE_MOCKS=false`.
+ * Por defecto habla con `apps/api` (en desarrollo, Vite reenvía `/api` al
+ * puerto 3000). Con `VITE_USE_MOCKS=true` usa los datos de `src/mocks/`;
+ * así corren las pruebas.
  */
 
-const BASE = `${import.meta.env.VITE_API_URL ?? 'http://localhost:3000'}/api/v1`;
-export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS !== 'false';
+const BASE = `${import.meta.env.VITE_API_URL ?? ''}/api/v1`;
+export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true';
 
 export class ApiError extends Error {
   constructor(
@@ -67,7 +67,7 @@ const delay = <T>(value: T, ms = 250) => new Promise<T>((r) => setTimeout(() => 
 const STEPS = ['prices', 'filter', 'menu', 'budget', 'shopping'] as const;
 
 const mockApi = {
-  me: () => delay<MeSummary>(mock.meSummary),
+  me: () => delay<MeSummary>({ ...mock.meSummary, current_plan_id: mock.MOCK_PLAN_ID }),
   stores: () => delay<Store[]>(mock.stores),
   appliances: () => delay<Appliance[]>(mock.appliances),
   createPlan: (config: PlanConfig): Promise<PlanCreated> => {
@@ -126,4 +126,4 @@ const httpApi: typeof mockApi = {
 };
 
 export const api = USE_MOCKS ? mockApi : httpApi;
-export const DEMO_PLAN_ID = mock.MOCK_PLAN_ID;
+export const DEMO_PLAN_ID = USE_MOCKS ? mock.MOCK_PLAN_ID : null;

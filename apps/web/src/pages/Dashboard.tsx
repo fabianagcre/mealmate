@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { Icon, IconTile } from '../components/Icon';
 import type { IconName } from '../components/icons';
+import { NoPlan } from '../components/PlanGate';
 import { Plate } from '../components/Plate';
 import { Rings } from '../components/Ring';
 import { ButtonLink, Card, ErrorState, Skeleton } from '../components/ui';
@@ -37,6 +38,7 @@ export default function Dashboard() {
   }
   if (error) return <ErrorState message={error.message} onRetry={() => refetch()} />;
 
+  if (!data.today || data.week.budget_cents === 0) return <NoPlan />;
   const { week, month } = data;
   const left = week.budget_cents - week.spent_cents;
   const firstName = data.user.name.split(' ')[0];
@@ -110,11 +112,11 @@ export default function Dashboard() {
         <Card className="min-w-0 flex-[3_1_460px] p-[26px]">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="m-0 text-[21px] font-bold tracking-title">
-              {data.weekly_spend.length} semanas bajo tu límite
+              {data.weekly_spend.length === 1 ? 'Costo de tu plan' : `Tus últimos ${data.weekly_spend.length} planes`}
             </h2>
             <span className="inline-flex items-center gap-1.5 text-[13px] text-ink-2">
               <span className="w-3.5 border-t-2 border-dashed border-mm-raspberry" />
-              Límite {moneyShort(data.weekly_limit_cents)}
+              Presupuesto {moneyShort(data.weekly_limit_cents)}
             </span>
           </div>
           <div className="relative mt-7 flex h-[220px] items-end gap-[clamp(10px,2.4vw,28px)]" role="img" aria-label="Gasto por semana">
