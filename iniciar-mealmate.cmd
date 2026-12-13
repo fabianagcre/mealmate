@@ -22,8 +22,12 @@ if not exist node_modules (
   )
 )
 echo.
-echo  Abriendo el scraper de precios en otra ventana (Super 99 y Riba Smith)...
-start "MealMate - scraper de precios" cmd /k "npm run scrape -- --max-pages 4"
+if not exist packages\scraper\data\prices.json (
+  echo  Primera vez: consultando precios en otra ventana ^(Super 99 y Riba Smith^)...
+  start "MealMate - scraper de precios" cmd /k "npm run scrape"
+) else (
+  echo  Usando los precios ya descargados. Para actualizarlos abre actualizar-precios.cmd
+)
 echo  Abriendo http://localhost:5173 en tu navegador en unos segundos...
 start "" cmd /c "timeout /t 15 >nul && start http://localhost:5173"
 echo.
