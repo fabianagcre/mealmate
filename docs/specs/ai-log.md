@@ -100,3 +100,13 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
   - El límite de páginas se reparte entre categorías para cubrir lácteos, carnes y verduras.
 - **Decisión humana:** la directora pidió levantar el servidor local en su computadora; se hizo con un lanzador (`iniciar-mealmate.cmd`).
 - **Evidencia:** commits `fix(scraper)` y `feat(scraper)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Logos, fotos de productos, animación y presupuesto a mano
+
+- **Agente / modelo:** Frontend Dev y Scraper Engineer · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (UX)
+- **Objetivo:** pedido de la directora: usar los logos de las tiendas, mostrar la foto de cada producto recomendado, cambiar la animación de "Generando" por una de cocina y permitir escribir el presupuesto.
+- **Resultado:** logos en la lista, el comparador y la landing (la landing solo nombra las tiendas de las que se toman precios); foto de cada producto desde la tienda; olla al fuego con vapor, cuchara, salero e ingredientes que caen, con un ícono por paso; campo de presupuesto editable con validación de BR-02.
+- **Decisión humana:** la directora entregó los logos de Super 99, Riba Smith, El Rey y Xtra.
+- **Evidencia:** commits `feat(web)` y `feat(scraper)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+

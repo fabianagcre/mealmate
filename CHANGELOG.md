@@ -23,6 +23,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - `apps/api`: API NestJS con los endpoints de planes, menú, lista de compras, comparador, recetas, tiendas y resumen.
 - Motor de planificación que respeta BR-01 a BR-07 y BR-11 a BR-14, con 23 recetas semilla y 36 ingredientes.
 - Comandos `npm run dev` (API y web juntas) y `npm run scrape`.
+- Logos de las tiendas, foto de cada producto en la lista, animación de cocina al generar el plan y presupuesto escrito a mano.
 
 ### Cambiado
 
