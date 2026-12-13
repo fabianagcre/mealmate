@@ -27,7 +27,7 @@ Cada regla tiene un identificador para citarla en issues, pruebas y PRs.
 | **BR-09** | Un precio con más de 48 horas de antigüedad se marca como **desactualizado** y se muestra así al usuario. |
 | **BR-10** | Un cambio de precio mayor a 40 % respecto al último precio válido se pone en cuarentena y no se usa hasta revisarlo. |
 | **BR-11** | Las cantidades de la lista de compras se redondean hacia arriba a la presentación que se vende en la tienda (por ejemplo, 1.3 lb de arroz se convierte en el paquete de 2 lb). |
-| **BR-12** | Para cada ingrediente se recomienda el producto con **menor precio por unidad base** entre las tiendas disponibles, considerando solo productos en stock. |
+| **BR-12** | Para cada ingrediente se recomienda el producto con **menor precio por unidad base** entre las tiendas disponibles, considerando solo productos en stock. Al aplicar el redondeo de BR-11 se elige la presentación que da el **menor costo total** para la cantidad necesaria (por ejemplo, para 1 kg de arroz conviene la bolsa de 5 lb aunque la de 10 lb tenga mejor precio por libra). |
 | **BR-13** | El ahorro mostrado es la diferencia entre el total de la combinación recomendada y el total de comprar todo en la tienda más cara que tenga todos los productos. |
 | **BR-14** | El costo por porción es el costo de los ingredientes usados en la receta dividido entre el número de porciones. |
 
