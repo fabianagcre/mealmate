@@ -52,7 +52,7 @@ export const super99: StoreAdapter = {
   // Magento: los productos cuelgan de la raíz y empiezan con su código, p. ej. /20041610-dm-guandu-lata
   isProductUrl: (u) => u.hostname.endsWith('super99.com') && /^\/\d{5,}-[a-z0-9-]+(\.html)?$/.test(u.pathname),
   // Los listados de Super 99 se cargan con JavaScript; su sitemap (publicado en robots.txt) sí trae los productos.
-  sitemap: { url: 'https://www.super99.com/media/sitemap/sitemap.xml', keywords: INGREDIENT_KEYWORDS, perKeyword: 4 },
+  sitemap: { url: 'https://www.super99.com/media/sitemap/sitemap.xml', keywords: INGREDIENT_KEYWORDS, perKeyword: 3 },
   shouldFollow: (u, from) => {
     if (!u.hostname.endsWith('super99.com')) return false;
     if (/^\/(catalog|customer|checkout|index\.php|review|sendfriend)/.test(u.pathname) || u.search.includes('SID=')) return false;
@@ -61,7 +61,7 @@ export const super99: StoreAdapter = {
     const onlyPaging = [...u.searchParams.keys()].every((k) => k === 'p' || k === 'product_list_limit');
     return sameSection && onlyPaging;
   },
-  maxPages: 160,
+  maxPages: 120,
 };
 
 export const ribaSmith: StoreAdapter = {
@@ -84,7 +84,7 @@ export const ribaSmith: StoreAdapter = {
     u.pathname === from.pathname &&
     (u.searchParams.has('page') || u.searchParams.has('idcat') || u.searchParams.has('idgrupo')) &&
     !u.searchParams.has('marca'),
-  maxPages: 60,
+  maxPages: 48,
 };
 
 export const adapters: StoreAdapter[] = [super99, ribaSmith];

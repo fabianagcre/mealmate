@@ -102,10 +102,13 @@ async function scrapeStore(a: StoreAdapter, maxPages: number) {
   let emptySaved = 0;
   await mkdir(join(DATA_DIR, 'html', a.id), { recursive: true });
 
+  // El límite se reparte entre las categorías para que ninguna se quede sin visitar.
+  const perStart = Math.max(1, Math.floor(maxPages / a.start.length));
   for (const start of a.start) {
     const queue: URL[] = [new URL(start.url)];
     let savedSample = false;
-    while (queue.length && pages < maxPages) {
+    const startPages = pages;
+    while (queue.length && pages - startPages < perStart) {
       const url = queue.shift()!;
       const key = url.toString();
       if (visited.has(key)) continue;
