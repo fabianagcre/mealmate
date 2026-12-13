@@ -1,5 +1,5 @@
 import { INGREDIENTS, type Ingredient } from './ingredients';
-import { matchesPhrase, tokens } from './text';
+import { matchesPhrase, normalizeText, tokens } from './text';
 
 /** Producto tal como lo escribe packages/scraper en prices.json. */
 export interface ScrapedProduct {
@@ -34,7 +34,13 @@ export interface Offer {
   on_sale: boolean;
   scraped_at: string | null;
   reference: boolean;
+  /** Se vende a granel ("por kilo"): se paga el peso que se pide, no un paquete entero. */
+  bulk?: boolean;
 }
+
+const BULK_RE = /\b(por|precio por) (kilo|kilogramo|kg|libra|lb)\b|\bkilo\b/;
+/** A granel se pide en cuartos de kilo (o de libra). */
+const BULK_STEP = 0.25;
 
 export function isStale(scrapedAt: string | null, now = Date.now()): boolean {
   return scrapedAt !== null && now - new Date(scrapedAt).getTime() > STALE_MS;
@@ -46,22 +52,24 @@ export function unitPriceOf(o: Offer): number {
 
 /** BR-11: paquetes necesarios, redondeando hacia arriba a la presentación de la tienda. */
 export function packsFor(needed: number, o: Offer): number {
+  if (o.bulk) return Math.max(BULK_STEP, Math.ceil(needed / o.pack_amount / BULK_STEP - 1e-9) * BULK_STEP);
   return Math.max(1, Math.ceil(needed / o.pack_amount - 1e-9));
 }
 
 export function costFor(needed: number, o: Offer): number {
-  return packsFor(needed, o) * o.price_cents;
+  return Math.round(packsFor(needed, o) * o.price_cents);
 }
 
 export function formatAmount(amount: number, unit: Ingredient['unit']): string {
   if (unit === 'unit') return `${Math.round(amount)} ${Math.round(amount) === 1 ? 'unidad' : 'unidades'}`;
-  if (unit === 'ml') return amount >= 1000 ? `${+(amount / 1000).toFixed(1)} L` : `${Math.round(amount)} ml`;
-  if (amount >= 1000) return `${+(amount / 1000).toFixed(1)} kg`;
+  if (unit === 'ml') return amount >= 1000 ? `${+(amount / 1000).toFixed(2)} L` : `${Math.round(amount)} ml`;
+  if (amount >= 1000) return `${+(amount / 1000).toFixed(2)} kg`;
   return `${Math.round(amount)} g`;
 }
 
 function matches(ing: Ingredient, p: ScrapedProduct): boolean {
   if (!p.size || p.size.unit !== ing.unit || p.size.amount <= 0) return false;
+  if (ing.minAmount && p.size.amount < ing.minAmount) return false;
   const t = tokens(p.name);
   if (!ing.match.some((m) => matchesPhrase(t, m))) return false;
   if (ing.exclude?.some((x) => matchesPhrase(t, x))) return false;
@@ -94,6 +102,7 @@ export class PriceIndex {
           on_sale: p.on_sale,
           scraped_at: p.scraped_at,
           reference: false,
+          bulk: BULK_RE.test(normalizeText(p.name)),
         });
         byStore.set(p.store, list);
       }

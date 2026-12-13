@@ -57,7 +57,7 @@ export const RECIPES: RecipeSeed[] = [
   {
     id: 'platano-huevo-queso', name: 'Plátano maduro con huevo y queso', meal: ['breakfast'], prep_minutes: 20, base_servings: 4,
     appliances: ['estufa'], tags: ['cocina-panamena', 'vegetariano', 'sin-gluten', 'para-ninos'], kcal: 450, protein_g: 19, carbs_g: 52, fat_g: 18,
-    ingredients: [['platano', 4], ['huevos', 4], ['queso', 200], ['aceite', 40]],
+    ingredients: [['platano', 1000], ['huevos', 4], ['queso', 200], ['aceite', 40]],
     steps: ['Corta el plátano maduro en tajadas y dóralo.', 'Fríe los huevos.', 'Sirve con queso blanco en lonjas.'],
   },
   {
@@ -94,7 +94,7 @@ export const RECIPES: RecipeSeed[] = [
   {
     id: 'lentejas-arroz-maduro', name: 'Lentejas con arroz y maduro', meal: ['lunch'], prep_minutes: 40, base_servings: 4,
     appliances: ['estufa'], tags: ['cocina-panamena', 'vegetariano', 'sin-gluten', 'sin-lacteos'], kcal: 560, protein_g: 22, carbs_g: 92, fat_g: 9,
-    ingredients: [['lentejas', 400], ['arroz', 300], ['platano', 2], ['cebolla', 100], ['ajo', 10], ['tomate', 150], ['aceite', 30], ['sal', 6]],
+    ingredients: [['lentejas', 400], ['arroz', 300], ['platano', 500], ['cebolla', 100], ['ajo', 10], ['tomate', 150], ['aceite', 30], ['sal', 6]],
     steps: ['Cocina las lentejas con sofrito de cebolla, ajo y tomate durante 30 minutos.', 'Prepara el arroz blanco.', 'Fríe el maduro en tajadas y sirve todo junto.'],
   },
   {
@@ -137,7 +137,7 @@ export const RECIPES: RecipeSeed[] = [
   {
     id: 'ensalada-garbanzos', name: 'Ensalada de garbanzos y atún', meal: ['dinner', 'lunch'], prep_minutes: 15, base_servings: 4,
     appliances: [], tags: ['rapido-entre-semana', 'sin-gluten', 'sin-lacteos', 'alto-en-proteina', 'mediterraneo'], kcal: 450, protein_g: 29, carbs_g: 40, fat_g: 18,
-    ingredients: [['garbanzos', 850], ['atun', 280], ['pepino', 300], ['tomate', 300], ['cebolla', 80], ['limon', 2], ['aceite', 30], ['sal', 4]],
+    ingredients: [['garbanzos', 850], ['atun', 280], ['pepino', 300], ['tomate', 300], ['cebolla', 80], ['limon', 120], ['aceite', 30], ['sal', 4]],
     steps: ['Escurre garbanzos y atún.', 'Pica pepino, tomate y cebolla.', 'Mezcla y adereza con limón, aceite y sal.'],
   },
   {
@@ -155,13 +155,13 @@ export const RECIPES: RecipeSeed[] = [
   {
     id: 'emparedado-atun', name: 'Emparedado de atún con ensalada', meal: ['dinner'], prep_minutes: 10, base_servings: 4,
     appliances: [], tags: ['rapido-entre-semana', 'alto-en-proteina', 'sin-lacteos', 'alto-en-sodio'], kcal: 420, protein_g: 26, carbs_g: 44, fat_g: 14,
-    ingredients: [['pan', 400], ['atun', 280], ['tomate', 200], ['repollo', 200], ['limon', 1], ['sal', 2]],
+    ingredients: [['pan', 400], ['atun', 280], ['tomate', 200], ['repollo', 200], ['limon', 60], ['sal', 2]],
     steps: ['Mezcla el atún con limón y sal.', 'Arma los emparedados con tomate.', 'Sirve con ensalada de repollo.'],
   },
   {
     id: 'yuca-huevo-ensalada', name: 'Yuca sancochada con huevo y ensalada', meal: ['dinner'], prep_minutes: 30, base_servings: 4,
     appliances: ['estufa'], tags: ['cocina-panamena', 'vegetariano', 'sin-gluten', 'sin-lacteos'], kcal: 430, protein_g: 15, carbs_g: 66, fat_g: 12,
-    ingredients: [['yuca', 900], ['huevos', 6], ['repollo', 250], ['tomate', 200], ['limon', 2], ['aceite', 20], ['sal', 6]],
+    ingredients: [['yuca', 900], ['huevos', 6], ['repollo', 250], ['tomate', 200], ['limon', 120], ['aceite', 20], ['sal', 6]],
     steps: ['Hierve la yuca con sal hasta que esté suave.', 'Prepara huevos duros o fritos.', 'Sirve con ensalada de repollo y tomate con limón.'],
   },
 ];

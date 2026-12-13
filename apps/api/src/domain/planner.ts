@@ -252,7 +252,11 @@ function build(
       id,
       ingredient: l.ing.name,
       product_name: l.offer.product_name,
-      quantity: l.packs > 1 ? `${l.packs} × ${l.offer.pack_label}` : l.offer.pack_label,
+      quantity: l.offer.bulk
+        ? formatAmount(l.packs * l.offer.pack_amount, l.ing.unit)
+        : l.packs > 1
+          ? `${l.packs} × ${l.offer.pack_label}`
+          : l.offer.pack_label,
       category: l.ing.category,
       price_cents: l.cost,
       on_sale: l.offer.on_sale,

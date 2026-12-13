@@ -61,6 +61,13 @@ describe('precios', () => {
     expect(costFor(453.592, offer)).toBe(100);
   });
 
+  it('a granel cobra el peso pedido, redondeado al cuarto de kilo', () => {
+    const offer = { store: 's', product_name: 'Pimentón por kilo', url: null, pack_amount: 1000, pack_label: '1 kg', price_cents: 648, on_sale: false, scraped_at: NOW, reference: false, bulk: true };
+    expect(packsFor(225, offer)).toBe(0.25);
+    expect(costFor(225, offer)).toBe(162);
+    expect(costFor(1100, offer)).toBe(810);
+  });
+
   it('BR-09: marca precios de más de 48 horas', () => {
     expect(isStale(new Date(Date.now() - 49 * 3600e3).toISOString())).toBe(true);
     expect(isStale(new Date(Date.now() - 47 * 3600e3).toISOString())).toBe(false);
