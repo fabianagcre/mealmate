@@ -28,6 +28,11 @@ const STORES = [
   { id: 'super-99', name: 'Super 99', logo: '/stores/super-99.png', h: 56 },
   { id: 'riba-smith', name: 'Riba Smith', logo: '/stores/riba-smith.png', h: 44 },
 ];
+/** Tiendas que todavía no tienen scraping: se muestran aparte para no prometer precios que no se consultan. */
+const SOON = [
+  { id: 'el-rey', name: 'El Rey', logo: '/stores/el-rey.png', h: 48 },
+  { id: 'xtra', name: 'Xtra', logo: '/stores/xtra.png', h: 52 },
+];
 
 export default function Landing() {
   return (
@@ -181,7 +186,13 @@ export default function Landing() {
             <img key={s.id} src={s.logo} alt={s.name} style={{ height: s.h }} className="w-auto object-contain" />
           ))}
         </div>
-        <p className="mt-6 mb-0 text-[13px] text-ink-3">Precios referenciales tomados de las tiendas en línea. Más supermercados pronto.</p>
+        <p className="mt-6 mb-0 text-[13px] text-ink-3">Precios referenciales tomados de las tiendas en línea.</p>
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-12 gap-y-5">
+          <span className="rounded-full bg-fill px-3 py-1 text-[13px] font-semibold text-ink-2">Próximamente</span>
+          {SOON.map((s) => (
+            <img key={s.id} src={s.logo} alt={`${s.name} (próximamente)`} style={{ height: s.h }} className="w-auto object-contain opacity-60 grayscale-[35%]" />
+          ))}
+        </div>
       </section>
 
       <section className="bg-black px-6 py-28 text-center text-fog">
