@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildShoppingList, comparison } from '../mocks/data';
 import { dateRange, dayChip, money, moneyShort, pct } from './format';
-import { checkPlanConfig, mealsFor, perPersonPerDay } from './plan-config';
+import { checkPlanConfig, formatBudget, mealsFor, parseBudget, perPersonPerDay } from './plan-config';
 import { filterStores, itemSpread, savingsVsCheapestSingle, savingsVsMostExpensive, shoppingProgress, winsByStore } from './shopping';
 
 describe('formato de montos', () => {
@@ -43,6 +43,16 @@ describe('configuración del plan', () => {
   it('BR-03: marca como limitado si hay menos de $3.00 por persona por día', () => {
     expect(checkPlanConfig({ budget_cents: 6000, days: 7, people: 3 }).limited).toBe(true); // $2.85
     expect(checkPlanConfig({ budget_cents: 6300, days: 7, people: 3 }).limited).toBe(false); // $3.00
+  });
+
+  it('lee el presupuesto escrito a mano', () => {
+    expect(parseBudget('87.50')).toBe(8750);
+    expect(parseBudget('$ 120')).toBe(12000);
+    expect(parseBudget('45,5')).toBe(4550);
+    expect(parseBudget('abc')).toBeNull();
+    expect(parseBudget('10.999')).toBeNull();
+    expect(formatBudget(8750)).toBe('87.50');
+    expect(formatBudget(15000)).toBe('150');
   });
 
   it('BR-04: tres comidas por día', () => {

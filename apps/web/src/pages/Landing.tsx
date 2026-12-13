@@ -20,12 +20,14 @@ const STEPS: { title: string; text: string; bg: string; icon: IconName }[] = [
 
 const SPEND = [62, 78, 55, 84, 70, 66, 58];
 const COMPARE = [
-  { store: 'El Rey', total: '$132.40', w: '82%', best: true },
-  { store: 'Super 99', total: '$138.90', w: '86%' },
-  { store: 'Xtra', total: '$141.25', w: '88%' },
-  { store: 'Riba Smith', total: '$150.00', w: '93%' },
+  { store: 'Combinadas', total: '$83.94', w: '70%', best: true },
+  { store: 'Super 99', total: '$101.35', w: '84%' },
+  { store: 'Riba Smith', total: '$100.01', w: '83%' },
 ];
-const STORES = ['Super 99', 'Riba Smith', 'El Rey', 'Xtra'];
+const STORES = [
+  { id: 'super-99', name: 'Super 99', logo: '/stores/super-99.png', h: 56 },
+  { id: 'riba-smith', name: 'Riba Smith', logo: '/stores/riba-smith.png', h: 44 },
+];
 
 export default function Landing() {
   return (
@@ -77,7 +79,7 @@ export default function Landing() {
                   <Rings size={104} stroke={16} values={[0.88, 0.74, 0.6]} label="Anillos del plan" />
                   <div>
                     <div className="text-[13px] text-ink-dark-2">Plan de 7 días</div>
-                    <div className="text-[34px] font-bold tracking-[-0.04em]">$132.40</div>
+                    <div className="text-[34px] font-bold tracking-[-0.04em]">$83.94</div>
                     <div className="text-[13px] font-semibold text-mm-green">de $150 disponibles</div>
                   </div>
                 </div>
@@ -147,19 +149,19 @@ export default function Landing() {
             >
               <p className="m-0 text-[17px] font-semibold text-[#2A0A12]">Ahorro</p>
               <div>
-                <div className="text-[clamp(64px,8vw,96px)] leading-[0.9] font-extrabold tracking-[-0.06em] text-[#1A0408]">$17.60</div>
+                <div className="text-[clamp(64px,8vw,96px)] leading-[0.9] font-extrabold tracking-[-0.06em] text-[#1A0408]">$66.06</div>
                 <p className="mt-2.5 mb-0 text-[17px] leading-[1.45] text-[#2A0A12]">
-                  menos en este plan de ejemplo, comprando cada producto donde está más barato.
+                  bajo el presupuesto en un plan real de 7 días para 3 personas, comprando cada producto donde está más barato.
                 </p>
               </div>
             </div>
             <div className="min-h-[300px] rounded-[32px] bg-white p-10">
               <p className="m-0 text-[17px] font-semibold text-mm-blue">Comparador</p>
-              <h3 className="mt-2 mb-5 text-[32px] leading-[1.05] font-bold tracking-[-0.04em]">La misma compra, cuatro precios.</h3>
+              <h3 className="mt-2 mb-5 text-[32px] leading-[1.05] font-bold tracking-[-0.04em]">La misma compra, tienda por tienda.</h3>
               <div className="flex flex-col gap-3">
                 {COMPARE.map((c) => (
                   <div key={c.store} className="flex items-center gap-3 text-[15px]">
-                    <span className="w-[90px] flex-none">{c.store}</span>
+                    <span className="w-[100px] flex-none">{c.store}</span>
                     <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-fill">
                       <div className="h-full rounded-full" style={{ width: c.w, background: c.best ? '#30D158' : '#C7C7CC' }} />
                     </div>
@@ -174,11 +176,12 @@ export default function Landing() {
 
       <section id="super" className="mx-auto max-w-[1100px] px-6 py-[88px] text-center">
         <p className="m-0 text-[17px] text-ink-2">Precios consultados a diario en</p>
-        <div className="mt-5 flex flex-wrap justify-center gap-x-10 gap-y-3">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-16 gap-y-6">
           {STORES.map((s) => (
-            <span key={s} className="text-[28px] font-bold tracking-[-0.04em] whitespace-nowrap text-ink-3">{s}</span>
+            <img key={s.id} src={s.logo} alt={s.name} style={{ height: s.h }} className="w-auto object-contain" />
           ))}
         </div>
+        <p className="mt-6 mb-0 text-[13px] text-ink-3">Precios referenciales tomados de las tiendas en línea. Más supermercados pronto.</p>
       </section>
 
       <section className="bg-black px-6 py-28 text-center text-fog">

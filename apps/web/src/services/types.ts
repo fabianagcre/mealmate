@@ -113,6 +113,8 @@ export interface ShoppingItem {
   stale: boolean;
   /** Enlace al producto en la tienda. */
   url?: string | null;
+  /** Foto del producto en la tienda. */
+  image_url?: string | null;
   /** Sin precio en línea: se usa un precio de referencia. */
   reference?: boolean;
 }

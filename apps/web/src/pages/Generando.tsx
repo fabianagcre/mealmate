@@ -2,18 +2,19 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Icon } from '../components/Icon';
-import { Rings } from '../components/Ring';
+import { CookingScene } from '../components/CookingScene';
+import type { IconName } from '../components/icons';
 import { ButtonLink } from '../components/ui';
 import { moneyShort } from '../lib/format';
 import { usePlan } from '../services/queries';
 import type { PlanProgress } from '../services/types';
 
-const STEPS: { id: PlanProgress['step']; label: string; detail: string }[] = [
-  { id: 'prices', label: 'Consultando precios', detail: 'Super 99, Riba Smith, El Rey y Xtra' },
-  { id: 'filter', label: 'Filtrando por tus preferencias', detail: 'Restricciones y electrodomésticos' },
-  { id: 'menu', label: 'Armando el menú', detail: 'Balanceando proteína, fibra y variedad' },
-  { id: 'budget', label: 'Ajustando al presupuesto', detail: 'Sin superar tu límite' },
-  { id: 'shopping', label: 'Creando tu lista de compras', detail: 'Agrupada por supermercado' },
+const STEPS: { id: PlanProgress['step']; label: string; detail: string; icon: IconName }[] = [
+  { id: 'prices', label: 'Consultando precios', detail: 'Super 99 y Riba Smith', icon: 'cart' },
+  { id: 'filter', label: 'Filtrando por tus preferencias', detail: 'Restricciones y electrodomésticos', icon: 'ban' },
+  { id: 'menu', label: 'Cocinando el menú', detail: 'Balanceando proteína, fibra y variedad', icon: 'fork' },
+  { id: 'budget', label: 'Condimentando al presupuesto', detail: 'Sin superar tu límite', icon: 'wallet' },
+  { id: 'shopping', label: 'Creando tu lista de compras', detail: 'Agrupada por supermercado', icon: 'checklist' },
 ];
 
 export default function Generando() {
@@ -40,8 +41,8 @@ export default function Generando() {
         className="absolute top-[40%] left-1/2 size-[900px] -translate-x-1/2 -translate-y-1/2 blur-[30px]"
         style={{ background: 'radial-gradient(closest-side, rgba(48,209,88,0.30), rgba(255,159,10,0.12) 55%, rgba(0,0,0,0))' }}
       />
-      <div className="relative w-full max-w-[620px] text-center">
-        <Rings size={200} stroke={14} values={[0.41, 0.4, 0.36]} spinning={data?.status !== 'failed'} label="Generando tu plan" className="mx-auto" />
+      <div className="relative flex w-full max-w-[620px] flex-col items-center text-center">
+        <CookingScene cooking={data?.status !== 'failed'} size={240} />
         <h1 className="mt-8 mb-0 text-[clamp(40px,5vw,56px)] leading-[1.02] font-bold tracking-[-0.05em]">
           {data?.status === 'failed' ? 'No pudimos armar tu plan.' : 'Preparando tu semana.'}
         </h1>
@@ -67,7 +68,7 @@ export default function Generando() {
 
         {data?.status !== 'failed' && (
         <>
-        <div className="mx-auto mt-8 max-w-[460px]">
+        <div className="mx-auto mt-8 w-full max-w-[460px]">
           <div
             role="progressbar"
             aria-label="Progreso de la generación"
@@ -87,7 +88,7 @@ export default function Generando() {
           </div>
         </div>
 
-        <ol className="glass mx-auto mt-9 mb-0 max-w-[460px] list-none rounded-[22px] border border-white/10 bg-[rgba(28,28,30,0.8)] p-2 text-left">
+        <ol className="glass mx-auto mt-9 mb-0 w-full max-w-[460px] list-none rounded-[22px] border border-white/10 bg-[rgba(28,28,30,0.8)] p-2 text-left">
           {STEPS.map((s, i) => {
             const state = i < current ? 'done' : i === current ? 'doing' : 'todo';
             return (
@@ -99,10 +100,14 @@ export default function Generando() {
               >
                 <span
                   aria-hidden="true"
-                  className="flex size-[26px] flex-none items-center justify-center rounded-full"
+                  className={`flex size-[30px] flex-none items-center justify-center rounded-full ${state === 'doing' ? 'animate-pulse' : ''}`}
                   style={{ background: state === 'done' ? '#30D158' : state === 'doing' ? '#FF9F0A' : '#3A3A3C' }}
                 >
-                  {state === 'done' && <Icon name="check" size={14} strokeWidth={3.5} color="#000000" />}
+                  {state === 'done' ? (
+                    <Icon name="check" size={15} strokeWidth={3.5} color="#000000" />
+                  ) : (
+                    <Icon name={s.icon} size={15} strokeWidth={2.4} color={state === 'doing' ? '#000000' : '#A1A1A6'} />
+                  )}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className={`block text-[15px] font-semibold ${state === 'todo' ? 'text-ink-3' : 'text-fog'}`}>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { StoreLogo } from '../components/StoreLogo';
 import { ButtonLink, Card, ErrorState, PageHeader, SegmentedControl, Skeleton } from '../components/ui';
 import { storeMeta } from '../lib/catalog';
 import { PlanGate } from '../components/PlanGate';
@@ -93,10 +94,8 @@ function ComparadorView({ planId }: { planId: string }) {
         {realStores.map((s) => (
           <div key={s} className="rounded-[22px] bg-white p-5">
             <div className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-[9px] text-[13px] font-bold text-white" style={{ background: storeMeta(s).color }}>
-                {storeMeta(s).initials}
-              </span>
-              <span className="text-[17px] font-bold tracking-[-0.02em]">{storeMeta(s).name}</span>
+              <StoreLogo store={s} height={40} />
+              <span className="sr-only">{storeMeta(s).name}</span>
             </div>
             <div className="mt-3.5 text-[13px] text-ink-2">Más barato en</div>
             <div className="text-[28px] font-bold tracking-[-0.04em]">

@@ -4,7 +4,7 @@ import { Icon, IconTile } from '../components/Icon';
 import { Button, Card, Chip, PageHeader, SegmentedControl } from '../components/ui';
 import { APPLIANCE_META, PREFERENCES, RESTRICTIONS } from '../lib/catalog';
 import { money, moneyShort } from '../lib/format';
-import { MAX_PEOPLE, MIN_BUDGET_CENTS, MIN_PEOPLE, checkPlanConfig, clamp, mealsFor } from '../lib/plan-config';
+import { MAX_PEOPLE, MIN_BUDGET_CENTS, MIN_PEOPLE, checkPlanConfig, clamp, formatBudget, mealsFor, parseBudget } from '../lib/plan-config';
 import { setCurrentPlanId } from '../lib/current-plan';
 import { ApiError } from '../services/api';
 import { useAppliances, useCreatePlan } from '../services/queries';
@@ -22,7 +22,16 @@ function todayIso() {
 }
 
 export default function Configurar() {
-  const [budget, setBudget] = useState(15000);
+  const [budget, setBudgetCents] = useState(15000);
+  const [budgetText, setBudgetText] = useState('150');
+  /** Cambia el presupuesto desde los botones y deja el campo con el mismo valor. */
+  const setBudget = (next: number | ((b: number) => number)) => {
+    setBudgetCents((b) => {
+      const v = typeof next === 'function' ? next(b) : next;
+      setBudgetText(formatBudget(v));
+      return v;
+    });
+  };
   const [days, setDays] = useState(7);
   const [people, setPeople] = useState(3);
   const [prefs, setPrefs] = useState(['cocina-panamena', 'rapido-entre-semana']);
@@ -68,23 +77,42 @@ export default function Configurar() {
                   type="button"
                   aria-label="Restar $10"
                   disabled={budget - STEP < MIN_BUDGET_CENTS}
-                  onClick={() => setBudget((b) => Math.max(MIN_BUDGET_CENTS, b - STEP))}
+                  onClick={() => setBudget((b) => Math.max(MIN_BUDGET_CENTS, Math.round((b - STEP) / STEP) * STEP))}
                   className="size-11 cursor-pointer rounded-full border-0 bg-fill text-2xl text-ink disabled:opacity-40"
                 >
                   −
                 </button>
-                <output aria-labelledby="budget-label" aria-live="polite" className="min-w-[170px] text-center text-[56px] leading-none font-bold tracking-tightest sm:text-[64px]">
-                  {moneyShort(budget)}
-                </output>
+                <label className="flex items-baseline justify-center text-[56px] leading-none font-bold tracking-tightest sm:text-[64px]">
+                  <span aria-hidden="true">$</span>
+                  <input
+                    aria-labelledby="budget-label"
+                    aria-describedby="budget-help"
+                    inputMode="decimal"
+                    autoComplete="off"
+                    value={budgetText}
+                    onChange={(e) => {
+                      setBudgetText(e.target.value);
+                      const cents = parseBudget(e.target.value);
+                      if (cents !== null) setBudgetCents(cents);
+                    }}
+                    onBlur={() => setBudgetText(formatBudget(budget))}
+                    onFocus={(e) => e.target.select()}
+                    className="w-[4.2ch] min-w-0 border-0 border-b-2 border-dashed border-line-2 bg-transparent p-0 text-left font-bold tracking-tightest text-ink outline-none focus:border-mm-green"
+                    style={{ width: `${Math.max(2, budgetText.length) + 0.4}ch` }}
+                  />
+                </label>
                 <button
                   type="button"
                   aria-label="Sumar $10"
-                  onClick={() => setBudget((b) => b + STEP)}
+                  onClick={() => setBudget((b) => Math.round((b + STEP) / STEP) * STEP)}
                   className="size-11 cursor-pointer rounded-full border-0 bg-fill text-2xl text-ink"
                 >
                   +
                 </button>
               </div>
+              <p id="budget-help" className="m-0 w-full text-[13px] text-ink-2 sm:order-last">
+                Escribe el monto exacto o usa los botones. Mínimo $10.
+              </p>
               <div className="flex flex-wrap gap-2">
                 {PRESETS.map((v) => (
                   <button
@@ -208,7 +236,7 @@ export default function Configurar() {
           </div>
           <dl className="m-0 flex flex-col gap-3 text-[15px]">
             {[
-              ['Presupuesto', moneyShort(budget)],
+              ['Presupuesto', budget % 100 === 0 ? moneyShort(budget) : money(budget)],
               ['Duración', `${days} días`],
               ['Comidas', `${mealsFor(days)} comidas`],
               ['Electrodomésticos', `${appl.length} seleccionados`],
@@ -241,7 +269,7 @@ export default function Configurar() {
             {create.isPending ? 'Creando…' : 'Generar mi menú'}
             <Icon name="sparkle" size={18} strokeWidth={2.4} />
           </Button>
-          <p className="m-0 text-center text-[13px] text-ink-3">Usamos precios de hoy de 4 supermercados.</p>
+          <p className="m-0 text-center text-[13px] text-ink-3">Usamos los precios de hoy de Super 99 y Riba Smith.</p>
         </aside>
       </div>
     </>

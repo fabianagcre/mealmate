@@ -52,3 +52,16 @@ export function clamp(n: number, min: number, max: number): number {
 export function mealsFor(days: number): number {
   return days * 3;
 }
+
+/** 15000 → "150"; 8750 → "87.50" */
+export function formatBudget(cents: number) {
+  return cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2);
+}
+
+/** "87.5" o "87,50" → 8750; texto inválido → null */
+export function parseBudget(text: string): number | null {
+  const t = text.replace(/[$\s]/g, '').replace(',', '.');
+  if (!/^\d{1,5}(\.\d{0,2})?$/.test(t)) return null;
+  return Math.round(Number(t) * 100);
+}
+

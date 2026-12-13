@@ -35,6 +35,18 @@ describe('pantallas', () => {
     expect(screen.getByText('$5.35')).toBeInTheDocument(); // $150 / 28
   });
 
+  it('nuevo plan acepta un presupuesto escrito a mano', async () => {
+    const user = userEvent.setup();
+    renderRoute('/app/nuevo-plan');
+    const input = await screen.findByLabelText('Presupuesto total');
+    await user.clear(input);
+    await user.type(input, '84');
+    expect(screen.getByText('$4.00')).toBeInTheDocument(); // $84 / (7 días × 3 personas)
+    await user.clear(input);
+    await user.type(input, '8');
+    expect(screen.getByText('El presupuesto mínimo es $10.00.')).toBeInTheDocument(); // BR-02
+  });
+
   it('nuevo plan avisa cuando el presupuesto es ajustado (BR-03)', async () => {
     const user = userEvent.setup();
     renderRoute('/app/nuevo-plan');

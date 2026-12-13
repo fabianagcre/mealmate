@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Icon } from '../components/Icon';
+import { ProductThumb } from '../components/ProductThumb';
+import { StoreLogo } from '../components/StoreLogo';
 import { Button, ButtonLink, Card, ErrorState, PageHeader, SegmentedControl, Skeleton } from '../components/ui';
 import { storeMeta } from '../lib/catalog';
 import { PlanGate } from '../components/PlanGate';
@@ -65,9 +67,7 @@ function ListaView({ planId }: { planId: string }) {
             return (
               <Card key={g.store} className="overflow-hidden">
                 <div className="flex items-center gap-3 border-b border-fill px-5 py-[18px]">
-                  <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-control text-sm font-bold text-white" style={{ background: meta.color }}>
-                    {meta.initials}
-                  </span>
+                  <StoreLogo store={g.store} height={40} />
                   <span className="min-w-0 flex-1">
                     <h2 className="m-0 text-[19px] font-bold tracking-title">{meta.name}</h2>
                     <span className="block text-[13px] text-ink-2">
@@ -94,12 +94,12 @@ function ListaView({ planId }: { planId: string }) {
                         >
                           {it.checked && <Icon name="check" size={13} strokeWidth={3.5} color="#000000" />}
                         </span>
+                        <ProductThumb src={it.image_url} alt={it.product_name} />
                         <span className="min-w-0 flex-1">
                           <span className={`block text-base font-medium ${it.checked ? 'text-ink-3 line-through' : ''}`}>{it.product_name}</span>
                           <span className="block text-[13px] text-ink-2">
                             {it.quantity} · {it.category}
                             {it.stale && <span className="text-mm-tangerine-ink"> · precio desactualizado</span>}
-                            {it.reference && <span className="text-mm-tangerine-ink"> · precio estimado</span>}
                             {it.reference && <span className="text-mm-tangerine-ink"> · precio estimado</span>}
                           </span>
                         </span>
@@ -111,7 +111,7 @@ function ListaView({ planId }: { planId: string }) {
                         </span>
                       </button>
                       {it.url && (
-                        <a href={it.url} target="_blank" rel="noreferrer" className="block px-12 pb-2 text-xs text-mm-link no-underline">
+                        <a href={it.url} target="_blank" rel="noreferrer" className="block pb-2 pl-[118px] text-xs text-mm-link no-underline">
                           Ver en {meta.name} ›
                         </a>
                       )}
