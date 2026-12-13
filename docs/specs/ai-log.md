@@ -73,3 +73,18 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
   - `api.md` documenta ahora las respuestas de menú, lista de compras y progreso, que faltaban.
 - **Decisión humana:** pendiente de revisión en el PR.
 - **Evidencia:** rama `agent/frontend-dev/3-web-scaffold`
+
+## 2026-12-13 · Scraping, API y motor de planificación (#4, #6, #7, #10–#13)
+
+- **Agente / modelo:** Scraper Engineer, Backend Dev y Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo
+- **Objetivo:** obtener precios reales de supermercados de Panamá y terminar el flujo completo para la entrega del 16 de diciembre.
+- **Resultado:**
+  - Evaluación de tiendas: Super 99 (Magento, precios en el HTML) y Riba Smith (precios en el HTML) permiten el scraping según su `robots.txt`. El Rey no tiene tienda web propia en Panamá y Xtra no respondió.
+  - `packages/scraper` con robots.txt, pausa de 2.5 s, tres estrategias de extracción, normalizador y cuarentena (17 pruebas).
+  - `apps/api` con NestJS y un motor de planificación que nunca supera el presupuesto (16 pruebas).
+  - Frontend conectado a la API, con estados de plan fallido, sin plan y precio de referencia.
+  - Flujo completo probado en navegador: crear plan, generar, menú, lista, comparador y presupuesto insuficiente.
+- **Limitación:** desde los entornos del agente no se puede llegar a los sitios de los supermercados (proxy), así que el scraper se prueba con HTML de muestra y la primera corrida real la hace la directora con `npm run scrape`.
+- **Decisión humana:** la directora aprobó recortar el alcance (sin Redis, BullMQ, Sentry, Grafana ni Apple) y priorizar el scraping real.
+- **Evidencia:** rama `agent/backend-dev/10-api-scraper`
