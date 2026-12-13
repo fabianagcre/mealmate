@@ -39,6 +39,8 @@ npm run scrape        # baja los precios de hoy de Super 99 y Riba Smith (unos 5
 npm run dev           # API en http://localhost:3000 y web en http://localhost:5173
 ```
 
+En Windows también puedes hacer doble clic en `iniciar-mealmate.cmd` (instala, consulta precios y levanta todo) y en `actualizar-precios.cmd` para volver a consultar los precios.
+
 Abre <http://localhost:5173>. Sin `npm run scrape` la app funciona igual, pero con precios de referencia marcados como estimados. Para una prueba corta del scraper: `npm run scrape -- --max-pages 4`.
 
 ## Ramas y ambientes
