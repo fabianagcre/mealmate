@@ -109,4 +109,3 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Resultado:** logos en la lista, el comparador y la landing (la landing solo nombra las tiendas de las que se toman precios); foto de cada producto desde la tienda; olla al fuego con vapor, cuchara, salero e ingredientes que caen, con un ícono por paso; campo de presupuesto editable con validación de BR-02.
 - **Decisión humana:** la directora entregó los logos de Super 99, Riba Smith, El Rey y Xtra.
 - **Evidencia:** commits `feat(web)` y `feat(scraper)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
-
