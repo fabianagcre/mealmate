@@ -119,7 +119,7 @@ export default function Landing() {
           <h2 className="mt-0 mb-10 text-center text-[clamp(40px,5vw,64px)] leading-[1.02] font-bold tracking-display">
             Todo lo que tu semana necesita.
           </h2>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-5">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div className="flex min-h-[380px] flex-col justify-between gap-6 rounded-[32px] bg-black p-10 text-fog">
               <div>
                 <p className="m-0 text-[17px] font-semibold text-mm-green">Presupuesto</p>
