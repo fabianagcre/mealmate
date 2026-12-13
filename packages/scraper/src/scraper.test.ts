@@ -1,0 +1,110 @@
+import { describe, expect, it } from 'vitest';
+import { ribaSmith, super99 } from './adapters';
+import { extractItems, toProduct } from './extract';
+import { normalizeText, parsePriceCents, parseSize } from './normalize';
+import { checkQuality } from './quality';
+import { parseRobots } from './robots';
+
+describe('normalizador', () => {
+  it('quita acentos y mayúsculas', () => {
+    expect(normalizeText('ÑAME  Fresco, Libra')).toBe('name fresco, libra');
+  });
+
+  it('lee precios en dólares', () => {
+    expect(parsePriceCents('$2.43')).toBe(243);
+    expect(parsePriceCents('B/. 1,234.50')).toBe(123450);
+    expect(parsePriceCents('gratis')).toBeNull();
+  });
+
+  it.each([
+    ['ARROZ ESPECIAL 5 LBS PELIN 5 LBS', { amount: 2267.96, unit: 'g' }],
+    ['Guandú Del Monte Lata 425g', { amount: 425, unit: 'g' }],
+    ['Melo Huevos Medianos 12 Unidades', { amount: 12, unit: 'unit' }],
+    ['Borges Aceite de Oliva Extra Virgen 1L', { amount: 1000, unit: 'ml' }],
+    ['POROTOS ROJOS 16 OZ', { amount: 453.59, unit: 'g' }],
+    ['Bebida de almendra 3 x 1 L', { amount: 3000, unit: 'ml' }],
+    ['HARINA MAIZ BLANCA 1KG', { amount: 1000, unit: 'g' }],
+    ['Huevos blancos docena', { amount: 12, unit: 'unit' }],
+  ])('presentación de "%s"', (name, size) => {
+    expect(parseSize(name)).toEqual(size);
+  });
+
+  it('devuelve null si no hay presentación', () => {
+    expect(parseSize('Culantro fresco')).toBeNull();
+  });
+});
+
+describe('extracción', () => {
+  it('lee un listado de Magento (Super 99)', () => {
+    const html = `
+      <ol class="products list items product-items">
+        <li class="item product product-item">
+          <a class="product-item-photo" href="https://www.super99.com/20041610-melo-huevos-medianos-12-unidades"></a>
+          <strong class="product-item-name"><a class="product-item-link" href="https://www.super99.com/20041610-melo-huevos-medianos-12-unidades">Melo Huevos Medianos 12 Unidades</a></strong>
+          <span data-price-type="finalPrice" data-price-amount="2.43"><span class="price">$2.43</span></span>
+        </li>
+        <li class="item product product-item">
+          <strong class="product-item-name"><a class="product-item-link" href="/20011111-arroz-10-lb">Arroz 10 lb</a></strong>
+          <span data-price-type="finalPrice" data-price-amount="6.49"></span>
+          <span data-price-type="oldPrice" data-price-amount="7.25"></span>
+        </li>
+      </ol>`;
+    const items = extractItems(html, 'https://www.super99.com/despensa', super99.isProductUrl);
+    expect(items).toHaveLength(2);
+    expect(items[0]).toMatchObject({ name: 'Melo Huevos Medianos 12 Unidades', price_cents: 243, regular_price_cents: null });
+    expect(items[1]).toMatchObject({ url: 'https://www.super99.com/20011111-arroz-10-lb', price_cents: 649, regular_price_cents: 725 });
+  });
+
+  it('lee una grilla genérica (Riba Smith)', () => {
+    const html = `
+      <div class="grid">
+        <div class="card"><a href="/producto/lentejas-1-lbs-123?bodega=114100500"><img alt="LENTEJAS 1 LBS"></a>
+          <a href="/producto/lentejas-1-lbs-123?bodega=114100500">LENTEJAS 1 LBS</a><span>$1.49</span></div>
+        <div class="card"><a href="/producto/arroz-especial-2-kg-456">ARROZ ESPECIAL 2 KG</a>
+          <del>$4.10</del> <b>$3.77</b></div>
+      </div>`;
+    const items = extractItems(html, 'https://www.ribasmith.com/dep_product/despensa-2', ribaSmith.isProductUrl);
+    expect(items).toEqual([
+      { name: 'LENTEJAS 1 LBS', url: 'https://www.ribasmith.com/producto/lentejas-1-lbs-123', price_cents: 149, regular_price_cents: null },
+      { name: 'ARROZ ESPECIAL 2 KG', url: 'https://www.ribasmith.com/producto/arroz-especial-2-kg-456', price_cents: 377, regular_price_cents: 410 },
+    ]);
+    const p = toProduct('riba-smith', 'Despensa', items[1]!, '2026-12-13T00:00:00Z');
+    expect(p).toMatchObject({ external_id: 'arroz-especial-2-kg-456', on_sale: true, size: { amount: 2000, unit: 'g' } });
+  });
+
+  it('solo sigue enlaces permitidos', () => {
+    const from = new URL('https://www.ribasmith.com/dep_product/despensa-2?bodega=114100500');
+    expect(ribaSmith.shouldFollow(new URL('https://www.ribasmith.com/dep_product/despensa-2?bodega=114100500&page=2'), from)).toBe(true);
+    expect(ribaSmith.shouldFollow(new URL('https://www.ribasmith.com/search?q=arroz'), from)).toBe(false);
+    const s = new URL('https://www.super99.com/despensa');
+    expect(super99.shouldFollow(new URL('https://www.super99.com/despensa/granos?p=2'), s)).toBe(true);
+    expect(super99.shouldFollow(new URL('https://www.super99.com/catalogsearch/result/?q=arroz'), s)).toBe(false);
+  });
+});
+
+describe('robots.txt (BR-08)', () => {
+  const robots = parseRobots(
+    'User-agent: *\nDisallow: /search\nDisallow: /catalog\nAllow: /catalog/public\n\nUser-agent: GPTBot\nDisallow: /',
+    'MealMateBot/0.1',
+  );
+  it('respeta Disallow y la regla más específica', () => {
+    expect(robots.allowed('/search?q=x')).toBe(false);
+    expect(robots.allowed('/catalogsearch/result')).toBe(false);
+    expect(robots.allowed('/catalog/public/x')).toBe(true);
+    expect(robots.allowed('/despensa')).toBe(true);
+  });
+});
+
+describe('control de calidad (BR-10)', () => {
+  const base = toProduct('super-99', 'Despensa', { name: 'Arroz 5 lb', url: 'https://www.super99.com/1-arroz', price_cents: 400, regular_price_cents: null }, 'x');
+  it('acepta cambios de hasta 40 %', () => {
+    const r = checkQuality([{ ...base, price_cents: 520 }], [base]);
+    expect(r.quarantined).toHaveLength(0);
+    expect(r.accepted[0]!.price_cents).toBe(520);
+  });
+  it('pone en cuarentena cambios mayores y conserva el precio anterior', () => {
+    const r = checkQuality([{ ...base, price_cents: 900 }], [base]);
+    expect(r.quarantined[0]!.previous_price_cents).toBe(400);
+    expect(r.accepted[0]!.price_cents).toBe(400);
+  });
+});

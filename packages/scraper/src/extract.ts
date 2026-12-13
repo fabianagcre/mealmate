@@ -1,0 +1,158 @@
+import * as cheerio from 'cheerio';
+import type { AnyNode } from 'domhandler';
+import { normalizeText, parsePriceCents, parseSize, type ScrapedProduct } from './normalize';
+
+export interface RawItem {
+  name: string;
+  url: string;
+  price_cents: number;
+  regular_price_cents: number | null;
+}
+
+const PRICE_RE = /(?:B\/\.|\$|USD)\s?\d{1,3}(?:[.,]\d{3})*[.,]\d{2}/g;
+
+/**
+ * Estrategia 1: listados de Magento 2 (Super 99).
+ * Cada producto es un `.product-item` con el enlace `.product-item-link`
+ * y el precio en `data-price-amount`.
+ */
+function fromMagento($: cheerio.CheerioAPI, base: string): RawItem[] {
+  const out: RawItem[] = [];
+  $('.product-item').each((_, el) => {
+    const item = $(el);
+    const link = item.find('a.product-item-link').first();
+    const name = (link.text() || item.find('.product-item-name').text()).trim();
+    const href = link.attr('href') ?? item.find('a').first().attr('href');
+    const finalAmount = item.find('[data-price-type="finalPrice"]').first().attr('data-price-amount');
+    const oldAmount = item.find('[data-price-type="oldPrice"]').first().attr('data-price-amount');
+    const price = finalAmount ? Math.round(Number(finalAmount) * 100) : parsePriceCents(item.find('.price').first().text());
+    if (!name || !href || !price) return;
+    const regular = oldAmount ? Math.round(Number(oldAmount) * 100) : null;
+    out.push({ name, url: new URL(href, base).toString(), price_cents: price, regular_price_cents: regular && regular > price ? regular : null });
+  });
+  return out;
+}
+
+/** Estrategia 2: datos estructurados JSON-LD (`Product` o `ItemList`). */
+function fromJsonLd($: cheerio.CheerioAPI, base: string): RawItem[] {
+  const out: RawItem[] = [];
+  const visit = (node: unknown): void => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) return node.forEach(visit);
+    const o = node as Record<string, unknown>;
+    if (o['@type'] === 'Product' && typeof o.name === 'string') {
+      const offers = (Array.isArray(o.offers) ? o.offers[0] : o.offers) as Record<string, unknown> | undefined;
+      const price = offers?.price ?? offers?.lowPrice;
+      const cents = price !== undefined ? Math.round(Number(price) * 100) : null;
+      const url = typeof o.url === 'string' ? o.url : typeof offers?.url === 'string' ? (offers.url as string) : null;
+      if (cents && url) out.push({ name: o.name, url: new URL(url, base).toString(), price_cents: cents, regular_price_cents: null });
+    }
+    Object.values(o).forEach(visit);
+  };
+  $('script[type="application/ld+json"]').each((_, el) => {
+    try {
+      visit(JSON.parse($(el).text()));
+    } catch {
+      // JSON-LD mal formado: se ignora.
+    }
+  });
+  return out;
+}
+
+/**
+ * Estrategia 3 (genérica, Riba Smith y otras): cada enlace a un producto
+ * se asocia al contenedor más cercano que tenga un precio.
+ */
+function fromHeuristic($: cheerio.CheerioAPI, base: string, isProductUrl: (u: URL) => boolean): RawItem[] {
+  const seen = new Map<string, RawItem>();
+  $('a[href]').each((_, a) => {
+    let url: URL;
+    try {
+      url = new URL($(a).attr('href')!, base);
+    } catch {
+      return;
+    }
+    if (!isProductUrl(url)) return;
+    const key = url.origin + url.pathname;
+    if (seen.has(key)) return;
+    let node: cheerio.Cheerio<AnyNode> = $(a);
+    for (let depth = 0; depth < 6 && node.length; depth++) {
+      const text = node.text().replace(/\s+/g, ' ');
+      const prices = [...text.matchAll(PRICE_RE)].map((m) => parsePriceCents(m[0])).filter((p): p is number => p !== null);
+      const productLinks = new Set(
+        node
+          .find('a[href]')
+          .toArray()
+          .map((x) => {
+            try {
+              const u = new URL($(x).attr('href')!, base);
+              return isProductUrl(u) ? u.pathname : null;
+            } catch {
+              return null;
+            }
+          })
+          .filter(Boolean),
+      );
+      if (productLinks.size > 1) break; // subimos demasiado: ya es la grilla
+      if (prices.length) {
+        const name =
+          $(a).attr('title')?.trim() ||
+          $(a).text().replace(/\s+/g, ' ').trim() ||
+          node.find('img[alt]').first().attr('alt')?.trim() ||
+          node.find('h2, h3, h4, [class*="name"], [class*="nombre"], [class*="title"]').first().text().trim();
+        if (!name || PRICE_RE.test(name)) {
+          PRICE_RE.lastIndex = 0;
+          break;
+        }
+        const current = Math.min(...prices);
+        const max = Math.max(...prices);
+        seen.set(key, { name, url: key, price_cents: current, regular_price_cents: max > current ? max : null });
+        break;
+      }
+      node = node.parent();
+    }
+  });
+  return [...seen.values()];
+}
+
+export function extractItems(html: string, pageUrl: string, isProductUrl: (u: URL) => boolean): RawItem[] {
+  const $ = cheerio.load(html);
+  for (const strategy of [() => fromMagento($, pageUrl), () => fromJsonLd($, pageUrl), () => fromHeuristic($, pageUrl, isProductUrl)]) {
+    const items = strategy();
+    if (items.length) return items;
+  }
+  return [];
+}
+
+/** Enlaces internos de la página, para seguir subcategorías y paginación. */
+export function extractLinks(html: string, pageUrl: string): URL[] {
+  const $ = cheerio.load(html);
+  const out: URL[] = [];
+  $('a[href]').each((_, a) => {
+    try {
+      const u = new URL($(a).attr('href')!, pageUrl);
+      u.hash = '';
+      out.push(u);
+    } catch {
+      // enlace inválido
+    }
+  });
+  return out;
+}
+
+export function toProduct(store: string, category: string, item: RawItem, scrapedAt: string): ScrapedProduct {
+  const path = new URL(item.url).pathname;
+  return {
+    store,
+    external_id: path.split('/').filter(Boolean).pop() ?? path,
+    name: item.name,
+    normalized_name: normalizeText(item.name),
+    url: item.url,
+    price_cents: item.price_cents,
+    regular_price_cents: item.regular_price_cents,
+    on_sale: item.regular_price_cents !== null,
+    size: parseSize(item.name),
+    category,
+    scraped_at: scrapedAt,
+  };
+}
