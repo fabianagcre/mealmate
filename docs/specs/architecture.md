@@ -1,8 +1,11 @@
 # Arquitectura
 
-Versión: **v1 (original)**, 1 de diciembre de 2026. Si la arquitectura cambia durante el desarrollo, se agrega `arquitectura-v2-final.png` y una sección de cambios al final de este documento.
+Este documento tiene dos versiones del diagrama:
 
-![Arquitectura de alto nivel](../diagrams/arquitectura-v1-original.png)
+- **v2 (final)**, 13 de diciembre de 2026: lo que se construyó y se entrega. Ver [Arquitectura final](#arquitectura-final-v2).
+- **v1 (original)**, 1 de diciembre de 2026: la propuesta inicial, que se conserva abajo para comparar.
+
+![Arquitectura original](../diagrams/arquitectura-v1-original.png)
 
 ## Vista general
 
@@ -49,9 +52,9 @@ El sistema tiene cuatro capas y dos recorridos principales:
 
 ## Integración con IA generativa (MCP)
 
-Según los requisitos del curso, toda integración con IA generativa usa **MCP**:
+Según los requisitos del curso, toda integración con IA generativa usa **MCP**. En la versión final, ver [Arquitectura final](#arquitectura-final-v2) y [MCP](mcp.md):
 
-- `packages/mcp-server` es un servidor MCP propio que expone herramientas como `search_products`, `get_ingredient_prices`, `get_recipe` y `list_appliances`.
+- `packages/mcp` es un servidor MCP propio con herramientas como `buscar_productos`, `crear_plan` y `lista_de_compras` (en la versión original se nombraban `search_products`, `get_ingredient_prices`, `get_recipe` y `list_appliances`).
 - El servicio de recetas llama a la Claude API con ese servidor MCP conectado, de modo que el modelo consulta precios y recetas reales en lugar de inventarlos.
 - Los agentes de desarrollo (ver [AGENTS.md](../../AGENTS.md)) también pueden usar el mismo servidor para probar datos durante el desarrollo.
 
@@ -92,7 +95,39 @@ Según los requisitos del curso, toda integración con IA generativa usa **MCP**
 Decididos por la directora el 2026-12-13 para llegar a la entrega del 16 de diciembre:
 
 - Se quitan Redis, BullMQ, Sentry y Grafana (ADR-07).
-- El login con Apple sale del alcance; quedan correo y Google con Supabase Auth (#8).
+- El login con Apple sale del alcance; quedan correo y Google. Google usa Google Identity Services en el navegador y la sesión se guarda en el navegador (ADR-11).
 - El motor usa búsqueda voraz en lugar de programación lineal (ADR-08). La garantía de BR-01 se mantiene porque el plan se rechaza si no cabe.
 - Mientras no se integre Prisma, los planes se guardan en `apps/api/data/plans.json` (ADR-09).
 - Tiendas con precios reales: Super 99 y Riba Smith (ADR-10). Lo que no se encuentra en línea usa un **precio de referencia** marcado como estimado.
+- El Rey vende por Glovo y Xtra no respondió; Machetazo y El Fuerte no tienen tienda web con precios. Por eso solo se consultan Super 99 y Riba Smith.
+- El servidor MCP (`packages/mcp`) expone la API y los precios a asistentes de IA en lugar de llamarse desde el backend (ADR-12).
+
+## Arquitectura final (v2)
+
+![Arquitectura final](../diagrams/arquitectura-v2-final.png)
+
+Fuente editable: [`arquitectura-v2-final.svg`](../diagrams/arquitectura-v2-final.svg).
+
+| Capa | Componente | Tecnología | Responsabilidad |
+|---|---|---|---|
+| Experiencia | Frontend web | React 19, TypeScript, Tailwind CSS 4, Vite 8, React Router 7, TanStack Query | Landing, acceso, resumen, configuración, generación, menú con modo cocina, lista de compras y comparador. |
+| Experiencia | Inicio de sesión | Google Identity Services o correo | La sesión se guarda en el navegador; las pantallas internas exigen sesión. |
+| Experiencia | Asistente de IA | Claude Code o Claude Desktop | Usa las herramientas del servidor MCP. |
+| Servicios | API REST | Node.js 22, NestJS 11 | `/api/v1`: catálogo, planes, menú, lista, comparación y resumen. Ver [API](api.md). |
+| Servicios | Motor de planificación | TypeScript | Búsqueda voraz por niveles de variedad; respeta BR-01 a BR-07. |
+| Servicios | Servicio de precios | TypeScript | Redondeo a la presentación (BR-11), elección por costo total (BR-12), comparación (BR-13) y venta a granel. |
+| Servicios | Servidor MCP | `@modelcontextprotocol/sdk`, stdio | Siete herramientas. Ver [MCP](mcp.md). |
+| Datos | Planes | `apps/api/data/plans.json` | Persistencia local con `PlansStore` (ADR-09). |
+| Datos | Precios | `packages/scraper/data/prices.json` | Resultado de la última corrida, con respaldo. |
+| Datos | Catálogo | `apps/api/src/domain` | 23 recetas y 36 ingredientes con exclusiones y cantidades mínimas. |
+| Ingesta | Scraper | fetch + Cheerio | Super 99 por sitemap y página de producto; Riba Smith por categorías. Respeta robots.txt y 2 s entre peticiones (BR-08). |
+| Ingesta | Normalizador y calidad | TypeScript | Unidades, precio por unidad, empareja ingredientes, cuarentena (BR-10) y desactualizado (BR-09). |
+| Calidad | CI | GitHub Actions | Specs, markdownlint, lint, Vitest, build y Playwright E2E en cada PR. |
+
+### Decisiones agregadas en la versión final
+
+| ID | Decisión | Motivo |
+|---|---|---|
+| ADR-11 | Sesión en el navegador con Google Identity Services | Evita un servicio de autenticación externo para la demo local; la API no guarda datos personales. |
+| ADR-12 | MCP como puerta de entrada para asistentes de IA | Cumple el requisito del curso y garantiza que el modelo consulte precios reales en lugar de inventarlos (BR-16). |
+| ADR-13 | El scraper corre en la PC de la directora | Los sitios de las tiendas bloquean las IP de nube; los lanzadores `.cmd` lo hacen fácil. |

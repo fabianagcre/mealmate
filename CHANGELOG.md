@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### Agregado
 
+- Diagrama de arquitectura final y matriz de entregables del curso (`docs/entregables.md`).
+
 - Modo cocina en "Mi menú": porciones ajustables, ingredientes para marcar, pasos con avance y temporizador.
 
 - Inicio de sesión con Google o con correo, con cierre de sesión; la app pide sesión para generar planes.

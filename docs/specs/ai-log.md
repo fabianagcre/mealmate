@@ -163,3 +163,12 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Resultado:** cada una de las 23 recetas tiene su propio dibujo vista desde arriba con los alimentos reales (arroz con granos, lentejas, frijoles, tajadas de maduro, huevo frito, tortillas de maíz, pasta con salsa, ensaladas) y el sancocho, la sopa y la avena se sirven en tazón. Los detalles salen de un generador con semilla, así cada plato se ve siempre igual.
 - **Decisión humana:** la directora pidió el cambio después de revisar la app.
 - **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Arquitectura final, modelo de datos y matriz de entregables
+
+- **Agente / modelo:** Arquitecto · Claude Opus 5.5 (Claude Code)
+- **Fase:** Documentación y cierre
+- **Objetivo:** dejar el repositorio con todos los requisitos del documento del curso (issue #19).
+- **Resultado:** diagrama `arquitectura-v2-final` (PNG y SVG editable) con el mismo estilo del original; `architecture.md` con la versión final y las decisiones ADR-11 a ADR-13; `data-model.md` con la implementación entregada en JSON y el modelo objetivo; README actualizado (estado por fase, stack real, Google, MCP y pruebas); nueva `docs/entregables.md` que relaciona cada requisito con su evidencia.
+- **Decisión humana:** la directora pidió reorganizar las ramas y revisar el repositorio contra el documento del curso.
+- **Evidencia:** PR de `agent/architect/19-entregables-finales` hacia `dev`
