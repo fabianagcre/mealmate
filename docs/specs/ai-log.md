@@ -163,3 +163,12 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Resultado:** cada una de las 23 recetas tiene su propio dibujo vista desde arriba con los alimentos reales (arroz con granos, lentejas, frijoles, tajadas de maduro, huevo frito, tortillas de maíz, pasta con salsa, ensaladas) y el sancocho, la sopa y la avena se sirven en tazón. Los detalles salen de un generador con semilla, así cada plato se ve siempre igual.
 - **Decisión humana:** la directora pidió el cambio después de revisar la app.
 - **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Servidor MCP de precios, recetas y planes
+
+- **Agente / modelo:** Backend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo
+- **Objetivo:** cumplir el requisito técnico de integrar con IA generativa mediante MCP (issue #15).
+- **Resultado:** paquete `packages/mcp` con 7 herramientas (`buscar_productos`, `listar_recetas`, `ver_receta`, `crear_plan`, `ver_menu`, `lista_de_compras`, `comparar_supermercados`) sobre la API y los precios reales; registrado en `.mcp.json` y documentado en `docs/specs/mcp.md`. Seis pruebas conectan un cliente MCP real en memoria, y se probó por stdio contra la API.
+- **Decisión humana:** la directora pidió cubrir todos los requisitos técnicos del documento del curso.
+- **Evidencia:** PR de `agent/backend-dev/15-servidor-mcp` hacia `dev`
