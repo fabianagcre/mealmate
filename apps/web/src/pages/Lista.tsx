@@ -46,6 +46,8 @@ function ListaView({ planId }: { planId: string }) {
   return (
     <>
       <PageHeader
+        eyebrow={`Plan · ${data.stores.filter((s) => s.store !== 'referencia').length} supermercados`}
+        eyebrowColor="#C4153C"
         title="Lista de compras"
         subtitle="Cada producto, en el supermercado donde sale más barato hoy."
         actions={
@@ -82,15 +84,15 @@ function ListaView({ planId }: { planId: string }) {
                         role="checkbox"
                         aria-checked={it.checked}
                         onClick={() => toggle.mutate({ item: it, value: !it.checked })}
-                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 border-0 bg-transparent p-3 text-left text-ink"
+                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 border-0 bg-transparent p-3 text-left text-ink transition active:scale-[0.99]"
                       >
                         <span
                           aria-hidden="true"
                           className={`flex size-6 flex-none items-center justify-center rounded-full ${
-                            it.checked ? 'bg-mm-green' : 'bg-white shadow-[inset_0_0_0_1.5px_#C5D2C8]'
+                            it.checked ? 'bg-mm-green transition-colors' : 'bg-white shadow-[inset_0_0_0_1.5px_#C7C7CC] transition-colors'
                           }`}
                         >
-                          {it.checked && <Icon name="check" size={13} strokeWidth={3.5} color="#FFFFFF" />}
+                          {it.checked && <span className="pop flex"><Icon name="check" size={13} strokeWidth={3.5} color="#FFFFFF" /></span>}
                         </span>
                         <ProductThumb src={it.image_url} alt={it.product_name} size={60} />
                         <span className="min-w-0 flex-1">
@@ -103,7 +105,7 @@ function ListaView({ planId }: { planId: string }) {
                           </span>
                         </span>
                         {it.on_sale && (
-                          <span className="flex-none rounded-[6px] bg-mm-mango-soft px-2 py-1 text-xs font-semibold text-mm-tangerine-ink">Oferta</span>
+                          <span className="flex-none rounded-full bg-[#FFEBEF] px-2.5 py-1 text-xs font-semibold text-mm-raspberry-ink">Oferta</span>
                         )}
                         <span className={`w-16 flex-none text-right text-base font-semibold whitespace-nowrap ${it.checked ? 'text-ink-3' : ''}`}>
                           {money(it.price_cents)}
@@ -116,7 +118,7 @@ function ListaView({ planId }: { planId: string }) {
                           rel="noreferrer"
                           aria-label={`Ver ${it.ingredient.toLowerCase()} en ${meta.name}`}
                           title={`Ver en ${meta.name}`}
-                          className="mr-2 flex size-9 flex-none items-center justify-center rounded-[10px] text-ink-3 hover:bg-fog hover:text-mm-green"
+                          className="mr-2 flex size-9 flex-none items-center justify-center rounded-full text-ink-3 transition hover:bg-fill hover:text-mm-link"
                         >
                           <Icon name="external" size={17} />
                         </a>
@@ -132,15 +134,15 @@ function ListaView({ planId }: { planId: string }) {
         </div>
 
         <aside className="flex min-w-0 flex-[2_1_300px] flex-col gap-4">
-          <Card className="rounded-card-lg p-[26px]">
-            <div className="text-[15px] text-ink-2">Total estimado</div>
-            <div className="font-display text-[54px] leading-none font-extrabold tracking-[-0.03em]">{money(data.total_cents)}</div>
-            <div className={`mt-2 text-[15px] font-semibold ${under >= 0 ? 'text-mm-green-ink' : 'text-mm-raspberry-ink'}`}>
+          <Card dark className="rounded-card-lg p-[26px]">
+            <div className="text-[15px] text-ink-dark-2">Total estimado</div>
+            <div className="text-[64px] leading-none font-bold tracking-tightest">{money(data.total_cents)}</div>
+            <div className={`mt-2 text-[15px] font-semibold ${under >= 0 ? 'text-mm-green' : 'text-[#FF8FA3]'}`}>
               {under >= 0 ? `${money(under)} por debajo de tu presupuesto` : `${money(-under)} por encima de tu presupuesto`}
             </div>
-            <div aria-hidden="true" className="mt-[22px] flex h-2 gap-0.5 overflow-hidden rounded-full bg-fill">
+            <div aria-hidden="true" className="mt-[22px] flex h-2 gap-0.5 overflow-hidden rounded-full bg-graphite-2">
               {data.stores.map((s) => (
-                <span key={s.store} style={{ width: `${(s.subtotal_cents / data.total_cents) * 100}%`, background: storeMeta(s.store).color }} />
+                <span key={s.store} className="grow-x" style={{ width: `${(s.subtotal_cents / data.total_cents) * 100}%`, background: storeMeta(s.store).color }} />
               ))}
             </div>
             <ul className="mt-3.5 mb-0 flex list-none flex-col gap-2.5 p-0">
@@ -168,7 +170,7 @@ function ListaView({ planId }: { planId: string }) {
               aria-valuemax={100}
               className="mt-2.5 h-2 overflow-hidden rounded-full bg-fill"
             >
-              <div className="h-full rounded-full bg-mm-green transition-[width]" style={{ width: `${pct(done, total)}%` }} />
+              <div className="h-full rounded-full bg-mm-green transition-[width] duration-500" style={{ width: `${pct(done, total)}%` }} />
             </div>
             <p className="mt-3 mb-0 text-[13px] text-ink-2">Toca un producto para marcarlo como comprado.</p>
           </Card>

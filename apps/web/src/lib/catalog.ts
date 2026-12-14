@@ -23,9 +23,9 @@ export function storeMeta(id: string): StoreInfo {
 }
 
 export const MEAL_META: Record<MealType, { label: string; tone: string }> = {
-  breakfast: { label: 'Desayuno', tone: '#8A5A00' },
-  lunch: { label: 'Almuerzo', tone: '#17603C' },
-  dinner: { label: 'Cena', tone: '#B23A15' },
+  breakfast: { label: 'Desayuno', tone: '#C26A00' },
+  lunch: { label: 'Almuerzo', tone: '#1A7F37' },
+  dinner: { label: 'Cena', tone: '#C4153C' },
 };
 
 export const PREFERENCES = [

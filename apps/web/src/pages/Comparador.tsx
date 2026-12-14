@@ -28,12 +28,12 @@ function ComparadorView({ planId }: { planId: string }) {
   const storeIds = [...new Set([...data.single_store.map((s) => s.store), ...data.recommended.stores])];
   const realStores = storeIds.filter((s) => s !== 'referencia');
   const rows = [
-    { key: 'mealmate', label: 'Combinadas', total: data.recommended.total_cents, color: '#1F7A4D', bold: true },
+    { key: 'mealmate', label: 'MealMate', total: data.recommended.total_cents, color: '#30D158', bold: true },
     ...data.single_store.map((s) => ({
       key: s.store,
       label: storeMeta(s.store).name + (s.complete ? '' : ` (faltan ${s.missing ?? '?'})`),
       total: s.total_cents,
-      color: s.total_cents > data.budget_cents ? '#D9481C' : '#8A9A90',
+      color: s.total_cents > data.budget_cents ? '#FF375F' : '#636366',
       bold: false,
     })),
   ];
@@ -46,6 +46,8 @@ function ComparadorView({ planId }: { planId: string }) {
   return (
     <>
       <PageHeader
+        eyebrow={data.prices_updated_at ? `Precios consultados el ${priceTimestamp(data.prices_updated_at)}` : 'Sin precios en línea todavía · precios de referencia'}
+        eyebrowColor="#0E7490"
         title={
           save > 0
             ? `Combinar tiendas te ahorra ${money(save)}.`
@@ -53,22 +55,23 @@ function ComparadorView({ planId }: { planId: string }) {
               ? 'Una sola tienda es tu mejor opción.'
               : 'Así se reparte tu compra entre tiendas.'
         }
-        subtitle={`Tu canasta de ${data.items.length} productos, comprada en cada supermercado o repartida donde cada cosa es más barata. ${data.prices_updated_at ? `Precios consultados el ${priceTimestamp(data.prices_updated_at)}.` : 'Sin precios en línea todavía: se usan precios de referencia.'}`}
+        subtitle={`Tu canasta de ${data.items.length} productos, comprada completa en cada supermercado o repartida donde cada cosa es más barata.`}
       />
 
-      <Card className="flex flex-wrap items-center gap-7 rounded-card-lg p-6 sm:p-7">
+      <Card dark className="flex flex-wrap items-center gap-7 rounded-card-lg p-6 sm:p-7">
         <div className="min-w-0 flex-[1_1_240px]">
-          <div className="text-[15px] font-semibold text-mm-green-ink">Comprando cada cosa donde está más barata</div>
-          <div className="mt-1 font-display text-[clamp(48px,5vw,64px)] leading-none font-extrabold tracking-[-0.03em]">{money(data.recommended.total_cents)}</div>
-          <div className="mt-2 text-[15px] text-ink-2">{storeIds.map((s) => storeMeta(s).name).join(' + ')}</div>
+          <div className="inline-flex items-center gap-2 rounded-full bg-[rgba(48,209,88,0.16)] px-3 py-1.5 text-[13px] font-semibold text-mm-green">Recomendado</div>
+          <div className="mt-3 text-[15px] text-ink-dark-2">Combinación MealMate</div>
+          <div className="text-[clamp(56px,6vw,76px)] leading-none font-bold tracking-tightest">{money(data.recommended.total_cents)}</div>
+          <div className="mt-2 text-[15px] text-ink-dark-2">{storeIds.map((s) => storeMeta(s).name).join(' + ')}</div>
         </div>
         <div className="min-w-0 flex-[2_1_420px]">
           <ul className="m-0 flex list-none flex-col gap-3.5 p-0" aria-label="Total por tienda">
             {rows.map((r) => (
               <li key={r.key} className="flex items-center gap-3.5">
                 <span className={`w-[150px] flex-none text-[15px] ${r.bold ? 'font-bold' : 'font-medium'}`}>{r.label}</span>
-                <div className="relative h-7 flex-1 rounded-[6px] bg-fill">
-                  <div className="h-full rounded-[6px]" style={{ width: `${(r.total / scale) * 100}%`, background: r.color }} />
+                <div className="relative h-7 flex-1 rounded-lg bg-graphite">
+                  <div className="grow-x h-full rounded-lg" style={{ width: `${(r.total / scale) * 100}%`, background: r.color }} />
                   <span
                     aria-hidden="true"
                     className="absolute -top-1 -bottom-1 border-l-2 border-dashed border-mm-raspberry"
@@ -79,7 +82,7 @@ function ComparadorView({ planId }: { planId: string }) {
               </li>
             ))}
           </ul>
-          <div className="mt-3 flex items-center gap-2 text-[13px] text-ink-2">
+          <div className="mt-3 flex items-center gap-2 text-[13px] text-ink-dark-2">
             <span className="w-3.5 border-t-2 border-dashed border-mm-raspberry" />
             Tu presupuesto: {moneyShort(data.budget_cents)}.
             {overBudget.length > 0 && ` ${overBudget.join(' y ')} completo lo supera.`}
@@ -89,13 +92,13 @@ function ComparadorView({ planId }: { planId: string }) {
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3">
         {realStores.map((s) => (
-          <div key={s} className="rounded-card border border-line bg-white p-5">
+          <div key={s} className="rounded-[22px] bg-white p-5">
             <div className="flex items-center gap-2.5">
               <StoreLogo store={s} height={40} />
               <span className="sr-only">{storeMeta(s).name}</span>
             </div>
             <div className="mt-3.5 text-[13px] text-ink-2">Más barato en</div>
-            <div className="font-display text-[26px] font-bold tracking-[-0.02em]">
+            <div className="text-[28px] font-bold tracking-[-0.04em]">
               {wins[s] ?? 0} {wins[s] === 1 ? 'producto' : 'productos'}
             </div>
             <div className="mt-0.5 text-[13px] text-ink-2">de {data.items.length} de tu canasta</div>
@@ -138,7 +141,7 @@ function ComparadorView({ planId }: { planId: string }) {
                     return (
                       <td key={s} className="px-2 py-3 text-right whitespace-nowrap">
                         <span
-                          className={`relative inline-block rounded-full px-2.5 py-1 ${best ? 'bg-mm-green-soft font-bold text-mm-green-ink' : 'text-ink'}`}
+                          className={`relative inline-block rounded-full px-2.5 py-1 ${best ? 'bg-[#E3F9E8] font-bold text-mm-green-ink' : 'text-ink'}`}
                         >
                           {v === undefined ? '—' : money(v)}
                           {best && <span className="sr-only"> (más barato)</span>}

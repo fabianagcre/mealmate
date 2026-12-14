@@ -33,7 +33,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### Cambiado
 
-- Rediseño en claro de la landing y de la app: sin fondos negros, el resumen semanal como tiquete de súper y solo las tiendas con precios en línea (Super 99 y Riba Smith).
+- Se vuelve al diseño anterior estilo iOS, sin fondos negros, con animaciones en la landing y en la app; solo se muestran las tiendas con precios en línea (Super 99 y Riba Smith).
 
 - El frontend usa la API real por defecto; los datos de demostración quedan solo para las pruebas.
 - Se quitan Redis, BullMQ, Sentry, Grafana y el login con Apple del alcance (ADR-07 a ADR-10).

@@ -37,8 +37,8 @@ describe('pantallas', () => {
 
   it('el dashboard muestra lo que queda del presupuesto', async () => {
     renderRoute('/app');
-    expect(await screen.findByText('Te sobran')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /María/ })).toBeInTheDocument();
+    expect(await screen.findByText('Esta semana te quedan')).toBeInTheDocument();
+    expect(screen.getAllByText('$56.90').length).toBeGreaterThan(0);
   });
 
   it('nuevo plan recalcula el costo por persona por día', async () => {
@@ -88,7 +88,7 @@ describe('pantallas', () => {
 
   it('el comparador muestra la combinación recomendada y la tabla de precios', async () => {
     renderRoute('/app/comparador');
-    expect(await screen.findByText('Comprando cada cosa donde está más barata')).toBeInTheDocument();
+    expect(await screen.findByText('Combinación MealMate')).toBeInTheDocument();
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(screen.getAllByText('(más barato)').length).toBe(30);
   });

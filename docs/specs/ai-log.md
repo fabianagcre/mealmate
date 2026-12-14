@@ -130,3 +130,16 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Resultado:** los planes creados antes de agregar fotos no tenían `image_url`; la API ahora la calcula desde la URL del producto al servir la lista. Cada fila muestra el ingrediente, el producto en minúsculas legibles y un botón para abrirlo en la tienda.
 - **Decisión humana:** la directora prefirió mantener el diseño actual de la landing en lugar de uno nuevo.
 - **Evidencia:** commit `fix(api)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Vuelta al diseño anterior, en claro y con animaciones
+
+- **Agente / modelo:** Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (UX)
+- **Objetivo:** pedido de la directora: volver al diseño anterior (estilo iOS), sin fondos negros, y agregar animaciones a la landing y a la app.
+- **Resultado:**
+  - Se restauró el diseño anterior y las superficies negras pasaron a verde menta; la selección negra pasó a verde.
+  - Se conservaron el acceso con Google o correo, la sesión, solo Super 99 y Riba Smith, y los arreglos de la lista.
+  - Animaciones: entradas al aparecer en pantalla, montos que cuentan, anillos que se dibujan, barras que crecen, platos que flotan, manchas de color en movimiento y entrada escalonada de cada pantalla. Se apagan con movimiento reducido.
+- **Decisión humana:** la directora prefirió el diseño anterior al rediseño "tiquete del súper".
+- **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+

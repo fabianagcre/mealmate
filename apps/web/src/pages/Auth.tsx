@@ -1,8 +1,9 @@
-import { useCallback, useState, type FormEvent } from 'react';
+import { useCallback, useState, type CSSProperties, type FormEvent } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { GoogleSignIn } from '../components/GoogleSignIn';
 import { Logo } from '../components/Logo';
 import { Plate } from '../components/Plate';
+import { Rings } from '../components/Ring';
 import { Button } from '../components/ui';
 import { nameFromEmail, signIn, useSession } from '../lib/session';
 
@@ -34,30 +35,46 @@ export default function Auth() {
     goNext();
   }
 
-  const field = 'mt-1 h-11 w-full rounded-[10px] border border-line-2 bg-white px-3 text-[16px] text-ink outline-none focus:border-mm-green focus:ring-2 focus:ring-mm-green/25';
+  const field = 'mt-1 h-11 w-full rounded-control border border-line-2 bg-white px-3 text-[16px] text-ink outline-none transition focus:border-mm-blue focus:ring-4 focus:ring-mm-blue/15';
   return (
-    <div className="grid min-h-screen bg-fog lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-mm-green-soft p-12 lg:flex">
-        <Logo size={32} />
-        <div className="grid max-w-[440px] grid-cols-3 gap-4">
-          <Plate recipeId="arroz-con-pollo" label="Arroz con pollo" radius={22} palette={{ bg: '#FFFFFF' }} />
-          <Plate recipeId="sancocho" label="Sancocho" radius={22} palette={{ bg: '#FFFFFF' }} />
-          <Plate recipeId="ensalada-garbanzos" label="Ensalada de garbanzos" radius={22} palette={{ bg: '#FFFFFF' }} />
+    <div className="grid min-h-screen bg-white lg:grid-cols-[1.05fr_1fr]">
+      <aside className="relative isolate hidden flex-col justify-between overflow-hidden bg-mint p-12 lg:flex">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="blob absolute -top-20 -left-16 size-[380px] rounded-full bg-[#30D158]/30 blur-[80px]" />
+          <div className="blob absolute right-[-60px] bottom-24 size-[340px] rounded-full bg-[#40C8E0]/30 blur-[80px]" style={{ '--d': '-7000ms' } as CSSProperties} />
+          <div className="blob absolute top-[40%] left-[30%] size-[260px] rounded-full bg-[#FF9F0A]/20 blur-[80px]" style={{ '--d': '-12000ms' } as CSSProperties} />
         </div>
-        <div className="max-w-[460px]">
-          <h2 className="m-0 text-[44px] leading-[1.02] font-extrabold tracking-[-0.03em] text-ink">Tu semana de comidas, al centavo.</h2>
-          <p className="mt-4 mb-0 text-[18px] leading-relaxed text-ink-2">
+        <Logo size={32} />
+        <div className="flex items-center gap-8">
+          <Rings size={150} stroke={18} values={[0.72, 0.86, 0.6]} label="Presupuesto, nutrición y ahorro de tu semana" />
+          <div className="grid max-w-[330px] flex-1 grid-cols-3 gap-3">
+            {([
+              ['arroz-con-pollo', 'Arroz con pollo'],
+              ['sancocho', 'Sancocho'],
+              ['ensalada-garbanzos', 'Ensalada de garbanzos'],
+            ] as const).map(([id, label], i) => (
+              <div key={id} className="float" style={{ '--d': `${i * -1700}ms` } as CSSProperties}>
+                <Plate recipeId={id} label={label} radius={22} palette={{ bg: '#FFFFFF' }} className="shadow-[0_12px_30px_rgba(26,127,55,0.15)]" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="max-w-[480px]">
+          <h2 className="rise m-0 text-[48px] leading-[1.02] font-bold tracking-[-0.045em] text-ink">
+            Tu semana de comidas, <span className="text-gradient-hero shine">al centavo.</span>
+          </h2>
+          <p className="rise mt-4 mb-0 text-[18px] leading-relaxed text-ink-2" style={{ '--d': '120ms' } as CSSProperties}>
             Guarda tus planes, repite los menús que te gustaron y mira cuánto gastas cada semana en Super 99 y Riba Smith.
           </p>
         </div>
       </aside>
 
       <main className="flex items-center justify-center px-6 py-14">
-        <div className="w-full max-w-[400px]">
+        <div className="page-enter w-full max-w-[400px]">
           <div className="mb-10 lg:hidden">
             <Logo size={30} />
           </div>
-          <h1 className="m-0 text-[38px] leading-[1.05] font-extrabold tracking-[-0.03em]">{signup ? 'Crea tu cuenta' : 'Inicia sesión'}</h1>
+          <h1 className="m-0 text-[40px] leading-[1.05] font-bold tracking-[-0.045em]">{signup ? 'Crea tu cuenta' : 'Inicia sesión'}</h1>
           <p className="mt-2 mb-0 text-[17px] text-ink-2">
             {signup ? 'Tu primer plan está a un minuto.' : 'Entra para ver tu plan de esta semana.'}
           </p>
@@ -110,7 +127,7 @@ export default function Auth() {
                 setMode(signup ? 'login' : 'signup');
                 setError(null);
               }}
-              className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-mm-green-ink underline-offset-4 hover:underline"
+              className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-mm-link underline-offset-4 hover:underline"
             >
               {signup ? 'Inicia sesión' : 'Crea una cuenta'}
             </button>
