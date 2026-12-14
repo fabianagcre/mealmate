@@ -164,6 +164,34 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Decisión humana:** la directora pidió el cambio después de revisar la app.
 - **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
 
+## 2026-12-13 · Nueva experiencia mientras se genera el plan
+
+- **Agente / modelo:** Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (UX)
+- **Objetivo:** pedido de la directora: la olla no se veía bien y la pantalla tenía mucho espacio vacío a los lados.
+- **Resultado:** pantalla en dos columnas. A la izquierda, un sartén de cobre que saltea y lanza ingredientes, y la cuadrícula "Tu semana" que se llena de platos según el avance. A la derecha, el porcentaje, los pasos con su estado y datos de cómo decide MealMate (reglas BR-01, BR-05, BR-09, BR-10 y BR-12). Las animaciones se apagan con movimiento reducido.
+- **Decisión humana:** la directora pidió el cambio después de revisar la app.
+- **Evidencia:** PR de `agent/frontend-dev/10-experiencia-generando` hacia `dev`
+
+## 2026-12-13 · Servidor MCP de precios, recetas y planes
+
+- **Agente / modelo:** Backend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo
+- **Objetivo:** cumplir el requisito técnico de integrar con IA generativa mediante MCP (issue #15).
+- **Resultado:** paquete `packages/mcp` con 7 herramientas (`buscar_productos`, `listar_recetas`, `ver_receta`, `crear_plan`, `ver_menu`, `lista_de_compras`, `comparar_supermercados`) sobre la API y los precios reales; registrado en `.mcp.json` y documentado en `docs/specs/mcp.md`. Seis pruebas conectan un cliente MCP real en memoria, y se probó por stdio contra la API.
+- **Decisión humana:** la directora pidió cubrir todos los requisitos técnicos del documento del curso.
+- **Evidencia:** PR de `agent/backend-dev/15-servidor-mcp` hacia `dev`
+
+## 2026-12-13 · Pruebas E2E y de integración de la API
+
+- **Agente / modelo:** QA Tester · Claude Opus 5.5 (Claude Code)
+- **Fase:** Testing
+- **Objetivo:** cumplir el entregable de pruebas automatizadas del documento del curso (issue #17).
+- **Resultado:** Playwright con dos archivos. `flujo-principal.spec.ts` recorre en escritorio y en móvil: sesión obligatoria, crear cuenta, generar un plan, marcar un paso de receta, marcar un producto de la lista y abrir el comparador. `api.spec.ts` prueba la API real y verifica BR-01, BR-02, BR-04, BR-05 y BR-13. Nuevo trabajo "Pruebas E2E" en el CI con el reporte como artefacto si falla.
+- **Hallazgo:** las pruebas detectaron claves repetidas en la actividad reciente del resumen cuando dos planes tienen el mismo nombre; se corrigió.
+- **Decisión humana:** la directora pidió cubrir todos los entregables del documento.
+- **Evidencia:** PR de `agent/qa-tester/17-pruebas-e2e` hacia `dev`
+
 ## 2026-12-13 · Arquitectura final, modelo de datos y matriz de entregables
 
 - **Agente / modelo:** Arquitecto · Claude Opus 5.5 (Claude Code)
