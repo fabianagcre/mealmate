@@ -35,6 +35,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### Cambiado
 
+- Las ilustraciones de los platos muestran la comida de cada receta (arroz, lentejas, maduro, huevo, sopas en tazón, etc.).
+
 - Se vuelve al diseño anterior estilo iOS, sin fondos negros, con animaciones en la landing y en la app; solo se muestran las tiendas con precios en línea (Super 99 y Riba Smith).
 
 - El frontend usa la API real por defecto; los datos de demostración quedan solo para las pruebas.

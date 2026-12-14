@@ -154,3 +154,12 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
   - Pruebas nuevas para el escalado de cantidades y la lectura de minutos.
 - **Decisión humana:** la directora pidió el cambio después de revisar la app.
 - **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Nuevas ilustraciones de los platos
+
+- **Agente / modelo:** Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (UX)
+- **Objetivo:** pedido de la directora: mejorar las figuras de las comidas.
+- **Resultado:** cada una de las 23 recetas tiene su propio dibujo vista desde arriba con los alimentos reales (arroz con granos, lentejas, frijoles, tajadas de maduro, huevo frito, tortillas de maíz, pasta con salsa, ensaladas) y el sancocho, la sopa y la avena se sirven en tazón. Los detalles salen de un generador con semilla, así cada plato se ve siempre igual.
+- **Decisión humana:** la directora pidió el cambio después de revisar la app.
+- **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
