@@ -2,6 +2,7 @@ import { QueryClient } from '@tanstack/react-query';
 import { lazy } from 'react';
 import { Link, type RouteObject } from 'react-router';
 import { AppLayout } from './components/AppLayout';
+import { RequireAuth } from './components/RequireAuth';
 
 const Landing = lazy(() => import('./pages/Landing'));
 const Auth = lazy(() => import('./pages/Auth'));
@@ -25,10 +26,14 @@ function NotFound() {
 export const routes: RouteObject[] = [
   { path: '/', element: <Landing /> },
   { path: '/acceso', element: <Auth /> },
-  { path: '/generando/:planId', element: <Generando /> },
+  { path: '/generando/:planId', element: <RequireAuth><Generando /></RequireAuth> },
   {
     path: '/app',
-    element: <AppLayout />,
+    element: (
+      <RequireAuth>
+        <AppLayout />
+      </RequireAuth>
+    ),
     children: [
       { index: true, element: <Dashboard /> },
       { path: 'nuevo-plan', element: <Configurar /> },

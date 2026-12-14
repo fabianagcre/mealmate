@@ -1,30 +1,44 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { signIn, signOut } from '../lib/session';
 import { renderRoute } from '../test/render';
 
 describe('pantallas', () => {
+  beforeEach(() => signIn({ name: 'María Castillo', email: 'maria@correo.com', provider: 'email' }));
+
   it('la landing muestra la propuesta de valor', async () => {
     renderRoute('/');
     expect(await screen.findByRole('heading', { level: 1, name: /come mejor/i })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /crear mi plan gratis|empezar|comenzar gratis/i }).length).toBeGreaterThan(0);
   });
 
-  it('el acceso valida el correo y la contraseña', async () => {
+  it('el acceso valida el correo y la contraseña e inicia sesión', async () => {
+    signOut();
     const user = userEvent.setup();
     renderRoute('/acceso');
-    await user.click(await screen.findByRole('button', { name: 'Continuar' }));
+    expect(screen.queryByRole('button', { name: /apple/i })).not.toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: 'Iniciar sesión' }));
     expect(screen.getByRole('alert')).toHaveTextContent('correo válido');
-    await user.type(screen.getByLabelText('Correo electrónico'), 'maria@correo.com');
+    await user.type(screen.getByLabelText('Correo electrónico'), 'maria.castillo@correo.com');
     await user.type(screen.getByLabelText('Contraseña'), 'corta');
-    await user.click(screen.getByRole('button', { name: 'Continuar' }));
+    await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
     expect(screen.getByRole('alert')).toHaveTextContent('8 caracteres');
+    await user.type(screen.getByLabelText('Contraseña'), 'larga123');
+    await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
+    expect(await screen.findByText(/Maria/)).toBeInTheDocument();
+  });
+
+  it('sin sesión, la app manda a iniciar sesión', async () => {
+    signOut();
+    renderRoute('/app/lista');
+    expect(await screen.findByRole('heading', { name: 'Inicia sesión' })).toBeInTheDocument();
   });
 
   it('el dashboard muestra lo que queda del presupuesto', async () => {
     renderRoute('/app');
-    expect(await screen.findByText('Esta semana te quedan')).toBeInTheDocument();
-    expect(screen.getAllByText('$56.90').length).toBeGreaterThan(0);
+    expect(await screen.findByText('Te sobran')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /María/ })).toBeInTheDocument();
   });
 
   it('nuevo plan recalcula el costo por persona por día', async () => {
@@ -74,7 +88,7 @@ describe('pantallas', () => {
 
   it('el comparador muestra la combinación recomendada y la tabla de precios', async () => {
     renderRoute('/app/comparador');
-    expect(await screen.findByText('Combinación MealMate')).toBeInTheDocument();
+    expect(await screen.findByText('Comprando cada cosa donde está más barata')).toBeInTheDocument();
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(screen.getAllByText('(más barato)').length).toBe(30);
   });
