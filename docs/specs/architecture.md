@@ -82,7 +82,17 @@ Según los requisitos del curso, toda integración con IA generativa usa **MCP**
 | ADR-04 | Precios guardados como historial (`PriceSnapshot`) | Permite detectar anomalías y mostrar tendencias. |
 | ADR-05 | Generación de plan asíncrona (`202` + consulta) | La optimización y la IA pueden tardar varios segundos. |
 | ADR-06 | MCP para la IA generativa | Requisito del curso y evita que el modelo invente precios. |
+| ADR-07 | Sin Redis ni BullMQ por ahora | La generación dura segundos; basta un proceso en memoria con consulta de progreso. Menos piezas para desplegar. |
+| ADR-08 | Planificador por búsqueda voraz con niveles de variedad | Prueba primero con más variedad y, si no cabe, permite repetir hasta el límite de BR-05. Si aun así no cabe, rechaza el plan: nunca entrega uno sobre el presupuesto (BR-01). Reemplaza a ADR-03 para esta entrega. |
+| ADR-09 | Persistencia local en JSON mientras no esté Prisma | `PlansStore` y el archivo de precios tienen la misma interfaz que tendrán con PostgreSQL (#5). |
+| ADR-10 | Scraping de Super 99 y Riba Smith | Son las dos tiendas con tienda web y precios en el HTML. En Super 99 los listados se cargan con JavaScript, así que se usa su sitemap y la página de cada producto. El Rey no tiene tienda web propia en Panamá y Xtra queda pendiente de evaluar. |
 
 ## Cambios respecto a la versión original
 
-Ninguno todavía.
+Decididos por la directora el 2026-12-13 para llegar a la entrega del 16 de diciembre:
+
+- Se quitan Redis, BullMQ, Sentry y Grafana (ADR-07).
+- El login con Apple sale del alcance; quedan correo y Google con Supabase Auth (#8).
+- El motor usa búsqueda voraz en lugar de programación lineal (ADR-08). La garantía de BR-01 se mantiene porque el plan se rechaza si no cabe.
+- Mientras no se integre Prisma, los planes se guardan en `apps/api/data/plans.json` (ADR-09).
+- Tiendas con precios reales: Super 99 y Riba Smith (ADR-10). Lo que no se encuentra en línea usa un **precio de referencia** marcado como estimado.

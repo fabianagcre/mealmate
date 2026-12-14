@@ -1,8 +1,11 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
+import { CountUp } from '../components/CountUp';
 import { IconTile } from '../components/Icon';
 import type { IconName } from '../components/icons';
 import { Logo } from '../components/Logo';
 import { Plate } from '../components/Plate';
+import { Reveal } from '../components/Reveal';
 import { Rings } from '../components/Ring';
 import { ButtonLink } from '../components/ui';
 
@@ -20,72 +23,83 @@ const STEPS: { title: string; text: string; bg: string; icon: IconName }[] = [
 
 const SPEND = [62, 78, 55, 84, 70, 66, 58];
 const COMPARE = [
-  { store: 'El Rey', total: '$132.40', w: '82%', best: true },
-  { store: 'Super 99', total: '$138.90', w: '86%' },
-  { store: 'Xtra', total: '$141.25', w: '88%' },
-  { store: 'Riba Smith', total: '$150.00', w: '93%' },
+  { store: 'Combinadas', total: '$83.94', w: '70%', best: true },
+  { store: 'Riba Smith', total: '$100.01', w: '83%' },
+  { store: 'Super 99', total: '$101.35', w: '84%' },
 ];
-const STORES = ['Super 99', 'Riba Smith', 'El Rey', 'Xtra'];
+const STORES = [
+  { id: 'super-99', name: 'Super 99', logo: '/stores/super-99.png', h: 56 },
+  { id: 'riba-smith', name: 'Riba Smith', logo: '/stores/riba-smith.png', h: 44 },
+];
+const DISHES = [
+  { id: 'sancocho', label: 'Sancocho' },
+  { id: 'ensalada-garbanzos', label: 'Ensalada de garbanzos' },
+  { id: 'lentejas-arroz-maduro', label: 'Lentejas con arroz' },
+];
+
+/** Retraso de una animación, en milisegundos. */
+const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 export default function Landing() {
   return (
-    <div className="bg-white text-ink">
-      <div className="overflow-hidden bg-black text-fog">
-        <header className="glass sticky top-0 z-10 border-b border-white/10 bg-[rgba(22,22,23,0.8)]">
-          <div className="mx-auto flex min-h-14 max-w-[1100px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6">
-            <Logo dark size={28} />
-            <nav aria-label="Secciones" className="hidden gap-7 text-[13px] sm:flex">
-              <a href="#como" className="text-[#D2D2D7] no-underline hover:text-white">Cómo funciona</a>
-              <a href="#funciones" className="text-[#D2D2D7] no-underline hover:text-white">Funciones</a>
-              <a href="#super" className="text-[#D2D2D7] no-underline hover:text-white">Supermercados</a>
-              <Link to="/acceso" className="text-[#D2D2D7] no-underline hover:text-white">Iniciar sesión</Link>
-            </nav>
-            <ButtonLink to="/acceso?modo=registro" size="sm">Empezar</ButtonLink>
-          </div>
-        </header>
+    <div className="overflow-x-hidden bg-white text-ink">
+      <header className="glass sticky top-0 z-20 border-b border-line bg-white/75">
+        <div className="mx-auto flex min-h-14 max-w-[1100px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6">
+          <Logo size={28} />
+          <nav aria-label="Secciones" className="hidden gap-7 text-[13px] sm:flex">
+            <a href="#como" className="text-ink-2 no-underline transition-colors hover:text-ink">Cómo funciona</a>
+            <a href="#funciones" className="text-ink-2 no-underline transition-colors hover:text-ink">Funciones</a>
+            <a href="#super" className="text-ink-2 no-underline transition-colors hover:text-ink">Supermercados</a>
+            <Link to="/acceso" className="text-ink-2 no-underline transition-colors hover:text-ink">Iniciar sesión</Link>
+          </nav>
+          <ButtonLink to="/acceso?modo=registro" size="sm">Empezar</ButtonLink>
+        </div>
+      </header>
 
-        <section className="mx-auto max-w-[1100px] px-6 pt-20 text-center sm:pt-[88px]">
-          <p className="m-0 text-[19px] font-semibold text-mm-tangerine">Precios reales de supermercados en Panamá</p>
-          <h1 className="mt-3.5 mb-0 text-[clamp(52px,8vw,104px)] leading-[0.98] font-bold tracking-[-0.05em]">
+      <section className="relative isolate">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <div className="blob absolute -top-24 left-[8%] size-[420px] rounded-full bg-[#30D158]/25 blur-[80px]" />
+          <div className="blob absolute top-10 right-[6%] size-[380px] rounded-full bg-[#40C8E0]/25 blur-[80px]" style={d(-6000)} />
+          <div className="blob absolute top-[420px] left-[38%] size-[360px] rounded-full bg-[#FF9F0A]/20 blur-[90px]" style={d(-11000)} />
+        </div>
+
+        <div className="mx-auto max-w-[1100px] px-6 pt-20 text-center sm:pt-[88px]">
+          <p className="rise m-0 text-[19px] font-semibold text-mm-tangerine-ink">Precios reales de supermercados en Panamá</p>
+          <h1 className="rise mt-3.5 mb-0 text-[clamp(52px,8vw,104px)] leading-[0.98] font-bold tracking-[-0.05em]" style={d(80)}>
             Come mejor.
             <br />
-            <span className="text-gradient-hero">Gasta menos.</span>
+            <span className="text-gradient-hero shine">Gasta menos.</span>
           </h1>
-          <p className="mx-auto mt-6 mb-0 max-w-[660px] text-[19px] leading-[1.45] text-ink-dark-2 sm:text-[21px]">
+          <p className="rise mx-auto mt-6 mb-0 max-w-[660px] text-[19px] leading-[1.45] text-ink-2 sm:text-[21px]" style={d(160)}>
             Dinos tu presupuesto, los días y lo que tienes en la cocina. MealMate arma el menú, las recetas y la compra más barata
-            entre supermercados.
+            entre Super 99 y Riba Smith.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
+          <div className="rise mt-8 flex flex-wrap items-center justify-center gap-5" style={d(240)}>
             <ButtonLink to="/acceso?modo=registro" size="lg">Crear mi plan gratis</ButtonLink>
-            <a href="#como" className="text-[17px] text-[#2997FF] no-underline hover:text-[#5AB0FF]">Ver cómo funciona ›</a>
+            <a href="#como" className="text-[17px] text-mm-link no-underline hover:underline">Ver cómo funciona ›</a>
           </div>
 
-          <div className="relative mx-auto mt-[72px] max-w-[1000px]">
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-[10%] top-[10%] -bottom-[10%] blur-[30px]"
-              style={{ background: 'radial-gradient(closest-side, rgba(48,209,88,0.45), rgba(10,132,255,0.18) 60%, rgba(0,0,0,0))' }}
-            />
-            <div className="relative rounded-t-[28px] border border-b-0 border-white/10 bg-graphite p-5 text-left">
+          <div className="rise relative mx-auto mt-[72px] max-w-[1000px]" style={d(360)}>
+            <div className="relative rounded-t-[28px] border border-b-0 border-line bg-white/80 p-5 text-left shadow-[0_30px_80px_rgba(26,127,55,0.14)] backdrop-blur-xl">
               <div className="mb-[18px] flex gap-2" aria-hidden="true">
                 <span className="size-3 rounded-full bg-[#FF5F57]" />
                 <span className="size-3 rounded-full bg-[#FEBC2E]" />
                 <span className="size-3 rounded-full bg-[#28C840]" />
               </div>
               <div className="flex flex-wrap gap-4">
-                <div className="flex min-w-0 flex-[1_1_240px] items-center gap-4 rounded-[20px] bg-graphite-2 p-5">
+                <div className="flex min-w-0 flex-[1_1_240px] items-center gap-4 rounded-[20px] bg-fog p-5">
                   <Rings size={104} stroke={16} values={[0.88, 0.74, 0.6]} label="Anillos del plan" />
                   <div>
-                    <div className="text-[13px] text-ink-dark-2">Plan de 7 días</div>
-                    <div className="text-[34px] font-bold tracking-[-0.04em]">$132.40</div>
-                    <div className="text-[13px] font-semibold text-mm-green">de $150 disponibles</div>
+                    <div className="text-[13px] text-ink-2">Plan de 7 días</div>
+                    <CountUp cents={8394} className="block text-[34px] font-bold tracking-[-0.04em]" />
+                    <div className="text-[13px] font-semibold text-mm-green-ink">de $150 disponibles</div>
                   </div>
                 </div>
                 <div className="grid min-w-0 flex-[2_1_420px] grid-cols-3 gap-3">
-                  {PREVIEW.map((p) => (
-                    <div key={p.id} className="rounded-[20px] bg-graphite-2 p-2.5">
-                      <Plate recipeId={p.id} label={p.dish} radius={14} palette={{ bg: '#3A3A3C' }} />
-                      <div className="mt-2 text-xs text-ink-dark-2">{p.meal}</div>
+                  {PREVIEW.map((p, i) => (
+                    <div key={p.id} className="float rounded-[20px] bg-fog p-2.5" style={d(i * -1600)}>
+                      <Plate recipeId={p.id} label={p.dish} radius={14} palette={{ bg: '#FFFFFF' }} />
+                      <div className="mt-2 text-xs text-ink-2">{p.meal}</div>
                       <div className="text-sm font-semibold">{p.dish}</div>
                     </div>
                   ))}
@@ -93,101 +107,143 @@ export default function Landing() {
               </div>
             </div>
           </div>
-        </section>
-      </div>
-
-      <section id="como" className="mx-auto max-w-[1100px] px-6 pt-28 pb-12 text-center">
-        <h2 className="m-0 text-[clamp(40px,5vw,64px)] leading-[1.02] font-bold tracking-display">Así de simple.</h2>
-        <p className="mx-auto mt-3.5 mb-0 max-w-[620px] text-[21px] leading-[1.45] text-ink-2">
-          Tres pasos y una semana resuelta: comida, recetas y compra.
-        </p>
-        <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-10 text-left">
-          {STEPS.map((s) => (
-            <div key={s.title}>
-              <IconTile name={s.icon} bg={s.bg} size={56} radius={14} />
-              <h3 className="mt-5 mb-0 text-2xl font-bold tracking-title">{s.title}</h3>
-              <p className="mt-2 mb-0 text-[17px] leading-normal text-ink-2">{s.text}</p>
-            </div>
-          ))}
         </div>
       </section>
 
+      <Reveal as="section" id="como" className="relative z-10 border-t border-line bg-white">
+        <div className="mx-auto max-w-[1100px] px-6 pt-28 pb-12 text-center">
+          <h2 className="rise m-0 text-[clamp(40px,5vw,64px)] leading-[1.02] font-bold tracking-display">Así de simple.</h2>
+          <p className="rise mx-auto mt-3.5 mb-0 max-w-[620px] text-[21px] leading-[1.45] text-ink-2" style={d(100)}>
+            Tres pasos y una semana resuelta: comida, recetas y compra.
+          </p>
+          <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-10 text-left">
+            {STEPS.map((s, i) => (
+              <div key={s.title} className="rise" style={d(200 + i * 140)}>
+                <span className="pop wiggle-hover inline-block" style={d(380 + i * 140)}>
+                  <IconTile name={s.icon} bg={s.bg} size={56} radius={14} />
+                </span>
+                <h3 className="mt-5 mb-0 text-2xl font-bold tracking-title">{s.title}</h3>
+                <p className="mt-2 mb-0 text-[17px] leading-normal text-ink-2">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
       <section id="funciones" className="bg-fog px-6 py-24">
         <div className="mx-auto max-w-[1100px]">
-          <h2 className="mt-0 mb-10 text-center text-[clamp(40px,5vw,64px)] leading-[1.02] font-bold tracking-display">
-            Todo lo que tu semana necesita.
-          </h2>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-5">
-            <div className="flex min-h-[380px] flex-col justify-between gap-6 rounded-[32px] bg-black p-10 text-fog">
+          <Reveal>
+            <h2 className="rise mt-0 mb-10 text-center text-[clamp(40px,5vw,64px)] leading-[1.02] font-bold tracking-display">
+              Todo lo que tu semana necesita.
+            </h2>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <Reveal className="rise lift flex min-h-[380px] flex-col justify-between gap-6 rounded-[32px] bg-mint p-10 shadow-[inset_0_0_0_1px_#C3E6CF]">
               <div>
-                <p className="m-0 text-[17px] font-semibold text-mm-green">Presupuesto</p>
+                <p className="m-0 text-[17px] font-semibold text-mm-green-ink">Presupuesto</p>
                 <h3 className="mt-2 mb-0 text-4xl leading-[1.05] font-bold tracking-[-0.04em]">Nunca por encima de tu límite.</h3>
               </div>
               <div className="flex h-[120px] items-end gap-2.5" aria-hidden="true">
                 {SPEND.map((v, i) => (
-                  <div key={i} className="flex-1 rounded-lg" style={{ height: `${v}%`, background: i === 3 ? '#30D158' : '#2C2C2E' }} />
+                  <div
+                    key={i}
+                    className="grow-y flex-1 rounded-lg"
+                    style={{ height: `${v}%`, background: i === 3 ? '#30D158' : '#C3E6CF', ...d(300 + i * 80) }}
+                  />
                 ))}
               </div>
-            </div>
-            <div className="flex min-h-[380px] flex-col gap-6 rounded-[32px] bg-white p-10">
+            </Reveal>
+            <Reveal className="rise lift flex min-h-[380px] flex-col gap-6 rounded-[32px] bg-white p-10">
               <div>
                 <p className="m-0 text-[17px] font-semibold text-mm-tangerine-ink">Recetas</p>
                 <h3 className="mt-2 mb-0 text-4xl leading-[1.05] font-bold tracking-[-0.04em]">Hechas para tu cocina.</h3>
                 <p className="mt-2.5 mb-0 text-[17px] leading-normal text-ink-2">¿Solo microondas y olla arrocera? El menú se adapta.</p>
               </div>
               <div className="grid grid-cols-3 gap-2.5">
-                <Plate recipeId="sancocho" label="Sancocho" radius={20} palette={{ bg: '#F5F5F7' }} />
-                <Plate recipeId="ensalada-garbanzos" label="Ensalada de garbanzos" radius={20} palette={{ bg: '#F5F5F7' }} />
-                <Plate recipeId="lentejas-arroz-maduro" label="Lentejas con arroz" radius={20} palette={{ bg: '#F5F5F7' }} />
+                {DISHES.map((dish, i) => (
+                  <div key={dish.id} className="pop" style={d(300 + i * 150)}>
+                    <Plate
+                      recipeId={dish.id}
+                      label={dish.label}
+                      radius={20}
+                      palette={{ bg: '#F5F5F7' }}
+                      className="transition-transform duration-500 hover:rotate-12"
+                    />
+                  </div>
+                ))}
               </div>
-            </div>
-            <div
-              className="flex min-h-[300px] flex-col justify-between gap-4 rounded-[32px] p-10"
+            </Reveal>
+            <Reveal
+              className="rise lift flex min-h-[300px] flex-col justify-between gap-4 rounded-[32px] p-10"
               style={{ background: 'linear-gradient(140deg, #FF9F0A 0%, #FF375F 100%)' }}
             >
               <p className="m-0 text-[17px] font-semibold text-[#2A0A12]">Ahorro</p>
               <div>
-                <div className="text-[clamp(64px,8vw,96px)] leading-[0.9] font-extrabold tracking-[-0.06em] text-[#1A0408]">$17.60</div>
+                <CountUp
+                  cents={6606}
+                  duration={1800}
+                  className="block text-[clamp(64px,8vw,96px)] leading-[0.9] font-extrabold tracking-[-0.06em] text-[#1A0408]"
+                />
                 <p className="mt-2.5 mb-0 text-[17px] leading-[1.45] text-[#2A0A12]">
-                  menos en este plan de ejemplo, comprando cada producto donde está más barato.
+                  bajo el presupuesto en un plan real de 7 días para 3 personas, comprando cada producto donde está más barato.
                 </p>
               </div>
-            </div>
-            <div className="min-h-[300px] rounded-[32px] bg-white p-10">
+            </Reveal>
+            <Reveal className="rise lift min-h-[300px] rounded-[32px] bg-white p-10">
               <p className="m-0 text-[17px] font-semibold text-mm-blue">Comparador</p>
-              <h3 className="mt-2 mb-5 text-[32px] leading-[1.05] font-bold tracking-[-0.04em]">La misma compra, cuatro precios.</h3>
+              <h3 className="mt-2 mb-5 text-[32px] leading-[1.05] font-bold tracking-[-0.04em]">La misma compra, tienda por tienda.</h3>
               <div className="flex flex-col gap-3">
-                {COMPARE.map((c) => (
+                {COMPARE.map((c, i) => (
                   <div key={c.store} className="flex items-center gap-3 text-[15px]">
-                    <span className="w-[90px] flex-none">{c.store}</span>
+                    <span className={`w-[100px] flex-none ${c.best ? 'font-semibold' : ''}`}>{c.store}</span>
                     <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-fill">
-                      <div className="h-full rounded-full" style={{ width: c.w, background: c.best ? '#30D158' : '#C7C7CC' }} />
+                      <div
+                        className="grow-x h-full rounded-full"
+                        style={{ width: c.w, background: c.best ? '#30D158' : '#C7C7CC', ...d(400 + i * 150) }}
+                      />
                     </div>
                     <span className="w-16 text-right font-semibold whitespace-nowrap">{c.total}</span>
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section id="super" className="mx-auto max-w-[1100px] px-6 py-[88px] text-center">
-        <p className="m-0 text-[17px] text-ink-2">Precios consultados a diario en</p>
-        <div className="mt-5 flex flex-wrap justify-center gap-x-10 gap-y-3">
-          {STORES.map((s) => (
-            <span key={s} className="text-[28px] font-bold tracking-[-0.04em] whitespace-nowrap text-ink-3">{s}</span>
+      <Reveal as="section" id="super" className="mx-auto max-w-[1100px] px-6 py-[88px] text-center">
+        <p className="rise m-0 text-[17px] text-ink-2">Precios consultados en</p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-16 gap-y-6">
+          {STORES.map((s, i) => (
+            <img
+              key={s.id}
+              src={s.logo}
+              alt={s.name}
+              style={{ height: s.h, ...d(150 + i * 150) }}
+              className="pop w-auto object-contain transition-transform duration-300 hover:scale-110"
+            />
           ))}
         </div>
-      </section>
+        <p className="rise mt-6 mb-0 text-[13px] text-ink-3" style={d(450)}>
+          Precios referenciales tomados de sus tiendas en línea.
+        </p>
+      </Reveal>
 
-      <section className="bg-black px-6 py-28 text-center text-fog">
-        <h2 className="mx-auto my-0 max-w-[820px] text-[clamp(44px,6vw,80px)] leading-none font-bold tracking-[-0.05em]">
-          <span className="text-gradient-green">Tu próxima semana</span> ya tiene plan.
+      <Reveal as="section" className="relative isolate overflow-hidden bg-mint px-6 py-28 text-center">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="blob absolute -bottom-32 -left-20 size-[360px] rounded-full bg-[#30D158]/25 blur-[80px]" />
+          <div className="blob absolute -top-24 right-0 size-[320px] rounded-full bg-[#40C8E0]/25 blur-[80px]" style={d(-8000)} />
+        </div>
+        <h2 className="rise mx-auto my-0 max-w-[820px] text-[clamp(44px,6vw,80px)] leading-none font-bold tracking-[-0.05em]">
+          <span className="text-gradient-hero shine">Tu próxima semana</span> ya tiene plan.
         </h2>
-        <ButtonLink to="/acceso?modo=registro" size="lg" className="mt-9 h-14">Comenzar gratis</ButtonLink>
-        <p className="mt-4 mb-0 text-sm text-ink-3">Sin tarjeta. Tu primer plan en menos de un minuto.</p>
-      </section>
+        <div className="rise" style={d(150)}>
+          <ButtonLink to="/acceso?modo=registro" size="lg" className="mt-9 h-14">Comenzar gratis</ButtonLink>
+        </div>
+        <p className="rise mt-4 mb-0 text-sm text-ink-2" style={d(250)}>
+          Sin tarjeta. Tu primer plan en menos de un minuto.
+        </p>
+      </Reveal>
 
       <footer className="bg-fog">
         <div className="mx-auto flex max-w-[1100px] flex-wrap justify-between gap-x-6 gap-y-3 p-6 text-xs text-ink-2">

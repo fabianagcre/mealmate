@@ -20,9 +20,9 @@ export function LogoMark({ size = 34 }: { size?: number }) {
   );
 }
 
-export function Logo({ to = '/', dark = false, size = 34 }: { to?: string; dark?: boolean; size?: number }) {
+export function Logo({ to = '/', size = 34 }: { to?: string; size?: number }) {
   return (
-    <Link to={to} className={`flex items-center gap-2.5 no-underline ${dark ? 'text-fog' : 'text-ink'}`}>
+    <Link to={to} className={`flex items-center gap-2.5 no-underline text-ink`}>
       <LogoMark size={size} />
       <span className="text-[19px] font-bold tracking-[-0.03em]">MealMate</span>
     </Link>

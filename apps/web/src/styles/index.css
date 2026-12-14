@@ -23,14 +23,16 @@
   --color-ink: #1d1d1f;
   --color-ink-2: #6e6e73;
   --color-ink-3: #86868b;
-  --color-ink-dark-2: #a1a1a6;
+  --color-ink-dark-2: #4f6b57;
   --color-fog: #f5f5f7;
   --color-fill: #f2f2f5;
   --color-fill-2: #e9e9ee;
   --color-line: #e5e5ea;
   --color-line-2: #d2d2d7;
-  --color-graphite: #1c1c1e;
-  --color-graphite-2: #2c2c2e;
+  --color-graphite: #d3efdc;
+  --color-graphite-2: #c3e6cf;
+  --color-mint: #eaf8ef;
+  --color-mint-ink: #1a7f37;
 
   --radius-control: 10px;
   --radius-card: 24px;
@@ -88,8 +90,195 @@
   }
 }
 
+/* Animaciones: entradas, flotación y barras que crecen. Todas se apagan con movimiento reducido. */
+@keyframes mm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes mm-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+}
+@keyframes mm-float {
+  50% {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+}
+@keyframes mm-drift {
+  33% {
+    transform: translate(40px, -30px) scale(1.08);
+  }
+  66% {
+    transform: translate(-30px, 20px) scale(0.95);
+  }
+}
+@keyframes mm-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes mm-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes mm-ring {
+  from {
+    stroke-dasharray: 0 1000;
+  }
+}
+@keyframes mm-shine {
+  to {
+    background-position: 200% center;
+  }
+}
+@keyframes mm-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes mm-wiggle {
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes mm-drawer {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes mm-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mm-tick {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@layer utilities {
+  .rise {
+    animation: mm-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .pop {
+    animation: mm-pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1.2) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .float {
+    animation: mm-float 5s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+  .blob {
+    animation: mm-drift 18s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+  .grow-x {
+    transform-origin: left;
+    animation: mm-grow-x 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .grow-y {
+    transform-origin: bottom;
+    animation: mm-grow-y 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .ring-draw {
+    animation: mm-ring 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .shine {
+    background-size: 200% auto;
+    animation: mm-shine 6s linear infinite;
+  }
+  .page-enter {
+    animation: mm-fade 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .stagger > * {
+    animation: mm-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .stagger > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .stagger > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .stagger > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+  .stagger > :nth-child(5) {
+    animation-delay: 280ms;
+  }
+  .stagger > :nth-child(n + 6) {
+    animation-delay: 350ms;
+  }
+  .lift {
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+  }
+  .wiggle-hover:hover {
+    animation: mm-wiggle 0.5s ease;
+  }
+  .nav-pill {
+    transition: transform 0.45s cubic-bezier(0.3, 1.35, 0.5, 1);
+  }
+  .drawer-in {
+    animation: mm-drawer 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .drawer-fade {
+    animation: mm-fade-in 0.3s ease both;
+  }
+  .tick {
+    animation: mm-tick 1s steps(1) infinite;
+  }
+  /* Las piezas con data-reveal esperan a verse en pantalla para animarse. */
+  [data-reveal]:not(.is-in),
+  [data-reveal]:not(.is-in) * {
+    animation-play-state: paused !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .motion-safe-spin {
+  .motion-safe-spin,
+  .rise,
+  .pop,
+  .float,
+  .blob,
+  .grow-x,
+  .grow-y,
+  .ring-draw,
+  .shine,
+  .page-enter,
+  .drawer-in,
+  .drawer-fade,
+  .tick,
+  .stagger > *,
+  .wiggle-hover:hover {
     animation: none !important;
+  }
+  .lift:hover {
+    transform: none;
+  }
+  .nav-pill {
+    transition: none;
   }
 }

@@ -44,3 +44,11 @@ export function pct(part: number, whole: number): number {
   if (whole <= 0) return 0;
   return Math.max(0, Math.min(100, Math.round((part / whole) * 100)));
 }
+
+/** Las tiendas escriben muchos nombres en mayúsculas; se muestran como oración ("Huevo mediano 6un"). */
+export function prettyName(name: string): string {
+  const letters = name.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g, '');
+  if (!letters || letters !== letters.toUpperCase()) return name;
+  const lower = name.toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+}

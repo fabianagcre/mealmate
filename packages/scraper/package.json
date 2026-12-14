@@ -1,0 +1,22 @@
+{
+  "name": "@mealmate/scraper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Scraping de precios de supermercados de Panamá para MealMate.",
+  "scripts": {
+    "scrape": "tsx src/run.ts",
+    "test": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "domhandler": "^6.0.1",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0"
+  }
+}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { Icon, IconTile } from '../components/Icon';
 import type { IconName } from '../components/icons';
+import { NoPlan } from '../components/PlanGate';
 import { Plate } from '../components/Plate';
 import { Rings } from '../components/Ring';
 import { ButtonLink, Card, ErrorState, Skeleton } from '../components/ui';
@@ -8,6 +9,7 @@ import { MEAL_META } from '../lib/catalog';
 import { money, moneyShort, pct } from '../lib/format';
 import { useMe } from '../services/queries';
 import type { MeSummary } from '../services/types';
+import { useSession } from '../lib/session';
 
 const CAT_COLORS = ['#FF375F', '#30D158', '#FF9F0A', '#0A84FF', '#C7C7CC'];
 const ACTIVITY: Record<MeSummary['activity'][number]['kind'], { bg: string; icon: IconName }> = {
@@ -25,6 +27,7 @@ function greeting(now = new Date()) {
 }
 
 export default function Dashboard() {
+  const session = useSession();
   const { data, isPending, error, refetch } = useMe();
   if (isPending) {
     return (
@@ -37,9 +40,10 @@ export default function Dashboard() {
   }
   if (error) return <ErrorState message={error.message} onRetry={() => refetch()} />;
 
+  if (!data.today || data.week.budget_cents === 0) return <NoPlan />;
   const { week, month } = data;
   const left = week.budget_cents - week.spent_cents;
-  const firstName = data.user.name.split(' ')[0];
+  const firstName = (session?.name ?? data.user.name).split(' ')[0];
   const today = new Date().toLocaleDateString('es-PA', { weekday: 'long', day: 'numeric', month: 'long' });
   const maxWeek = Math.max(data.weekly_limit_cents, ...data.weekly_spend.map((w) => w.cents)) * 1.1;
   const catTotal = data.categories.reduce((a, c) => a + c.cents, 0);
@@ -110,11 +114,11 @@ export default function Dashboard() {
         <Card className="min-w-0 flex-[3_1_460px] p-[26px]">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="m-0 text-[21px] font-bold tracking-title">
-              {data.weekly_spend.length} semanas bajo tu límite
+              {data.weekly_spend.length === 1 ? 'Costo de tu plan' : `Tus últimos ${data.weekly_spend.length} planes`}
             </h2>
             <span className="inline-flex items-center gap-1.5 text-[13px] text-ink-2">
               <span className="w-3.5 border-t-2 border-dashed border-mm-raspberry" />
-              Límite {moneyShort(data.weekly_limit_cents)}
+              Presupuesto {moneyShort(data.weekly_limit_cents)}
             </span>
           </div>
           <div className="relative mt-7 flex h-[220px] items-end gap-[clamp(10px,2.4vw,28px)]" role="img" aria-label="Gasto por semana">
@@ -152,7 +156,7 @@ export default function Dashboard() {
           </p>
           <div aria-hidden="true" className="mt-5 flex h-3.5 gap-[3px] overflow-hidden rounded-full">
             {data.categories.map((c, i) => (
-              <span key={c.label} style={{ width: `${(c.cents / catTotal) * 100}%`, background: CAT_COLORS[i] }} />
+              <span key={c.label} className="grow-x" style={{ width: `${(c.cents / catTotal) * 100}%`, background: CAT_COLORS[i] }} />
             ))}
           </div>
           <ul className="mt-[18px] mb-0 flex list-none flex-col gap-3 p-0">

@@ -73,3 +73,93 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
   - `api.md` documenta ahora las respuestas de menú, lista de compras y progreso, que faltaban.
 - **Decisión humana:** pendiente de revisión en el PR.
 - **Evidencia:** rama `agent/frontend-dev/3-web-scaffold`
+
+## 2026-12-13 · Scraping, API y motor de planificación (#4, #6, #7, #10–#13)
+
+- **Agente / modelo:** Scraper Engineer, Backend Dev y Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo
+- **Objetivo:** obtener precios reales de supermercados de Panamá y terminar el flujo completo para la entrega del 16 de diciembre.
+- **Resultado:**
+  - Evaluación de tiendas: Super 99 (Magento, precios en el HTML) y Riba Smith (precios en el HTML) permiten el scraping según su `robots.txt`. El Rey no tiene tienda web propia en Panamá y Xtra no respondió.
+  - `packages/scraper` con robots.txt, pausa de 2.5 s, tres estrategias de extracción, normalizador y cuarentena (17 pruebas).
+  - `apps/api` con NestJS y un motor de planificación que nunca supera el presupuesto (16 pruebas).
+  - Frontend conectado a la API, con estados de plan fallido, sin plan y precio de referencia.
+  - Flujo completo probado en navegador: crear plan, generar, menú, lista, comparador y presupuesto insuficiente.
+- **Limitación:** desde los entornos del agente no se puede llegar a los sitios de los supermercados (proxy), así que el scraper se prueba con HTML de muestra y la primera corrida real la hace la directora con `npm run scrape`.
+- **Decisión humana:** la directora aprobó recortar el alcance (sin Redis, BullMQ, Sentry, Grafana ni Apple) y priorizar el scraping real.
+- **Evidencia:** rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Primera corrida real del scraper
+
+- **Agente / modelo:** Scraper Engineer · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo y pruebas
+- **Objetivo:** correr el scraper contra las tiendas reales desde la computadora de la directora y corregir lo que fallara.
+- **Resultado:**
+  - Riba Smith: el nombre con la presentación estaba en el `<h3>` de la tarjeta, no en el enlace de la imagen, que a veces traía "OFERTA". Corregido: 40 de 40 productos por página con presentación.
+  - Super 99: el precio venía como texto y los listados de categoría se arman con JavaScript. Se cambió a leer el sitemap de la tienda y la página de cada producto.
+  - El límite de páginas se reparte entre categorías para cubrir lácteos, carnes y verduras.
+- **Decisión humana:** la directora pidió levantar el servidor local en su computadora; se hizo con un lanzador (`iniciar-mealmate.cmd`).
+- **Evidencia:** commits `fix(scraper)` y `feat(scraper)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Logos, fotos de productos, animación y presupuesto a mano
+
+- **Agente / modelo:** Frontend Dev y Scraper Engineer · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (UX)
+- **Objetivo:** pedido de la directora: usar los logos de las tiendas, mostrar la foto de cada producto recomendado, cambiar la animación de "Generando" por una de cocina y permitir escribir el presupuesto.
+- **Resultado:** logos en la lista, el comparador y la landing (la landing solo nombra las tiendas de las que se toman precios); foto de cada producto desde la tienda; olla al fuego con vapor, cuchara, salero e ingredientes que caen, con un ícono por paso; campo de presupuesto editable con validación de BR-02.
+- **Decisión humana:** la directora entregó los logos de Super 99, Riba Smith, El Rey y Xtra.
+- **Evidencia:** commits `feat(web)` y `feat(scraper)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Sesión con Google y rediseño en claro
+
+- **Agente / modelo:** Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (UX)
+- **Objetivo:** pedido de la directora: quitar el negro de la landing, mostrar solo las tiendas que se pueden consultar, dejar el acceso solo con Google y correo, y mejorar la app por dentro.
+- **Resultado:**
+  - Acceso con Google Identity Services (`VITE_GOOGLE_CLIENT_ID`) o con correo; sesión guardada en el navegador, cierre de sesión y rutas protegidas. Se quitó Apple.
+  - Nueva identidad visual: verde, mango y achiote sobre fondo claro; tipografías Bricolage Grotesque e Instrument Sans; el resumen de la semana es un tiquete de súper.
+  - La landing solo muestra Super 99 y Riba Smith. Machetazo, El Fuerte, El Rey y Xtra no tienen una tienda web con precios que se pueda consultar.
+- **Decisión humana:** la directora pidió no poner tiendas como "Próximamente".
+- **Evidencia:** commits `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Fotos en planes guardados y filas de la lista
+
+- **Agente / modelo:** Frontend Dev y Backend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (corrección)
+- **Objetivo:** la directora reportó que la lista de compras no mostraba las fotos de los productos.
+- **Resultado:** los planes creados antes de agregar fotos no tenían `image_url`; la API ahora la calcula desde la URL del producto al servir la lista. Cada fila muestra el ingrediente, el producto en minúsculas legibles y un botón para abrirlo en la tienda.
+- **Decisión humana:** la directora prefirió mantener el diseño actual de la landing en lugar de uno nuevo.
+- **Evidencia:** commit `fix(api)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Vuelta al diseño anterior, en claro y con animaciones
+
+- **Agente / modelo:** Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (UX)
+- **Objetivo:** pedido de la directora: volver al diseño anterior (estilo iOS), sin fondos negros, y agregar animaciones a la landing y a la app.
+- **Resultado:**
+  - Se restauró el diseño anterior y las superficies negras pasaron a verde menta; la selección negra pasó a verde.
+  - Se conservaron el acceso con Google o correo, la sesión, solo Super 99 y Riba Smith, y los arreglos de la lista.
+  - Animaciones: entradas al aparecer en pantalla, montos que cuentan, anillos que se dibujan, barras que crecen, platos que flotan, manchas de color en movimiento y entrada escalonada de cada pantalla. Se apagan con movimiento reducido.
+- **Decisión humana:** la directora prefirió el diseño anterior al rediseño "tiquete del súper".
+- **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Menú lateral animado y modo cocina en "Mi menú"
+
+- **Agente / modelo:** Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (UX)
+- **Objetivo:** pedido de la directora: mejorar el menú lateral y sus animaciones, y la sección de preparación de las recetas.
+- **Resultado:**
+  - Menú lateral con indicador que se desliza a la sección activa, íconos animados, tarjeta de la semana con barra de gasto y cajón móvil que entra deslizándose.
+  - Receta en pestañas "Ingredientes" y "Preparación": porciones ajustables que recalculan cantidades, ingredientes que se marcan como "lo tengo", pasos en línea de tiempo con el paso actual resaltado, botón "Listo" y temporizador cuando el paso indica minutos.
+  - Pruebas nuevas para el escalado de cantidades y la lectura de minutos.
+- **Decisión humana:** la directora pidió el cambio después de revisar la app.
+- **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Nuevas ilustraciones de los platos
+
+- **Agente / modelo:** Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (UX)
+- **Objetivo:** pedido de la directora: mejorar las figuras de las comidas.
+- **Resultado:** cada una de las 23 recetas tiene su propio dibujo vista desde arriba con los alimentos reales (arroz con granos, lentejas, frijoles, tajadas de maduro, huevo frito, tortillas de maíz, pasta con salsa, ensaladas) y el sancocho, la sopa y la avena se sirven en tazón. Los detalles salen de un generador con semilla, así cada plato se ve siempre igual.
+- **Decisión humana:** la directora pidió el cambio después de revisar la app.
+- **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`

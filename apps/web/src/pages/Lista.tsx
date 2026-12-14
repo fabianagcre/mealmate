@@ -1,21 +1,26 @@
 import { useState } from 'react';
 import { Icon } from '../components/Icon';
+import { ProductThumb } from '../components/ProductThumb';
+import { StoreLogo } from '../components/StoreLogo';
 import { Button, ButtonLink, Card, ErrorState, PageHeader, SegmentedControl, Skeleton } from '../components/ui';
-import { STORE_META } from '../lib/catalog';
-import { getCurrentPlanId } from '../lib/current-plan';
-import { money, pct } from '../lib/format';
+import { storeMeta } from '../lib/catalog';
+import { PlanGate } from '../components/PlanGate';
+import { money, pct, prettyName } from '../lib/format';
 import { filterStores, shoppingProgress } from '../lib/shopping';
 import { useShoppingList, useToggleItem } from '../services/queries';
 import type { ShoppingList, StoreId } from '../services/types';
 
 function listAsText(list: ShoppingList): string {
   return list.stores
-    .map((s) => [`${STORE_META[s.store].name} (${money(s.subtotal_cents)})`, ...s.items.map((i) => `- ${i.product_name}, ${i.quantity}`)].join('\n'))
+    .map((s) => [`${storeMeta(s.store).name} (${money(s.subtotal_cents)})`, ...s.items.map((i) => `- ${i.product_name}, ${i.quantity}`)].join('\n'))
     .join('\n\n');
 }
 
 export default function Lista() {
-  const planId = getCurrentPlanId();
+  return <PlanGate>{(planId) => <ListaView planId={planId} />}</PlanGate>;
+}
+
+function ListaView({ planId }: { planId: string }) {
   const { data, isPending, error, refetch } = useShoppingList(planId);
   const toggle = useToggleItem(planId);
   const [filter, setFilter] = useState<StoreId | 'all'>('all');
@@ -41,7 +46,7 @@ export default function Lista() {
   return (
     <>
       <PageHeader
-        eyebrow={`Plan · ${data.stores.length} supermercados`}
+        eyebrow={`Plan · ${data.stores.filter((s) => s.store !== 'referencia').length} supermercados`}
         eyebrowColor="#C4153C"
         title="Lista de compras"
         subtitle="Cada producto, en el supermercado donde sale más barato hoy."
@@ -50,7 +55,7 @@ export default function Lista() {
             label="Filtrar por supermercado"
             value={filter}
             onChange={setFilter}
-            options={[{ value: 'all' as const, label: 'Todos' }, ...data.stores.map((s) => ({ value: s.store, label: STORE_META[s.store].name }))]}
+            options={[{ value: 'all' as const, label: 'Todos' }, ...data.stores.map((s) => ({ value: s.store, label: storeMeta(s.store).name }))]}
           />
         }
       />
@@ -58,42 +63,45 @@ export default function Lista() {
       <div className="flex flex-wrap items-start gap-5">
         <div className="flex min-w-0 flex-[3_1_520px] flex-col gap-5">
           {filterStores(data, filter).map((g) => {
-            const meta = STORE_META[g.store];
+            const meta = storeMeta(g.store);
             return (
               <Card key={g.store} className="overflow-hidden">
                 <div className="flex items-center gap-3 border-b border-fill px-5 py-[18px]">
-                  <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-control text-sm font-bold text-white" style={{ background: meta.color }}>
-                    {meta.initials}
-                  </span>
+                  <StoreLogo store={g.store} height={40} />
                   <span className="min-w-0 flex-1">
                     <h2 className="m-0 text-[19px] font-bold tracking-title">{meta.name}</h2>
-                    <span className="block text-[13px] text-ink-2">{g.items.length} productos</span>
+                    <span className="block text-[13px] text-ink-2">
+                      {g.store === 'referencia' ? 'No encontrados en línea hoy · precio estimado' : `${g.items.length} productos`}
+                    </span>
                   </span>
                   <span className="text-[19px] font-bold tracking-title whitespace-nowrap">{money(g.subtotal_cents)}</span>
                 </div>
                 <ul className="m-0 list-none px-2 pt-0 pb-2">
                   {g.items.map((it) => (
-                    <li key={it.id}>
+                    <li key={it.id} className="flex items-center border-b border-fog last:border-b-0">
                       <button
                         type="button"
                         role="checkbox"
                         aria-checked={it.checked}
                         onClick={() => toggle.mutate({ item: it, value: !it.checked })}
-                        className="flex w-full cursor-pointer items-center gap-3.5 border-0 border-b border-fog bg-transparent p-3 text-left text-ink"
+                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 border-0 bg-transparent p-3 text-left text-ink transition active:scale-[0.99]"
                       >
                         <span
                           aria-hidden="true"
                           className={`flex size-6 flex-none items-center justify-center rounded-full ${
-                            it.checked ? 'bg-mm-green' : 'bg-white shadow-[inset_0_0_0_1.5px_#C7C7CC]'
+                            it.checked ? 'bg-mm-green transition-colors' : 'bg-white shadow-[inset_0_0_0_1.5px_#C7C7CC] transition-colors'
                           }`}
                         >
-                          {it.checked && <Icon name="check" size={13} strokeWidth={3.5} color="#000000" />}
+                          {it.checked && <span className="pop flex"><Icon name="check" size={13} strokeWidth={3.5} color="#FFFFFF" /></span>}
                         </span>
+                        <ProductThumb src={it.image_url} alt={it.product_name} size={60} />
                         <span className="min-w-0 flex-1">
-                          <span className={`block text-base font-medium ${it.checked ? 'text-ink-3 line-through' : ''}`}>{it.product_name}</span>
-                          <span className="block text-[13px] text-ink-2">
-                            {it.quantity} · {it.category}
-                            {it.stale && <span className="text-mm-tangerine-ink"> · precio desactualizado</span>}
+                          <span className={`block text-base font-semibold ${it.checked ? 'text-ink-3 line-through' : ''}`}>{it.ingredient}</span>
+                          <span className="block truncate text-[14px] text-ink-2">{prettyName(it.product_name)}</span>
+                          <span className="block text-[13px] text-ink-3">
+                            {it.quantity}
+                            {it.stale && <span className="text-mm-tangerine-ink">, precio desactualizado</span>}
+                            {it.reference && <span className="text-mm-tangerine-ink">, precio estimado</span>}
                           </span>
                         </span>
                         {it.on_sale && (
@@ -103,6 +111,20 @@ export default function Lista() {
                           {money(it.price_cents)}
                         </span>
                       </button>
+                      {it.url ? (
+                        <a
+                          href={it.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Ver ${it.ingredient.toLowerCase()} en ${meta.name}`}
+                          title={`Ver en ${meta.name}`}
+                          className="mr-2 flex size-9 flex-none items-center justify-center rounded-full text-ink-3 transition hover:bg-fill hover:text-mm-link"
+                        >
+                          <Icon name="external" size={17} />
+                        </a>
+                      ) : (
+                        <span className="mr-2 size-9 flex-none" />
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -120,14 +142,14 @@ export default function Lista() {
             </div>
             <div aria-hidden="true" className="mt-[22px] flex h-2 gap-0.5 overflow-hidden rounded-full bg-graphite-2">
               {data.stores.map((s) => (
-                <span key={s.store} style={{ width: `${(s.subtotal_cents / data.total_cents) * 100}%`, background: STORE_META[s.store].color }} />
+                <span key={s.store} className="grow-x" style={{ width: `${(s.subtotal_cents / data.total_cents) * 100}%`, background: storeMeta(s.store).color }} />
               ))}
             </div>
             <ul className="mt-3.5 mb-0 flex list-none flex-col gap-2.5 p-0">
               {data.stores.map((s) => (
                 <li key={s.store} className="flex items-center gap-2.5 text-[15px]">
-                  <span className="size-2.5 rounded-full" style={{ background: STORE_META[s.store].color }} />
-                  <span className="flex-1">{STORE_META[s.store].name}</span>
+                  <span className="size-2.5 rounded-full" style={{ background: storeMeta(s.store).color }} />
+                  <span className="flex-1">{storeMeta(s.store).name}</span>
                   <span className="font-semibold">{money(s.subtotal_cents)}</span>
                 </li>
               ))}
@@ -148,7 +170,7 @@ export default function Lista() {
               aria-valuemax={100}
               className="mt-2.5 h-2 overflow-hidden rounded-full bg-fill"
             >
-              <div className="h-full rounded-full bg-mm-green transition-[width]" style={{ width: `${pct(done, total)}%` }} />
+              <div className="h-full rounded-full bg-mm-green transition-[width] duration-500" style={{ width: `${pct(done, total)}%` }} />
             </div>
             <p className="mt-3 mb-0 text-[13px] text-ink-2">Toca un producto para marcarlo como comprado.</p>
           </Card>

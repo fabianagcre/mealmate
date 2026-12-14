@@ -32,7 +32,7 @@ export function Card({
   as?: 'section' | 'div' | 'article' | 'aside';
 }) {
   return (
-    <Tag className={`rounded-card ${dark ? 'bg-black text-fog' : 'bg-white'} ${className}`}>{children}</Tag>
+    <Tag className={`rounded-card ${dark ? 'bg-mint text-ink shadow-[inset_0_0_0_1px_#C3E6CF]' : 'bg-white'} ${className}`}>{children}</Tag>
   );
 }
 
@@ -40,7 +40,7 @@ export function Chip({
   selected,
   onToggle,
   children,
-  tone = '#1D1D1F',
+  tone = '#1A7F37',
 }: {
   selected: boolean;
   onToggle: () => void;
@@ -110,7 +110,7 @@ export function Stat({
   dark?: boolean;
 }) {
   return (
-    <div className={`rounded-[20px] px-5 py-[18px] ${dark ? 'bg-black text-fog' : 'bg-white'}`}>
+    <div className={`rounded-[20px] px-5 py-[18px] ${dark ? 'bg-mint text-ink shadow-[inset_0_0_0_1px_#C3E6CF]' : 'bg-white'}`}>
       <div className={`text-[13px] ${dark ? 'text-ink-dark-2' : 'text-ink-2'}`}>{label}</div>
       <div className="text-[30px] font-bold tracking-[-0.04em] whitespace-nowrap">{value}</div>
       {note && <div className={`text-[13px] ${noteClass}`}>{note}</div>}

@@ -1,4 +1,6 @@
-import { useId } from 'react';
+import { useId, useMemo } from 'react';
+import { GRADIENTS, rng } from '../lib/food-art';
+import { dishFor } from '../lib/plate-recipes';
 import { paletteFor, type PlatePalette } from './plate-palettes';
 
 interface PlateProps {
@@ -10,60 +12,75 @@ interface PlateProps {
   className?: string;
 }
 
-/** Plato ilustrado: el motivo de marca que reemplaza a las fotos de comida. */
+/** Plato ilustrado visto desde arriba, con la comida de cada receta. */
 export function Plate({ recipeId = '', palette, label, ratio = '1 / 1', radius = 28, className = '' }: PlateProps) {
-  const p = { ...paletteFor(recipeId), ...palette };
+  const bg = palette?.bg ?? paletteFor(recipeId).bg;
   const uid = useId().replace(/:/g, '');
   const id = (n: string) => `${n}-${uid}`;
+  const dish = dishFor(recipeId);
+  const food = useMemo(
+    () => dish.draw({ u: (n) => `url(#${n}-${uid})`, rnd: rng(recipeId || label) }),
+    [dish, uid, recipeId, label],
+  );
+  const glaze = dish.glaze ?? '#7FB7E6';
+
   return (
-    <div className={`w-full overflow-hidden ${className}`} style={{ aspectRatio: ratio, borderRadius: radius, background: p.bg }}>
+    <div className={`w-full overflow-hidden ${className}`} style={{ aspectRatio: ratio, borderRadius: radius, background: bg }}>
       <svg viewBox="0 0 200 200" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label={label}>
         <defs>
-          <radialGradient id={id('plate')} cx="0.42" cy="0.36" r="0.7">
-            <stop offset="0" stopColor="#FFFFFF" />
-            <stop offset="0.82" stopColor="#F1F1F4" />
-            <stop offset="1" stopColor="#D9D9DE" />
-          </radialGradient>
-          <radialGradient id={id('well')} cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0.86" stopColor="#FAFAFB" />
-            <stop offset="1" stopColor="#E4E4E8" />
-          </radialGradient>
-          <radialGradient id={id('shine')} cx="0.35" cy="0.3" r="0.6">
-            <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id={id('shade')} cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0.6" stopColor="#000000" stopOpacity="0.28" />
-            <stop offset="1" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <ellipse cx="108" cy="116" rx="96" ry="92" fill={`url(#${id('shade')})`} />
-        <circle cx="100" cy="100" r="86" fill={`url(#${id('plate')})`} />
-        <circle cx="100" cy="100" r="66" fill={`url(#${id('well')})`} />
-        <g transform={`rotate(${p.rot} 100 100)`}>
-          <path d="M58 82 C54 50 98 42 115 60 C131 76 122 106 98 110 C76 114 61 102 58 82 Z" fill={p.a} />
-          <path d="M58 82 C54 50 98 42 115 60 C131 76 122 106 98 110 C76 114 61 102 58 82 Z" fill={`url(#${id('shine')})`} />
-          {[
-            [76, 70, 2.8],
-            [92, 85, 2.4],
-            [72, 93, 2.6],
-            [103, 69, 2.2],
-            [86, 62, 2],
-          ].map(([cx, cy, r]) => (
-            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fill="#FFFFFF" opacity="0.7" />
+          {GRADIENTS.map(([name, from, to]) => (
+            <radialGradient key={name} id={id(name)} cx="0.38" cy="0.32" r="0.8">
+              <stop offset="0" stopColor={from} />
+              <stop offset="1" stopColor={to} />
+            </radialGradient>
           ))}
-          <path d="M107 113 C124 97 153 104 153 127 C153 149 127 157 111 146 C98 137 96 121 107 113 Z" fill={p.b} />
-          <path d="M107 113 C124 97 153 104 153 127 C153 149 127 157 111 146 C98 137 96 121 107 113 Z" fill={`url(#${id('shine')})`} />
-          <path d="M115 121 C127 113 141 118 144 129" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" opacity="0.45" />
-          <circle cx="69" cy="129" r="13" fill={p.c} />
-          <circle cx="88" cy="142" r="10" fill={p.c} />
-          <circle cx="66" cy="151" r="8" fill={p.c} />
-          <circle cx="65" cy="125" r="4" fill="#FFFFFF" opacity="0.35" />
-          <circle cx="85" cy="139" r="3" fill="#FFFFFF" opacity="0.35" />
-          <path d="M127 63 Q144 53 154 70 Q137 79 127 63 Z" fill={p.c} />
-          <path d="M129 65 L151 69" stroke="#FFFFFF" strokeWidth="1.6" opacity="0.55" />
-        </g>
-        <ellipse cx="72" cy="58" rx="34" ry="14" fill="#FFFFFF" opacity="0.35" transform="rotate(-30 72 58)" />
+          <radialGradient id={id('shadow')} cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0.7" stopColor="#3A2A10" stopOpacity="0.22" />
+            <stop offset="1" stopColor="#3A2A10" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={id('rim')} x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+            <stop offset="0" stopColor="#FFFFFF" />
+            <stop offset="0.6" stopColor="#F3F2EF" />
+            <stop offset="1" stopColor="#DEDCD6" />
+          </linearGradient>
+          <radialGradient id={id('well')} cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0.88" stopColor="#FCFBF8" />
+            <stop offset="1" stopColor="#E7E4DD" />
+          </radialGradient>
+          <linearGradient id={id('glaze')} x1="0.1" y1="0.1" x2="0.9" y2="0.95">
+            <stop offset="0" stopColor={glaze} stopOpacity="0.75" />
+            <stop offset="1" stopColor={glaze} />
+          </linearGradient>
+          <radialGradient id={id('inner')} cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0.82" stopColor="#000000" stopOpacity="0" />
+            <stop offset="1" stopColor="#000000" stopOpacity="0.22" />
+          </radialGradient>
+          <clipPath id={id('clip')}>
+            <circle cx="100" cy="100" r={dish.vessel === 'bowl' ? 64 : 84} />
+          </clipPath>
+        </defs>
+
+        <ellipse cx="106" cy="110" rx="96" ry="94" fill={`url(#${id('shadow')})`} />
+
+        {dish.vessel === 'plate' ? (
+          <>
+            <circle cx="100" cy="100" r="88" fill={`url(#${id('rim')})`} />
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#D6D3CB" strokeWidth="0.8" />
+            <circle cx="100" cy="100" r="68" fill={`url(#${id('well')})`} />
+            <circle cx="100" cy="100" r="68" fill="none" stroke="#E2DFD7" strokeWidth="1" />
+          </>
+        ) : (
+          <>
+            <circle cx="100" cy="100" r="86" fill={`url(#${id('glaze')})`} />
+            <circle cx="100" cy="100" r="78" fill="none" stroke="#FFFFFF" strokeWidth="1.2" opacity="0.45" />
+            <circle cx="100" cy="100" r="66" fill="#FFFFFF" />
+          </>
+        )}
+
+        <g clipPath={`url(#${id('clip')})`}>{food}</g>
+
+        {dish.vessel === 'bowl' && <circle cx="100" cy="100" r="64" fill={`url(#${id('inner')})`} />}
+        <path d="M38 74 A66 66 0 0 1 86 32" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" fill="none" opacity="0.7" />
       </svg>
     </div>
   );

@@ -27,8 +27,8 @@ export function savingsVsCheapestSingle(c: Comparison): number {
 
 /** Cuántos productos gana cada tienda (mejor precio por unidad, BR-12). */
 export function winsByStore(c: Comparison): Record<StoreId, number> {
-  const wins = { 'el-rey': 0, 'super-99': 0, xtra: 0, 'riba-smith': 0 } as Record<StoreId, number>;
-  for (const it of c.items) wins[it.best] += 1;
+  const wins = {} as Record<StoreId, number>;
+  for (const it of c.items) wins[it.best] = (wins[it.best] ?? 0) + 1;
   return wins;
 }
 
