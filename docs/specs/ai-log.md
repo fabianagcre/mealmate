@@ -142,4 +142,3 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
   - Animaciones: entradas al aparecer en pantalla, montos que cuentan, anillos que se dibujan, barras que crecen, platos que flotan, manchas de color en movimiento y entrada escalonada de cada pantalla. Se apagan con movimiento reducido.
 - **Decisión humana:** la directora prefirió el diseño anterior al rediseño "tiquete del súper".
 - **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
-
