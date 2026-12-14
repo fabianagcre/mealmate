@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### Agregado
 
+- Pruebas E2E con Playwright (flujo principal en escritorio y móvil) y de integración de la API, ejecutadas en el CI.
+
 - Modo cocina en "Mi menú": porciones ajustables, ingredientes para marcar, pasos con avance y temporizador.
 
 - Inicio de sesión con Google o con correo, con cierre de sesión; la app pide sesión para generar planes.
@@ -30,6 +32,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Logos de las tiendas, foto de cada producto en la lista, animación de cocina al generar el plan y presupuesto escrito a mano.
 
 ### Corregido
+
+- Claves repetidas en la actividad reciente del resumen.
 
 - La lista de compras muestra la foto de cada producto también en planes guardados antes de esta función.
 

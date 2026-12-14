@@ -163,3 +163,13 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Resultado:** cada una de las 23 recetas tiene su propio dibujo vista desde arriba con los alimentos reales (arroz con granos, lentejas, frijoles, tajadas de maduro, huevo frito, tortillas de maíz, pasta con salsa, ensaladas) y el sancocho, la sopa y la avena se sirven en tazón. Los detalles salen de un generador con semilla, así cada plato se ve siempre igual.
 - **Decisión humana:** la directora pidió el cambio después de revisar la app.
 - **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Pruebas E2E y de integración de la API
+
+- **Agente / modelo:** QA Tester · Claude Opus 5.5 (Claude Code)
+- **Fase:** Testing
+- **Objetivo:** cumplir el entregable de pruebas automatizadas del documento del curso (issue #17).
+- **Resultado:** Playwright con dos archivos. `flujo-principal.spec.ts` recorre en escritorio y en móvil: sesión obligatoria, crear cuenta, generar un plan, marcar un paso de receta, marcar un producto de la lista y abrir el comparador. `api.spec.ts` prueba la API real y verifica BR-01, BR-02, BR-04, BR-05 y BR-13. Nuevo trabajo "Pruebas E2E" en el CI con el reporte como artefacto si falla.
+- **Hallazgo:** las pruebas detectaron claves repetidas en la actividad reciente del resumen cuando dos planes tienen el mismo nombre; se corrigió.
+- **Decisión humana:** la directora pidió cubrir todos los entregables del documento.
+- **Evidencia:** PR de `agent/qa-tester/17-pruebas-e2e` hacia `dev`
