@@ -32,7 +32,7 @@ export function Card({
   as?: 'section' | 'div' | 'article' | 'aside';
 }) {
   return (
-    <Tag className={`rounded-card ${dark ? 'bg-black text-fog' : 'bg-white'} ${className}`}>{children}</Tag>
+    <Tag className={`rounded-card border border-line bg-white ${dark ? 'border-mm-green/30' : ''} ${className}`}>{children}</Tag>
   );
 }
 
@@ -40,7 +40,7 @@ export function Chip({
   selected,
   onToggle,
   children,
-  tone = '#1D1D1F',
+  tone = '#1F7A4D',
 }: {
   selected: boolean;
   onToggle: () => void;
@@ -53,8 +53,8 @@ export function Chip({
       type="button"
       aria-pressed={selected}
       onClick={onToggle}
-      className="h-10 cursor-pointer rounded-full px-4 text-[15px] font-medium transition"
-      style={selected ? { background: tone, color: '#FFFFFF' } : { background: '#F2F2F5', color: '#1D1D1F' }}
+      className="h-10 cursor-pointer rounded-[10px] border-0 px-4 text-[15px] font-medium transition"
+      style={selected ? { background: tone, color: '#FFFFFF' } : { background: '#E9F0EA', color: '#13251C' }}
     >
       {children}
     </button>
@@ -75,7 +75,7 @@ export function SegmentedControl<T extends string | number>({
   size?: 'sm' | 'md';
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex flex-wrap rounded-[11px] bg-[#E3E3E8] p-[3px]">
+    <div role="group" aria-label={label} className="inline-flex flex-wrap rounded-[11px] bg-fill-2 p-[3px]">
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -85,7 +85,7 @@ export function SegmentedControl<T extends string | number>({
             aria-pressed={on}
             onClick={() => onChange(o.value)}
             className={`cursor-pointer rounded-[9px] px-3.5 text-sm text-ink transition ${size === 'sm' ? 'h-8' : 'h-[34px]'} ${
-              on ? 'bg-white font-semibold shadow-[0_2px_6px_rgba(0,0,0,0.12)]' : 'font-medium'
+              on ? 'bg-white font-semibold text-mm-green-ink shadow-[0_1px_2px_rgba(19,37,28,0.12)]' : 'font-medium text-ink-2'
             }`}
           >
             {o.label}
@@ -110,9 +110,9 @@ export function Stat({
   dark?: boolean;
 }) {
   return (
-    <div className={`rounded-[20px] px-5 py-[18px] ${dark ? 'bg-black text-fog' : 'bg-white'}`}>
-      <div className={`text-[13px] ${dark ? 'text-ink-dark-2' : 'text-ink-2'}`}>{label}</div>
-      <div className="text-[30px] font-bold tracking-[-0.04em] whitespace-nowrap">{value}</div>
+    <div className={`rounded-card border px-5 py-4 ${dark ? 'border-mm-green/30 bg-mm-green-soft' : 'border-line bg-white'}`}>
+      <div className="text-[13px] text-ink-2">{label}</div>
+      <div className="font-display text-[28px] font-bold tracking-[-0.02em] whitespace-nowrap">{value}</div>
       {note && <div className={`text-[13px] ${noteClass}`}>{note}</div>}
     </div>
   );
@@ -120,13 +120,13 @@ export function Stat({
 
 export function PageHeader({
   eyebrow,
-  eyebrowColor,
   title,
   subtitle,
   actions,
 }: {
-  eyebrow: string;
-  eyebrowColor: string;
+  /** Dato de contexto; se muestra solo si no hay subtítulo. */
+  eyebrow?: string;
+  eyebrowColor?: string;
   title: string;
   subtitle?: string;
   actions?: ReactNode;
@@ -134,11 +134,10 @@ export function PageHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p className="m-0 text-[15px] font-semibold" style={{ color: eyebrowColor }}>
-          {eyebrow}
-        </p>
-        <h1 className="mt-0.5 mb-0 text-[32px] font-bold tracking-display sm:text-[40px]">{title}</h1>
-        {subtitle && <p className="mt-1.5 mb-0 text-[17px] text-ink-2">{subtitle}</p>}
+        <h1 className="m-0 text-[32px] leading-[1.05] font-extrabold tracking-[-0.03em] sm:text-[40px]">{title}</h1>
+        {(subtitle || eyebrow) && (
+          <p className="mt-2 mb-0 max-w-[62ch] text-[16px] text-ink-2">{subtitle ?? eyebrow}</p>
+        )}
       </div>
       {actions && <div className="flex flex-wrap gap-2.5">{actions}</div>}
     </div>
@@ -146,12 +145,12 @@ export function PageHeader({
 }
 
 export function Skeleton({ className = '' }: { className?: string }) {
-  return <div aria-hidden="true" className={`animate-pulse rounded-card bg-white/70 ${className}`} />;
+  return <div aria-hidden="true" className={`animate-pulse rounded-card bg-fill ${className}`} />;
 }
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div role="alert" className="rounded-card bg-white p-6">
+    <div role="alert" className="rounded-card border border-line bg-white p-6">
       <p className="m-0 font-semibold">No pudimos cargar esta información.</p>
       <p className="mt-1 mb-0 text-ink-2">{message}</p>
       {onRetry && (

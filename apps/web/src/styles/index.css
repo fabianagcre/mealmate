@@ -6,35 +6,38 @@
  * mandarina = nutrición, frambuesa = ahorro y alertas.
  */
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', Inter, 'Helvetica Neue',
-    Arial, sans-serif;
+  /* Identidad "tiquete del súper": hoja para acciones, mango para dinero, achiote para alertas. */
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
 
-  --color-mm-green: #30d158;
-  --color-mm-green-ink: #1a7f37;
-  --color-mm-tangerine: #ff9f0a;
-  --color-mm-tangerine-ink: #c26a00;
-  --color-mm-raspberry: #ff375f;
-  --color-mm-raspberry-ink: #c4153c;
-  --color-mm-blue: #0a84ff;
-  --color-mm-link: #0071e3;
-  --color-mm-teal: #40c8e0;
-  --color-mm-purple: #bf5af2;
+  --color-mm-green: #1f7a4d;
+  --color-mm-green-ink: #17603c;
+  --color-mm-green-soft: #e3f1e8;
+  --color-mm-tangerine: #e5a100;
+  --color-mm-tangerine-ink: #8a5a00;
+  --color-mm-mango-soft: #fdf3d6;
+  --color-mm-raspberry: #d9481c;
+  --color-mm-raspberry-ink: #b23a15;
+  --color-mm-blue: #1f6fb2;
+  --color-mm-link: #1f6fb2;
+  --color-mm-teal: #2a8c84;
+  --color-mm-purple: #6b4fa0;
 
-  --color-ink: #1d1d1f;
-  --color-ink-2: #6e6e73;
-  --color-ink-3: #86868b;
-  --color-ink-dark-2: #a1a1a6;
-  --color-fog: #f5f5f7;
-  --color-fill: #f2f2f5;
-  --color-fill-2: #e9e9ee;
-  --color-line: #e5e5ea;
-  --color-line-2: #d2d2d7;
-  --color-graphite: #1c1c1e;
-  --color-graphite-2: #2c2c2e;
+  --color-ink: #13251c;
+  --color-ink-2: #4f6157;
+  --color-ink-3: #62736a;
+  --color-ink-dark-2: #c9d6cd;
+  --color-fog: #f1f5f0;
+  --color-fill: #e9f0ea;
+  --color-fill-2: #dfe8e1;
+  --color-line: #dce5de;
+  --color-line-2: #c5d2c8;
+  --color-graphite: #1c3328;
+  --color-graphite-2: #26402f;
 
   --radius-control: 10px;
-  --radius-card: 24px;
-  --radius-card-lg: 28px;
+  --radius-card: 16px;
+  --radius-card-lg: 18px;
 
   --tracking-tightest: -0.055em;
   --tracking-display: -0.045em;
@@ -54,7 +57,13 @@
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
-    letter-spacing: -0.01em;
+    font-feature-settings: 'tnum' 1;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
   }
   body {
     @apply bg-fog font-sans text-ink;
@@ -64,17 +73,28 @@
     font-family: inherit;
   }
   :focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--color-mm-blue) 60%, transparent);
+    outline: 3px solid color-mix(in srgb, var(--color-mm-green) 55%, transparent);
     outline-offset: 2px;
   }
 }
 
 @layer utilities {
-  .text-gradient-green {
-    background: linear-gradient(90deg, #30d158, #40c8e0);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* Borde perforado de tiquete (arriba y abajo). */
+  .ticket {
+    --hole: 7px;
+    background: #fff;
+    -webkit-mask:
+      radial-gradient(circle at 50% 0, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) top / 18px 51% repeat-x,
+      radial-gradient(circle at 50% 100%, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) bottom / 18px 51% repeat-x;
+    mask:
+      radial-gradient(circle at 50% 0, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) top / 18px 51% repeat-x,
+      radial-gradient(circle at 50% 100%, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) bottom / 18px 51% repeat-x;
+  }
+  .dotted-leader {
+    flex: 1;
+    border-bottom: 2px dotted var(--color-line-2);
+    transform: translateY(-4px);
+    min-width: 12px;
   }
   .text-gradient-hero {
     background: linear-gradient(90deg, #30d158 0%, #40c8e0 55%, #0a84ff 100%);

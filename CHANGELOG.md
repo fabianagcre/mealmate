@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### Agregado
 
+- Inicio de sesión con Google o con correo, con cierre de sesión; la app pide sesión para generar planes.
+
 - Estructura inicial del repositorio (monorepo con `apps/` y `packages/`).
 - Specs v1: outcome, arquitectura, reglas de negocio, modelo de datos, API, criterios de aceptación y AI Development Log.
 - Diagrama de arquitectura de alto nivel (v1, original).
@@ -26,6 +28,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Logos de las tiendas, foto de cada producto en la lista, animación de cocina al generar el plan y presupuesto escrito a mano.
 
 ### Cambiado
+
+- Rediseño en claro de la landing y de la app: sin fondos negros, el resumen semanal como tiquete de súper y solo las tiendas con precios en línea (Super 99 y Riba Smith).
 
 - El frontend usa la API real por defecto; los datos de demostración quedan solo para las pruebas.
 - Se quitan Redis, BullMQ, Sentry, Grafana y el login con Apple del alcance (ADR-07 a ADR-10).

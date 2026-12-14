@@ -109,3 +109,15 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Resultado:** logos en la lista, el comparador y la landing (la landing solo nombra las tiendas de las que se toman precios); foto de cada producto desde la tienda; olla al fuego con vapor, cuchara, salero e ingredientes que caen, con un ícono por paso; campo de presupuesto editable con validación de BR-02.
 - **Decisión humana:** la directora entregó los logos de Super 99, Riba Smith, El Rey y Xtra.
 - **Evidencia:** commits `feat(web)` y `feat(scraper)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Sesión con Google y rediseño en claro
+
+- **Agente / modelo:** Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (UX)
+- **Objetivo:** pedido de la directora: quitar el negro de la landing, mostrar solo las tiendas que se pueden consultar, dejar el acceso solo con Google y correo, y mejorar la app por dentro.
+- **Resultado:**
+  - Acceso con Google Identity Services (`VITE_GOOGLE_CLIENT_ID`) o con correo; sesión guardada en el navegador, cierre de sesión y rutas protegidas. Se quitó Apple.
+  - Nueva identidad visual: verde, mango y achiote sobre fondo claro; tipografías Bricolage Grotesque e Instrument Sans; el resumen de la semana es un tiquete de súper.
+  - La landing solo muestra Super 99 y Riba Smith. Machetazo, El Fuerte, El Rey y Xtra no tienen una tienda web con precios que se pueda consultar.
+- **Decisión humana:** la directora pidió no poner tiendas como "Próximamente".
+- **Evidencia:** commits `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`

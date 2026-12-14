@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Icon, IconTile } from '../components/Icon';
+import { Icon } from '../components/Icon';
 import { Button, Card, Chip, PageHeader, SegmentedControl } from '../components/ui';
 import { APPLIANCE_META, PREFERENCES, RESTRICTIONS } from '../lib/catalog';
 import { money, moneyShort } from '../lib/format';
@@ -61,8 +61,6 @@ export default function Configurar() {
   return (
     <>
       <PageHeader
-        eyebrow="Nuevo plan"
-        eyebrowColor="#0071E3"
         title="Cuéntanos de tu semana."
         subtitle="Ajusta lo que quieras. El resumen se actualiza al instante."
       />
@@ -78,11 +76,11 @@ export default function Configurar() {
                   aria-label="Restar $10"
                   disabled={budget - STEP < MIN_BUDGET_CENTS}
                   onClick={() => setBudget((b) => Math.max(MIN_BUDGET_CENTS, Math.round((b - STEP) / STEP) * STEP))}
-                  className="size-11 cursor-pointer rounded-full border-0 bg-fill text-2xl text-ink disabled:opacity-40"
+                  className="size-11 cursor-pointer rounded-[10px] border-0 bg-fill text-2xl text-ink disabled:opacity-40"
                 >
                   −
                 </button>
-                <label className="flex items-baseline justify-center text-[56px] leading-none font-bold tracking-tightest sm:text-[64px]">
+                <label className="flex items-baseline justify-center font-display text-[56px] leading-none font-extrabold tracking-[-0.03em] sm:text-[64px]">
                   <span aria-hidden="true">$</span>
                   <input
                     aria-labelledby="budget-label"
@@ -97,7 +95,7 @@ export default function Configurar() {
                     }}
                     onBlur={() => setBudgetText(formatBudget(budget))}
                     onFocus={(e) => e.target.select()}
-                    className="w-[4.2ch] min-w-0 border-0 border-b-2 border-dashed border-line-2 bg-transparent p-0 text-left font-bold tracking-tightest text-ink outline-none focus:border-mm-green"
+                    className="w-[4.2ch] min-w-0 border-0 border-b-2 border-dashed border-line-2 bg-transparent p-0 text-left font-display font-extrabold tracking-[-0.03em] text-ink outline-none focus:border-mm-green"
                     style={{ width: `${Math.max(2, budgetText.length) + 0.4}ch` }}
                   />
                 </label>
@@ -105,7 +103,7 @@ export default function Configurar() {
                   type="button"
                   aria-label="Sumar $10"
                   onClick={() => setBudget((b) => Math.round((b + STEP) / STEP) * STEP)}
-                  className="size-11 cursor-pointer rounded-full border-0 bg-fill text-2xl text-ink"
+                  className="size-11 cursor-pointer rounded-[10px] border-0 bg-fill text-2xl text-ink"
                 >
                   +
                 </button>
@@ -120,8 +118,8 @@ export default function Configurar() {
                     type="button"
                     aria-pressed={v === budget}
                     onClick={() => setBudget(v)}
-                    className={`h-9 cursor-pointer rounded-full border-0 px-3.5 text-[15px] font-medium ${
-                      v === budget ? 'bg-ink text-white' : 'bg-fill text-ink'
+                    className={`h-9 cursor-pointer rounded-[10px] border-0 px-3.5 text-[15px] font-medium ${
+                      v === budget ? 'bg-mm-green text-white' : 'bg-fill text-ink'
                     }`}
                   >
                     {moneyShort(v)}
@@ -134,7 +132,7 @@ export default function Configurar() {
           <Card className="overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-fill px-[22px] py-[18px]">
               <span className="flex items-center gap-3 text-[17px]">
-                <IconTile name="calendar" bg="#0A84FF" size={30} radius={8} />
+                <Icon name="calendar" size={20} color="#1F7A4D" />
                 Duración
               </span>
               <SegmentedControl
@@ -147,7 +145,7 @@ export default function Configurar() {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 px-[22px] py-[18px]">
               <span className="flex items-center gap-3 text-[17px]" id="people-label">
-                <IconTile name="people" bg="#BF5AF2" size={30} radius={8} />
+                <Icon name="people" size={20} color="#1F7A4D" />
                 Personas
               </span>
               <div className="inline-flex items-center gap-1 rounded-control bg-fill-2 p-[3px]">
@@ -208,15 +206,15 @@ export default function Configurar() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => setAppl((l) => toggle(l, a.id))}
-                    className={`relative flex cursor-pointer flex-col items-center gap-2.5 rounded-[18px] border-0 px-3 pt-[18px] pb-3.5 text-ink ${
-                      on ? 'bg-white shadow-[inset_0_0_0_2px_#30D158]' : 'bg-fog'
+                    className={`relative flex cursor-pointer flex-col items-center gap-2 rounded-[12px] border px-3 pt-4 pb-3 text-ink ${
+                      on ? 'border-mm-green bg-mm-green-soft' : 'border-line bg-white'
                     }`}
                   >
-                    <IconTile d={meta?.d} bg={on ? (meta?.tile ?? '#8E8E93') : '#C7C7CC'} size={48} radius={13} />
+                    <Icon d={meta?.d} size={30} strokeWidth={1.8} color={on ? '#1F7A4D' : '#62736A'} />
                     <span className="text-sm font-medium">{a.name}</span>
                     {on && (
                       <span aria-hidden="true" className="absolute top-2 right-2 flex size-5 items-center justify-center rounded-full bg-mm-green">
-                        <Icon name="check" size={12} strokeWidth={3.5} color="#000000" />
+                        <Icon name="check" size={12} strokeWidth={3.5} color="#FFFFFF" />
                       </span>
                     )}
                   </button>
@@ -226,11 +224,11 @@ export default function Configurar() {
           </Card>
         </div>
 
-        <aside className="sticky top-20 flex min-w-0 flex-[2_1_300px] flex-col gap-5 rounded-card-lg bg-black p-7 text-fog lg:top-9" aria-label="Resumen del plan">
-          <h2 className="m-0 text-[15px] font-semibold text-ink-dark-2">Resumen del plan</h2>
+        <aside className="sticky top-20 flex min-w-0 flex-[2_1_300px] flex-col gap-5 rounded-card-lg border border-line bg-white p-7 lg:top-10" aria-label="Resumen del plan">
+          <h2 className="m-0 text-[18px] font-bold">Resumen del plan</h2>
           <div>
-            <div className="text-[15px] text-ink-dark-2">Por persona, por día</div>
-            <div className="text-gradient-green text-[64px] leading-none font-bold tracking-tightest">
+            <div className="text-[15px] text-ink-2">Por persona, por día</div>
+            <div className="font-display text-[56px] leading-none font-extrabold tracking-[-0.03em] text-mm-green-ink">
               {money(check.perPersonPerDayCents)}
             </div>
           </div>
@@ -241,16 +239,22 @@ export default function Configurar() {
               ['Comidas', `${mealsFor(days)} comidas`],
               ['Electrodomésticos', `${appl.length} seleccionados`],
             ].map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-3 border-b border-graphite-2 pb-3">
-                <dt className="text-ink-dark-2">{k}</dt>
+              <div key={k} className="flex justify-between gap-3 border-b border-line pb-3">
+                <dt className="text-ink-2">{k}</dt>
                 <dd className="m-0 font-semibold">{v}</dd>
               </div>
             ))}
           </dl>
           <div
             role="status"
-            className="rounded-2xl px-4 py-3.5 text-[15px] leading-[1.4] font-semibold text-black"
-            style={{ background: check.errors.length ? '#FF375F' : check.limited ? '#FF9F0A' : '#30D158' }}
+            className="rounded-[12px] border px-4 py-3.5 text-[15px] leading-[1.4] font-semibold"
+            style={
+              check.errors.length
+                ? { background: '#FBE6DE', borderColor: '#F0B7A2', color: '#8E2E10' }
+                : check.limited
+                  ? { background: '#FDF3D6', borderColor: '#F0D58A', color: '#6E4800' }
+                  : { background: '#E3F1E8', borderColor: '#B5DCC3', color: '#17603C' }
+            }
           >
             {check.errors.length
               ? check.errors[0]
@@ -261,7 +265,7 @@ export default function Configurar() {
                   : 'Alcanza para un menú variado y balanceado.'}
           </div>
           {apiError && (
-            <p role="alert" className="m-0 text-sm text-[#FF8FA3]">
+            <p role="alert" className="m-0 text-sm text-mm-raspberry-ink">
               {apiError}
             </p>
           )}
@@ -269,7 +273,7 @@ export default function Configurar() {
             {create.isPending ? 'Creando…' : 'Generar mi menú'}
             <Icon name="sparkle" size={18} strokeWidth={2.4} />
           </Button>
-          <p className="m-0 text-center text-[13px] text-ink-3">Usamos los precios de hoy de Super 99 y Riba Smith.</p>
+          <p className="m-0 text-center text-[13px] text-ink-2">Usamos los precios de hoy de Super 99 y Riba Smith.</p>
         </aside>
       </div>
     </>

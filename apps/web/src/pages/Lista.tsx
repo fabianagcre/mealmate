@@ -46,8 +46,6 @@ function ListaView({ planId }: { planId: string }) {
   return (
     <>
       <PageHeader
-        eyebrow={`Plan · ${data.stores.filter((s) => s.store !== 'referencia').length} supermercados`}
-        eyebrowColor="#C4153C"
         title="Lista de compras"
         subtitle="Cada producto, en el supermercado donde sale más barato hoy."
         actions={
@@ -89,10 +87,10 @@ function ListaView({ planId }: { planId: string }) {
                         <span
                           aria-hidden="true"
                           className={`flex size-6 flex-none items-center justify-center rounded-full ${
-                            it.checked ? 'bg-mm-green' : 'bg-white shadow-[inset_0_0_0_1.5px_#C7C7CC]'
+                            it.checked ? 'bg-mm-green' : 'bg-white shadow-[inset_0_0_0_1.5px_#C5D2C8]'
                           }`}
                         >
-                          {it.checked && <Icon name="check" size={13} strokeWidth={3.5} color="#000000" />}
+                          {it.checked && <Icon name="check" size={13} strokeWidth={3.5} color="#FFFFFF" />}
                         </span>
                         <ProductThumb src={it.image_url} alt={it.product_name} />
                         <span className="min-w-0 flex-1">
@@ -104,7 +102,7 @@ function ListaView({ planId }: { planId: string }) {
                           </span>
                         </span>
                         {it.on_sale && (
-                          <span className="flex-none rounded-full bg-[#FFEBEF] px-2.5 py-1 text-xs font-semibold text-mm-raspberry-ink">Oferta</span>
+                          <span className="flex-none rounded-[6px] bg-mm-mango-soft px-2 py-1 text-xs font-semibold text-mm-tangerine-ink">Oferta</span>
                         )}
                         <span className={`w-16 flex-none text-right text-base font-semibold whitespace-nowrap ${it.checked ? 'text-ink-3' : ''}`}>
                           {money(it.price_cents)}
@@ -124,13 +122,13 @@ function ListaView({ planId }: { planId: string }) {
         </div>
 
         <aside className="flex min-w-0 flex-[2_1_300px] flex-col gap-4">
-          <Card dark className="rounded-card-lg p-[26px]">
-            <div className="text-[15px] text-ink-dark-2">Total estimado</div>
-            <div className="text-[64px] leading-none font-bold tracking-tightest">{money(data.total_cents)}</div>
-            <div className={`mt-2 text-[15px] font-semibold ${under >= 0 ? 'text-mm-green' : 'text-[#FF8FA3]'}`}>
+          <Card className="rounded-card-lg p-[26px]">
+            <div className="text-[15px] text-ink-2">Total estimado</div>
+            <div className="font-display text-[54px] leading-none font-extrabold tracking-[-0.03em]">{money(data.total_cents)}</div>
+            <div className={`mt-2 text-[15px] font-semibold ${under >= 0 ? 'text-mm-green-ink' : 'text-mm-raspberry-ink'}`}>
               {under >= 0 ? `${money(under)} por debajo de tu presupuesto` : `${money(-under)} por encima de tu presupuesto`}
             </div>
-            <div aria-hidden="true" className="mt-[22px] flex h-2 gap-0.5 overflow-hidden rounded-full bg-graphite-2">
+            <div aria-hidden="true" className="mt-[22px] flex h-2 gap-0.5 overflow-hidden rounded-full bg-fill">
               {data.stores.map((s) => (
                 <span key={s.store} style={{ width: `${(s.subtotal_cents / data.total_cents) * 100}%`, background: storeMeta(s.store).color }} />
               ))}

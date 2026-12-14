@@ -11,9 +11,9 @@ interface StoreInfo {
 }
 
 export const STORE_META: Record<StoreId, StoreInfo> = {
-  'el-rey': { name: 'El Rey', initials: 'ER', color: '#E30613', note: 'Carnes, huevos y enlatados', logo: '/stores/el-rey.png' },
+  'el-rey': { name: 'El Rey', initials: 'ER', color: '#E30613', note: 'Carnes, huevos y enlatados' },
   'super-99': { name: 'Super 99', initials: '99', color: '#E1001A', note: 'Granos, panadería y despensa', logo: '/stores/super-99.png' },
-  xtra: { name: 'Xtra', initials: 'XT', color: '#C26A00', note: 'Frutas y verduras', logo: '/stores/xtra.png' },
+  xtra: { name: 'Xtra', initials: 'XT', color: '#C26A00', note: 'Frutas y verduras' },
   'riba-smith': { name: 'Riba Smith', initials: 'RS', color: '#0D47A1', note: 'Especias', logo: '/stores/riba-smith.png' },
   referencia: { name: 'Precio de referencia', initials: '≈', color: '#6E6E73', note: 'Sin precio en línea hoy' },
 };
@@ -23,9 +23,9 @@ export function storeMeta(id: string): StoreInfo {
 }
 
 export const MEAL_META: Record<MealType, { label: string; tone: string }> = {
-  breakfast: { label: 'Desayuno', tone: '#C26A00' },
-  lunch: { label: 'Almuerzo', tone: '#1A7F37' },
-  dinner: { label: 'Cena', tone: '#C4153C' },
+  breakfast: { label: 'Desayuno', tone: '#8A5A00' },
+  lunch: { label: 'Almuerzo', tone: '#17603C' },
+  dinner: { label: 'Cena', tone: '#B23A15' },
 };
 
 export const PREFERENCES = [

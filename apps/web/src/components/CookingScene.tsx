@@ -45,15 +45,15 @@ export function CookingScene({ cooking = true, size = 260 }: { cooking?: boolean
       `}</style>
 
       {/* Hornilla y llamas */}
-      <rect x="62" y="214" width="136" height="10" rx="5" fill="#3A3A3C" />
+      <rect x="62" y="214" width="136" height="10" rx="5" fill="#13251C" />
       <g>
-        <path className="flame" d="M96 214c-6-10 2-16 4-24 4 8 10 14 4 24z" fill="#FF9F0A" />
-        <path className="flame" d="M126 214c-7-12 3-19 5-29 5 10 12 17 5 29z" fill="#FF375F" />
-        <path className="flame" d="M156 214c-6-10 2-16 4-24 4 8 10 14 4 24z" fill="#FF9F0A" />
+        <path className="flame" d="M96 214c-6-10 2-16 4-24 4 8 10 14 4 24z" fill="#E5A100" />
+        <path className="flame" d="M126 214c-7-12 3-19 5-29 5 10 12 17 5 29z" fill="#D9481C" />
+        <path className="flame" d="M156 214c-6-10 2-16 4-24 4 8 10 14 4 24z" fill="#E5A100" />
       </g>
 
       {/* Vapor */}
-      <g fill="none" stroke="#F5F5F7" strokeWidth="6" strokeLinecap="round">
+      <g fill="none" stroke="#9FB8A8" strokeWidth="6" strokeLinecap="round">
         <path className="steam" d="M104 104c-8-10 8-16 0-28" />
         <path className="steam" d="M130 100c-8-10 8-16 0-28" />
         <path className="steam" d="M156 104c-8-10 8-16 0-28" />
@@ -75,18 +75,18 @@ export function CookingScene({ cooking = true, size = 260 }: { cooking?: boolean
       </g>
 
       {/* Olla */}
-      <path d="M58 132h144v50a32 32 0 0 1-32 32H90a32 32 0 0 1-32-32z" fill="#E5E5EA" />
-      <path d="M58 132h144v14H58z" fill="#D2D2D7" />
-      <rect x="46" y="124" width="168" height="14" rx="7" fill="#F5F5F7" />
-      <rect x="34" y="146" width="26" height="10" rx="5" fill="#8E8E93" />
-      <rect x="200" y="146" width="26" height="10" rx="5" fill="#8E8E93" />
+      <path d="M58 132h144v50a32 32 0 0 1-32 32H90a32 32 0 0 1-32-32z" fill="#FFFFFF" stroke="#13251C" strokeWidth="3" />
+      <path d="M60 134h140v12H60z" fill="#E3F1E8" />
+      <rect x="46" y="124" width="168" height="14" rx="7" fill="#1F7A4D" />
+      <rect x="34" y="146" width="26" height="10" rx="5" fill="#13251C" />
+      <rect x="200" y="146" width="26" height="10" rx="5" fill="#13251C" />
       <ellipse cx="130" cy="131" rx="76" ry="7" fill="#C26A00" />
       <g fill="#FFB340">
         <circle className="bubble" cx="104" cy="130" r="4" />
         <circle className="bubble" cx="138" cy="131" r="5" />
         <circle className="bubble" cx="166" cy="129" r="3.5" />
       </g>
-      <path d="M78 160h104" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="5" strokeLinecap="round" />
+      <path d="M78 162h104" stroke="#E3F1E8" strokeWidth="5" strokeLinecap="round" />
 
       {/* Cuchara de madera */}
       <g className="spoon">
@@ -97,13 +97,13 @@ export function CookingScene({ cooking = true, size = 260 }: { cooking?: boolean
       {/* Salero que condimenta */}
       <g transform="translate(196 40)">
         <g className="shaker">
-          <rect x="-12" y="0" width="24" height="36" rx="8" fill="#FFFFFF" />
-          <rect x="-12" y="0" width="24" height="10" rx="5" fill="#8E8E93" />
-          <circle cx="-4" cy="5" r="1.6" fill="#3A3A3C" />
-          <circle cx="4" cy="5" r="1.6" fill="#3A3A3C" />
+          <rect x="-12" y="0" width="24" height="36" rx="8" fill="#FFFFFF" stroke="#13251C" strokeWidth="2.5" />
+          <rect x="-12" y="0" width="24" height="10" rx="5" fill="#13251C" />
+          <circle cx="-4" cy="5" r="1.6" fill="#FFFFFF" />
+          <circle cx="4" cy="5" r="1.6" fill="#FFFFFF" />
         </g>
       </g>
-      <g fill="#FFFFFF">
+      <g fill="#62736A">
         <circle className="grain" cx="176" cy="52" r="2" />
         <circle className="grain" cx="180" cy="50" r="1.6" />
         <circle className="grain" cx="173" cy="55" r="1.8" />
