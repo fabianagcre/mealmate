@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### Agregado
 
+- Servidor MCP (`packages/mcp`) para que asistentes de IA consulten precios y recetas y armen planes.
+
 - Pruebas E2E con Playwright (flujo principal en escritorio y móvil) y de integración de la API, ejecutadas en el CI.
 
 - Modo cocina en "Mi menú": porciones ajustables, ingredientes para marcar, pasos con avance y temporizador.
@@ -38,6 +40,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - La lista de compras muestra la foto de cada producto también en planes guardados antes de esta función.
 
 ### Cambiado
+
+- La pantalla de generación muestra un sartén animado, la semana llenándose de platos y los pasos con su avance.
 
 - Las ilustraciones de los platos muestran la comida de cada receta (arroz, lentejas, maduro, huevo, sopas en tazón, etc.).
 

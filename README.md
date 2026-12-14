@@ -85,7 +85,7 @@ mealmate/
 │   └── api/            # API NestJS y motor de planificación
 ├── packages/
 │   ├── scraper/        # Scraping de Super 99 y Riba Smith
-│   └── mcp-server/     # Servidor MCP de precios y recetas (pendiente)
+│   └── mcp/            # Servidor MCP de precios, recetas y planes
 ├── docs/
 │   ├── specs/          # Outcome, arquitectura, reglas, API, modelo de datos, criterios, AI log
 │   ├── diagrams/       # Diagramas de arquitectura (original y final)
@@ -108,6 +108,7 @@ mealmate/
 | [Modelo de datos](docs/specs/data-model.md) | Entidades y relaciones |
 | [API](docs/specs/api.md) | Endpoints REST |
 | [Criterios de aceptación](docs/specs/acceptance-criteria.md) | Escenarios Gherkin por funcionalidad |
+| [Servidor MCP](docs/specs/mcp.md) | Herramientas MCP para asistentes de IA |
 | [AI Development Log](docs/specs/ai-log.md) | Bitácora del trabajo con IA |
 | [Agentes](AGENTS.md) | Roles de cada agente |
 | [Contribuir](CONTRIBUTING.md) | Ramas, commits identificables y PRs |
