@@ -154,6 +154,22 @@
   }
 }
 
+@keyframes mm-drawer {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes mm-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mm-tick {
+  50% {
+    opacity: 0.4;
+  }
+}
+
 @layer utilities {
   .rise {
     animation: mm-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -222,6 +238,18 @@
   .wiggle-hover:hover {
     animation: mm-wiggle 0.5s ease;
   }
+  .nav-pill {
+    transition: transform 0.45s cubic-bezier(0.3, 1.35, 0.5, 1);
+  }
+  .drawer-in {
+    animation: mm-drawer 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .drawer-fade {
+    animation: mm-fade-in 0.3s ease both;
+  }
+  .tick {
+    animation: mm-tick 1s steps(1) infinite;
+  }
   /* Las piezas con data-reveal esperan a verse en pantalla para animarse. */
   [data-reveal]:not(.is-in),
   [data-reveal]:not(.is-in) * {
@@ -240,11 +268,17 @@
   .ring-draw,
   .shine,
   .page-enter,
+  .drawer-in,
+  .drawer-fade,
+  .tick,
   .stagger > *,
   .wiggle-hover:hover {
     animation: none !important;
   }
   .lift:hover {
     transform: none;
+  }
+  .nav-pill {
+    transition: none;
   }
 }

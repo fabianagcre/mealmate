@@ -142,3 +142,15 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
   - Animaciones: entradas al aparecer en pantalla, montos que cuentan, anillos que se dibujan, barras que crecen, platos que flotan, manchas de color en movimiento y entrada escalonada de cada pantalla. Se apagan con movimiento reducido.
 - **Decisión humana:** la directora prefirió el diseño anterior al rediseño "tiquete del súper".
 - **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Menú lateral animado y modo cocina en "Mi menú"
+
+- **Agente / modelo:** Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (UX)
+- **Objetivo:** pedido de la directora: mejorar el menú lateral y sus animaciones, y la sección de preparación de las recetas.
+- **Resultado:**
+  - Menú lateral con indicador que se desliza a la sección activa, íconos animados, tarjeta de la semana con barra de gasto y cajón móvil que entra deslizándose.
+  - Receta en pestañas "Ingredientes" y "Preparación": porciones ajustables que recalculan cantidades, ingredientes que se marcan como "lo tengo", pasos en línea de tiempo con el paso actual resaltado, botón "Listo" y temporizador cuando el paso indica minutos.
+  - Pruebas nuevas para el escalado de cantidades y la lectura de minutos.
+- **Decisión humana:** la directora pidió el cambio después de revisar la app.
+- **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`

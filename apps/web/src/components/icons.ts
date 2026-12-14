@@ -1,6 +1,9 @@
 /** Trazos estilo SF Symbols (24×24) usados en todo el producto. */
 export const ICONS = {
   home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  flame: 'M12 22c4 0 7-2.7 7-6.8 0-3.7-2.6-6.1-4.4-8.2-.5 2.3-1.6 3.6-3 4.3.3-3.3-1.4-6.6-4.1-8.3.3 3.3-2.5 6-2.5 10.6C5 19.3 8 22 12 22z',
+  minus: 'M5 12h14',
   plus: 'M12 5v14M5 12h14',
   fork: 'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10',
   checklist: 'M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17',
