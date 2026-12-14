@@ -35,6 +35,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ### Cambiado
 
+- La pantalla de generación muestra un sartén animado, la semana llenándose de platos y los pasos con su avance.
+
 - Las ilustraciones de los platos muestran la comida de cada receta (arroz, lentejas, maduro, huevo, sopas en tazón, etc.).
 
 - Se vuelve al diseño anterior estilo iOS, sin fondos negros, con animaciones en la landing y en la app; solo se muestran las tiendas con precios en línea (Super 99 y Riba Smith).
