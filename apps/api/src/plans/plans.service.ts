@@ -1,3 +1,4 @@
+import { productImage } from '../domain/pricing';
 import { Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { ApiError } from '../common/api-error';
@@ -113,7 +114,7 @@ export class PlansService {
       plan_id: p.id,
       budget_cents: p.config.budget_cents,
       total_cents: p.result.total_cents,
-      stores: p.result.shopping.map((g) => ({ ...g, items: g.items.map((i) => ({ ...i, checked: checked.has(i.id) })) })),
+      stores: p.result.shopping.map((g) => ({ ...g, items: g.items.map((i) => ({ ...i, image_url: i.image_url ?? (i.url ? productImage({ store: g.store, url: i.url }) : null), checked: checked.has(i.id) })) })),
     };
   }
 

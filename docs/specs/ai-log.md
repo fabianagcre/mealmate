@@ -121,3 +121,13 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
   - La landing solo muestra Super 99 y Riba Smith. Machetazo, El Fuerte, El Rey y Xtra no tienen una tienda web con precios que se pueda consultar.
 - **Decisión humana:** la directora pidió no poner tiendas como "Próximamente".
 - **Evidencia:** commits `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Fotos en planes guardados y filas de la lista
+
+- **Agente / modelo:** Frontend Dev y Backend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (corrección)
+- **Objetivo:** la directora reportó que la lista de compras no mostraba las fotos de los productos.
+- **Resultado:** los planes creados antes de agregar fotos no tenían `image_url`; la API ahora la calcula desde la URL del producto al servir la lista. Cada fila muestra el ingrediente, el producto en minúsculas legibles y un botón para abrirlo en la tienda.
+- **Decisión humana:** la directora prefirió mantener el diseño actual de la landing en lugar de uno nuevo.
+- **Evidencia:** commit `fix(api)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+

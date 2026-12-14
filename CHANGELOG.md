@@ -27,6 +27,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Comandos `npm run dev` (API y web juntas) y `npm run scrape`.
 - Logos de las tiendas, foto de cada producto en la lista, animación de cocina al generar el plan y presupuesto escrito a mano.
 
+### Corregido
+
+- La lista de compras muestra la foto de cada producto también en planes guardados antes de esta función.
+
 ### Cambiado
 
 - Rediseño en claro de la landing y de la app: sin fondos negros, el resumen semanal como tiquete de súper y solo las tiendas con precios en línea (Super 99 y Riba Smith).

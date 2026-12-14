@@ -5,7 +5,7 @@ import { StoreLogo } from '../components/StoreLogo';
 import { Button, ButtonLink, Card, ErrorState, PageHeader, SegmentedControl, Skeleton } from '../components/ui';
 import { storeMeta } from '../lib/catalog';
 import { PlanGate } from '../components/PlanGate';
-import { money, pct } from '../lib/format';
+import { money, pct, prettyName } from '../lib/format';
 import { filterStores, shoppingProgress } from '../lib/shopping';
 import { useShoppingList, useToggleItem } from '../services/queries';
 import type { ShoppingList, StoreId } from '../services/types';
@@ -76,13 +76,13 @@ function ListaView({ planId }: { planId: string }) {
                 </div>
                 <ul className="m-0 list-none px-2 pt-0 pb-2">
                   {g.items.map((it) => (
-                    <li key={it.id}>
+                    <li key={it.id} className="flex items-center border-b border-fog last:border-b-0">
                       <button
                         type="button"
                         role="checkbox"
                         aria-checked={it.checked}
                         onClick={() => toggle.mutate({ item: it, value: !it.checked })}
-                        className="flex w-full cursor-pointer items-center gap-3.5 border-0 border-b border-fog bg-transparent p-3 text-left text-ink"
+                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 border-0 bg-transparent p-3 text-left text-ink"
                       >
                         <span
                           aria-hidden="true"
@@ -92,13 +92,14 @@ function ListaView({ planId }: { planId: string }) {
                         >
                           {it.checked && <Icon name="check" size={13} strokeWidth={3.5} color="#FFFFFF" />}
                         </span>
-                        <ProductThumb src={it.image_url} alt={it.product_name} />
+                        <ProductThumb src={it.image_url} alt={it.product_name} size={60} />
                         <span className="min-w-0 flex-1">
-                          <span className={`block text-base font-medium ${it.checked ? 'text-ink-3 line-through' : ''}`}>{it.product_name}</span>
-                          <span className="block text-[13px] text-ink-2">
-                            {it.quantity} · {it.category}
-                            {it.stale && <span className="text-mm-tangerine-ink"> · precio desactualizado</span>}
-                            {it.reference && <span className="text-mm-tangerine-ink"> · precio estimado</span>}
+                          <span className={`block text-base font-semibold ${it.checked ? 'text-ink-3 line-through' : ''}`}>{it.ingredient}</span>
+                          <span className="block truncate text-[14px] text-ink-2">{prettyName(it.product_name)}</span>
+                          <span className="block text-[13px] text-ink-3">
+                            {it.quantity}
+                            {it.stale && <span className="text-mm-tangerine-ink">, precio desactualizado</span>}
+                            {it.reference && <span className="text-mm-tangerine-ink">, precio estimado</span>}
                           </span>
                         </span>
                         {it.on_sale && (
@@ -108,10 +109,19 @@ function ListaView({ planId }: { planId: string }) {
                           {money(it.price_cents)}
                         </span>
                       </button>
-                      {it.url && (
-                        <a href={it.url} target="_blank" rel="noreferrer" className="block pb-2 pl-[118px] text-xs text-mm-link no-underline">
-                          Ver en {meta.name} ›
+                      {it.url ? (
+                        <a
+                          href={it.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Ver ${it.ingredient.toLowerCase()} en ${meta.name}`}
+                          title={`Ver en ${meta.name}`}
+                          className="mr-2 flex size-9 flex-none items-center justify-center rounded-[10px] text-ink-3 hover:bg-fog hover:text-mm-green"
+                        >
+                          <Icon name="external" size={17} />
                         </a>
+                      ) : (
+                        <span className="mr-2 size-9 flex-none" />
                       )}
                     </li>
                   ))}
