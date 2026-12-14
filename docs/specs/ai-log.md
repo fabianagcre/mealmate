@@ -58,3 +58,18 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Resultado:** se reescribieron los commits del PR inicial con su autoría y títulos revisados; las reglas quedaron documentadas en `CONTRIBUTING.md`, `AGENTS.md` y la skill `conventional-commit`. La rama `develop` se renombró a `dev` y se creó `qa`. La participación de los agentes se sigue identificando con los trailers `Agent:` y `Co-Authored-By:`.
 - **Decisión humana:** reglas definidas por la directora.
 - **Evidencia:** PR #20
+
+## 2026-12-08 · Frontend: scaffold y las 8 pantallas (#3)
+
+- **Agente / modelo:** Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo
+- **Objetivo:** crear `apps/web` con el sistema de diseño aprobado y las rutas de las 8 pantallas, usando datos mock con la forma de `docs/specs/api.md`.
+- **Resultado:** app React 19 + Tailwind 4 con tokens del diseño, componentes base, las 8 pantallas navegables y responsive (probadas a 1440 px y 390 px), capa de servicios tipada con cambio a la API real por `VITE_USE_MOCKS`, y 24 pruebas.
+- **Ajustes respecto al diseño:**
+  - El selector de presupuesto baja hasta $10 y el aviso de "ajustado" sale con menos de $3.00 por persona por día, como dicen BR-02 y BR-03 (el diseño usaba $20 y $5).
+  - Colores de Xtra y Riba Smith más oscuros para que las iniciales blancas cumplan contraste 4.5:1.
+  - En móvil la barra lateral pasa a un menú desplegable en lugar de apilarse encima del contenido.
+  - Los datos de demostración salen de una sola canasta, así que la lista, el comparador y el plan suman lo mismo.
+  - `api.md` documenta ahora las respuestas de menú, lista de compras y progreso, que faltaban.
+- **Decisión humana:** pendiente de revisión en el PR.
+- **Evidencia:** rama `agent/frontend-dev/3-web-scaffold`
