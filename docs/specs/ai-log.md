@@ -209,4 +209,3 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Resultado:** `Dockerfile` de un solo contenedor (la API sirve la web), `railway.json` con health check y `deploy/precios.json` con los precios reales del 13 de diciembre. Probado en modo producción: la app pide sesión, la cuenta con correo funciona sin Google y se genera un plan.
 - **Decisión humana:** la directora eligió Railway.
 - **Evidencia:** rama `agent/architect/18-despliegue-railway`
-
