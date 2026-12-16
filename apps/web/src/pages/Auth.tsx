@@ -79,13 +79,18 @@ export default function Auth() {
             {signup ? 'Tu primer plan está a un minuto.' : 'Entra para ver tu plan de esta semana.'}
           </p>
 
-          <div className="mt-8">
-            <GoogleSignIn onSignedIn={goNext} text={signup ? 'signup_with' : 'continue_with'} />
-          </div>
-
-          <div className="my-6 flex items-center gap-3 text-[13px] text-ink-3">
-            <span className="h-px flex-1 bg-line-2" />o con tu correo<span className="h-px flex-1 bg-line-2" />
-          </div>
+          {import.meta.env.VITE_GOOGLE_CLIENT_ID ? (
+            <>
+              <div className="mt-8">
+                <GoogleSignIn onSignedIn={goNext} text={signup ? 'signup_with' : 'continue_with'} />
+              </div>
+              <div className="my-6 flex items-center gap-3 text-[13px] text-ink-3">
+                <span className="h-px flex-1 bg-line-2" />o con tu correo<span className="h-px flex-1 bg-line-2" />
+              </div>
+            </>
+          ) : (
+            <div className="mt-8" />
+          )}
 
           <form className="flex flex-col gap-4" onSubmit={submit} noValidate>
             {signup && (
