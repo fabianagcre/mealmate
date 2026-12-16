@@ -48,3 +48,26 @@ jobs:
         run: npm test
       - if: steps.detect.outputs.has_code == 'true'
         run: npm run build
+
+  e2e:
+    name: Pruebas E2E
+    runs-on: ubuntu-latest
+    needs: apps
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Instalar Chromium para Playwright
+        run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - name: Flujo principal en escritorio y móvil
+        run: npm run e2e -w @mealmate/web
+      - name: Guardar el reporte si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-e2e
+          path: apps/web/playwright-report
+          retention-days: 7

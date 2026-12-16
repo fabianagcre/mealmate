@@ -181,3 +181,13 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Resultado:** paquete `packages/mcp` con 7 herramientas (`buscar_productos`, `listar_recetas`, `ver_receta`, `crear_plan`, `ver_menu`, `lista_de_compras`, `comparar_supermercados`) sobre la API y los precios reales; registrado en `.mcp.json` y documentado en `docs/specs/mcp.md`. Seis pruebas conectan un cliente MCP real en memoria, y se probó por stdio contra la API.
 - **Decisión humana:** la directora pidió cubrir todos los requisitos técnicos del documento del curso.
 - **Evidencia:** PR de `agent/backend-dev/15-servidor-mcp` hacia `dev`
+
+## 2026-12-13 · Pruebas E2E y de integración de la API
+
+- **Agente / modelo:** QA Tester · Claude Opus 5.5 (Claude Code)
+- **Fase:** Testing
+- **Objetivo:** cumplir el entregable de pruebas automatizadas del documento del curso (issue #17).
+- **Resultado:** Playwright con dos archivos. `flujo-principal.spec.ts` recorre en escritorio y en móvil: sesión obligatoria, crear cuenta, generar un plan, marcar un paso de receta, marcar un producto de la lista y abrir el comparador. `api.spec.ts` prueba la API real y verifica BR-01, BR-02, BR-04, BR-05 y BR-13. Nuevo trabajo "Pruebas E2E" en el CI con el reporte como artefacto si falla.
+- **Hallazgo:** las pruebas detectaron claves repetidas en la actividad reciente del resumen cuando dos planes tienen el mismo nombre; se corrigió.
+- **Decisión humana:** la directora pidió cubrir todos los entregables del documento.
+- **Evidencia:** PR de `agent/qa-tester/17-pruebas-e2e` hacia `dev`

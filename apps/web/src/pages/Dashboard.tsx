@@ -208,8 +208,8 @@ export default function Dashboard() {
         <Card className="min-w-0 flex-[2_1_300px] p-[26px]">
           <h2 className="m-0 text-[21px] font-bold tracking-title">Actividad reciente</h2>
           <ul className="mt-3.5 mb-0 list-none p-0">
-            {data.activity.map((a) => (
-              <li key={a.title} className="flex items-center gap-3 border-b border-fill py-3 last:border-0">
+            {data.activity.map((a, i) => (
+              <li key={`${i}-${a.title}`} className="flex items-center gap-3 border-b border-fill py-3 last:border-0">
                 <IconTile name={ACTIVITY[a.kind].icon} bg={ACTIVITY[a.kind].bg} size={34} radius={9} />
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-medium">{a.title}</span>
