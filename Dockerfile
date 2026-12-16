@@ -2,7 +2,8 @@
 FROM node:22-slim AS build
 WORKDIR /app
 COPY . .
-RUN npm ci --no-audit --no-fund \
+# Railway a veces no envía el lockfile al construir: en ese caso se instala sin él.
+RUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi \
  && npm run build -w @mealmate/api \
  && npm run build -w @mealmate/web
 
