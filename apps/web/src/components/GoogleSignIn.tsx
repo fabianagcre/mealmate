@@ -65,14 +65,8 @@ export function GoogleSignIn({ onSignedIn, text = 'continue_with' }: { onSignedI
     };
   }, [onSignedIn, text]);
 
-  if (!CLIENT_ID) {
-    return (
-      <div className="rounded-[10px] border border-dashed border-line-2 bg-white px-4 py-3 text-sm text-ink-2" role="note">
-        <b className="font-semibold text-ink">Iniciar con Google no está configurado.</b> Agrega <code>VITE_GOOGLE_CLIENT_ID</code> en{' '}
-        <code>apps/web/.env.local</code> y reinicia el servidor.
-      </div>
-    );
-  }
+  // Sin ID de cliente de Google no se muestra nada: se entra con correo.
+  if (!CLIENT_ID) return null;
   return (
     <div>
       <div ref={ref} className="flex min-h-[44px] justify-center" />
