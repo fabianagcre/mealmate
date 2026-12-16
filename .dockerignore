@@ -1,0 +1,10 @@
+node_modules
+**/node_modules
+**/dist
+.git
+apps/web/test-results
+apps/web/playwright-report
+apps/api/data
+packages/scraper/data
+.env
+**/.env.local
