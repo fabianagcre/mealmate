@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mealmate": {
+      "command": "npx",
+      "args": ["tsx", "packages/mcp/src/server.ts"],
+      "env": {
+        "MEALMATE_API_URL": "http://localhost:3000/api/v1"
+      }
+    }
+  }
+}

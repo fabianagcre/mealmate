@@ -12,7 +12,8 @@
     "scrape": "npm run scrape -w @mealmate/scraper --",
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
-    "lint": "npm run lint --workspaces --if-present"
+    "lint": "npm run lint --workspaces --if-present",
+    "mcp": "npm run start -w @mealmate/mcp"
   },
   "engines": {
     "node": ">=22"
