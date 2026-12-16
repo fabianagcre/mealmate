@@ -56,6 +56,11 @@ export default function Generando() {
   const qc = useQueryClient();
   const fact = useRotating(FACTS.length, 4200);
 
+  // Se llega desde la configuración, que suele estar desplazada hacia abajo.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []);
+
   useEffect(() => {
     if (data?.status === 'ready') {
       void qc.invalidateQueries({ queryKey: ['me'] });

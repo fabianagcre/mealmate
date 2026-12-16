@@ -191,3 +191,12 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Hallazgo:** las pruebas detectaron claves repetidas en la actividad reciente del resumen cuando dos planes tienen el mismo nombre; se corrigió.
 - **Decisión humana:** la directora pidió cubrir todos los entregables del documento.
 - **Evidencia:** PR de `agent/qa-tester/17-pruebas-e2e` hacia `dev`
+
+## 2026-12-13 · Arquitectura final, modelo de datos y matriz de entregables
+
+- **Agente / modelo:** Arquitecto · Claude Opus 5.5 (Claude Code)
+- **Fase:** Documentación y cierre
+- **Objetivo:** dejar el repositorio con todos los requisitos del documento del curso (issue #19).
+- **Resultado:** diagrama `arquitectura-v2-final` (PNG y SVG editable) con el mismo estilo del original; `architecture.md` con la versión final y las decisiones ADR-11 a ADR-13; `data-model.md` con la implementación entregada en JSON y el modelo objetivo; README actualizado (estado por fase, stack real, Google, MCP y pruebas); nueva `docs/entregables.md` que relaciona cada requisito con su evidencia.
+- **Decisión humana:** la directora pidió reorganizar las ramas y revisar el repositorio contra el documento del curso.
+- **Evidencia:** PR de `agent/architect/19-entregables-finales` hacia `dev`

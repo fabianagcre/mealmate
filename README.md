@@ -19,13 +19,17 @@ Proyecto final de **Tópicos Especiales II** (U.T.P. – F.I.S.C., grupo 1GS-241
 
 | Fase | Estado |
 |---|---|
-| Idea y descubrimiento | Listo |
-| Requerimientos y specs | Listo (v1) |
+| Idea y descubrimiento | Listo: [outcome](docs/specs/outcome.md) |
+| Requerimientos y backlog | Listo: [criterios de aceptación](docs/specs/acceptance-criteria.md) e [issues](https://github.com/fabianagcre/mealmate/issues) |
 | UX/UI | Listo: [propuesta visual](docs/design/README.md) |
-| Arquitectura | Listo (v1): [diagrama](docs/diagrams/arquitectura-v1-original.png) |
-| Backlog | En GitHub Issues |
-| Desarrollo | En curso: frontend, API con motor de planificación y scraping de Super 99 y Riba Smith |
-| Testing, deploy y feedback | Pendiente |
+| Arquitectura | Listo: [original y final](docs/specs/architecture.md) |
+| Desarrollo | Listo: frontend, API, motor de planificación, scraping de Super 99 y Riba Smith y servidor MCP |
+| Code review | Cada cambio entra por PR con CI y revisión |
+| Testing | Listo: 80 pruebas unitarias y de integración (Vitest) y 9 E2E (Playwright) |
+| Deploy | Local con lanzadores para Windows (ver abajo) |
+| Feedback y mejoras | Registradas en el [AI log](docs/specs/ai-log.md) y el [CHANGELOG](CHANGELOG.md) |
+
+Todos los requisitos del documento del curso y dónde está la evidencia: [docs/entregables.md](docs/entregables.md).
 
 ## Cómo correrlo en tu computadora
 
@@ -43,6 +47,25 @@ En Windows también puedes hacer doble clic en `iniciar-mealmate.cmd` (instala, 
 
 Abre <http://localhost:5173>. Sin `npm run scrape` la app funciona igual, pero con precios de referencia marcados como estimados. Para una prueba corta del scraper: `npm run scrape -- --max-pages 4`.
 
+### Iniciar sesión con Google (opcional)
+
+1. En [Google Cloud Console](https://console.cloud.google.com/apis/credentials) crea un **ID de cliente de OAuth** de tipo *Aplicación web*.
+2. En **Orígenes de JavaScript autorizados** agrega `http://localhost:5173`.
+3. Crea `apps/web/.env.local` con `VITE_GOOGLE_CLIENT_ID=<tu id>.apps.googleusercontent.com` y reinicia el servidor.
+
+Sin ese archivo se puede entrar con correo.
+
+### Servidor MCP
+
+Con la API corriendo, abre el repositorio en Claude Code: el servidor `mealmate` (registrado en `.mcp.json`) aparece en `/mcp`. Detalle en [docs/specs/mcp.md](docs/specs/mcp.md).
+
+### Pruebas
+
+```bash
+npm test                       # unitarias e integración de todos los paquetes (Vitest)
+npm run e2e -w @mealmate/web   # E2E con Playwright (levanta API y web con precios de prueba)
+```
+
 ## Ramas y ambientes
 
 ```text
@@ -59,7 +82,9 @@ Detalle del flujo, convención de commits y autoría en [CONTRIBUTING.md](CONTRI
 
 ## Arquitectura de alto nivel
 
-![Arquitectura de alto nivel de MealMate](docs/diagrams/arquitectura-v1-original.png)
+![Arquitectura final de MealMate](docs/diagrams/arquitectura-v2-final.png)
+
+La versión original (1 de diciembre) está en [`arquitectura-v1-original.png`](docs/diagrams/arquitectura-v1-original.png); los cambios y sus motivos, en la sección de cambios de [`architecture.md`](docs/specs/architecture.md).
 
 Detalle en [`docs/specs/architecture.md`](docs/specs/architecture.md).
 
@@ -67,14 +92,15 @@ Detalle en [`docs/specs/architecture.md`](docs/specs/architecture.md).
 
 | Capa | Tecnología |
 |---|---|
-| Frontend | React + TypeScript + Tailwind CSS (Vite) |
-| API | Node.js + NestJS + TypeScript |
-| Base de datos | PostgreSQL + Prisma ORM (por ahora, archivo JSON local; ver ADR-09) |
-| Scraping | fetch + Cheerio, respetando robots.txt |
-| Autenticación | Supabase Auth (JWT) |
-| IA generativa | Claude API, integrada mediante un servidor **MCP** propio |
-| Pruebas | Vitest, Testing Library, Supertest, Playwright (E2E) |
+| Frontend | React 19 + TypeScript + Tailwind CSS 4 (Vite 8, React Router 7, TanStack Query) |
+| API | Node.js 22 + NestJS 11 + TypeScript |
+| Datos | Archivos JSON locales (planes y precios; ver ADR-09). Modelo objetivo: PostgreSQL + Prisma |
+| Scraping | fetch + Cheerio, respetando robots.txt y 2 s entre peticiones |
+| Autenticación | Google Identity Services o correo, con la sesión en el navegador |
+| IA generativa | Servidor **MCP** propio (`@modelcontextprotocol/sdk`) para Claude Code y Claude Desktop |
+| Pruebas | Vitest, Testing Library y Playwright (E2E y API) |
 | CI | GitHub Actions |
+| Desarrollo con IA | Claude Code con 8 agentes (`.claude/agents`) y 2 skills (`.claude/skills`) |
 
 ## Estructura del repositorio
 
@@ -113,6 +139,7 @@ mealmate/
 | [Agentes](AGENTS.md) | Roles de cada agente |
 | [Contribuir](CONTRIBUTING.md) | Ramas, commits identificables y PRs |
 | [Cambios](CHANGELOG.md) | Historial de cambios |
+| [Entregables](docs/entregables.md) | Requisitos del curso y su evidencia |
 
 ## Autoría
 

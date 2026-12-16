@@ -1,8 +1,84 @@
 # Modelo de datos
 
-Base de datos: PostgreSQL 16, gestionada con Prisma ORM. Los montos se guardan en **centavos** (`Int`) para evitar errores de redondeo.
+Los montos se guardan siempre en **centavos** (enteros) para evitar errores de redondeo.
 
-## Diagrama entidad-relación
+Este documento tiene dos partes:
+
+1. [Implementación entregada](#implementación-entregada): cómo se guardan hoy los datos, en archivos JSON (ADR-09).
+2. [Modelo objetivo](#modelo-objetivo-postgresql--prisma): el diseño relacional para PostgreSQL 16 con Prisma, que sigue siendo la meta cuando la app tenga varios usuarios.
+
+## Implementación entregada
+
+```mermaid
+erDiagram
+    PRICES_FILE ||--|{ PRODUCT : contiene
+    PRICES_FILE ||--|{ STORE_RUN : registra
+    PRODUCT }o--|| INGREDIENT : "se empareja con"
+    RECIPE ||--|{ RECIPE_INGREDIENT : usa
+    RECIPE_INGREDIENT }o--|| INGREDIENT : es
+    PLAN ||--|| PLAN_CONFIG : "se arma con"
+    PLAN ||--o| PLAN_RESULT : produce
+    PLAN_RESULT ||--|{ MENU_DAY : tiene
+    MENU_DAY ||--|{ MEAL : "3 por día"
+    MEAL }o--|| RECIPE : usa
+    PLAN_RESULT ||--|{ SHOPPING_GROUP : "una por tienda"
+    SHOPPING_GROUP ||--|{ SHOPPING_ITEM : lista
+    SHOPPING_ITEM }o--o| PRODUCT : "producto elegido"
+
+    PRODUCT {
+        string store
+        string external_id
+        string name
+        string url
+        int price_cents
+        int regular_price_cents
+        bool on_sale
+        json size
+        datetime scraped_at
+    }
+    PLAN {
+        string id
+        string user_id
+        string status
+        string name
+        datetime created_at
+        string_array checked
+    }
+    PLAN_CONFIG {
+        int budget_cents
+        int days
+        int people
+        date start_date
+        string_array restrictions
+        string_array appliances
+    }
+    SHOPPING_ITEM {
+        string id
+        string ingredient
+        string product_name
+        string quantity
+        int price_cents
+        bool stale
+        bool reference
+    }
+```
+
+| Archivo o módulo | Contenido | Quién escribe |
+|---|---|---|
+| `packages/scraper/data/prices.json` | `generated_at`, una corrida por tienda (`stores`), los productos y los precios en cuarentena (`quarantined`, BR-10). | Scraper (`npm run scrape`) |
+| `packages/scraper/data/prices.backup.json` | Copia de seguridad de la última corrida buena. | Manual |
+| `apps/api/data/plans.json` | Lista de `PlanRecord`: configuración, resultado (menú, lista y comparación) y productos marcados como comprados. Se escribe de forma atómica (archivo temporal y renombrado). | API (`PlansStore`) |
+| `apps/api/src/domain/ingredients.ts` | 36 ingredientes con unidad, alérgenos, palabras clave, exclusiones y cantidad mínima. | Código |
+| `apps/api/src/domain/recipes.ts` | 23 recetas con ingredientes, pasos, electrodomésticos, etiquetas y nutrición estimada. | Código |
+| `localStorage` del navegador (`mm.session`) | Sesión: nombre, correo, foto y proveedor (`google` o `email`). | Frontend |
+
+`PlansStore` y el servicio de precios exponen la misma interfaz que tendrán con PostgreSQL, así que migrar al modelo objetivo no cambia la API.
+
+## Modelo objetivo (PostgreSQL + Prisma)
+
+Base de datos: PostgreSQL 16, gestionada con Prisma ORM.
+
+### Diagrama entidad-relación
 
 ```mermaid
 erDiagram
@@ -144,7 +220,7 @@ erDiagram
     }
 ```
 
-## Entidades
+### Entidades
 
 | Entidad | Descripción |
 |---|---|
