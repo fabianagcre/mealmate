@@ -200,3 +200,12 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Resultado:** diagrama `arquitectura-v2-final` (PNG y SVG editable) con el mismo estilo del original; `architecture.md` con la versión final y las decisiones ADR-11 a ADR-13; `data-model.md` con la implementación entregada en JSON y el modelo objetivo; README actualizado (estado por fase, stack real, Google, MCP y pruebas); nueva `docs/entregables.md` que relaciona cada requisito con su evidencia.
 - **Decisión humana:** la directora pidió reorganizar las ramas y revisar el repositorio contra el documento del curso.
 - **Evidencia:** PR de `agent/architect/19-entregables-finales` hacia `dev`
+
+## 2026-12-16 · Despliegue en Railway con Docker
+
+- **Agente / modelo:** Arquitecto · Claude Opus 5.5 (Claude Code)
+- **Fase:** Deployment
+- **Objetivo:** pedido de la directora: desplegar la app en Railway y validar que se pueda iniciar sesión sin Google (issue #18).
+- **Resultado:** `Dockerfile` de un solo contenedor (la API sirve la web), `railway.json` con health check y `deploy/precios.json` con los precios reales del 13 de diciembre. Probado en modo producción: la app pide sesión, la cuenta con correo funciona sin Google y se genera un plan.
+- **Decisión humana:** la directora eligió Railway.
+- **Evidencia:** rama `agent/architect/18-despliegue-railway`

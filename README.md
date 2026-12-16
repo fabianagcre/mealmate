@@ -47,6 +47,16 @@ En Windows también puedes hacer doble clic en `iniciar-mealmate.cmd` (instala, 
 
 Abre <http://localhost:5173>. Sin `npm run scrape` la app funciona igual, pero con precios de referencia marcados como estimados. Para una prueba corta del scraper: `npm run scrape -- --max-pages 4`.
 
+### Desplegar en Railway (o con Docker)
+
+El `Dockerfile` construye un solo contenedor: la API NestJS sirve también la web compilada, en una sola URL. Usa los precios reales de `deploy/precios.json` (tomados el 13 de diciembre de 2026), porque las tiendas bloquean el scraping desde la nube.
+
+1. En [railway.com](https://railway.com) inicia sesión con GitHub y crea un proyecto con **Deploy from GitHub repo** → `fabianagcre/mealmate`.
+2. Railway detecta `railway.json` y construye con el `Dockerfile`.
+3. En **Settings → Networking** pulsa **Generate Domain**.
+
+Con Docker local: `docker build -t mealmate . && docker run -p 3000:3000 mealmate` y abre <http://localhost:3000>. Para actualizar los precios, corre el scraper en la PC y copia `packages/scraper/data/prices.json` a `deploy/precios.json`.
+
 ### Iniciar sesión con Google (opcional)
 
 1. En [Google Cloud Console](https://console.cloud.google.com/apis/credentials) crea un **ID de cliente de OAuth** de tipo *Aplicación web*.
