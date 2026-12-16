@@ -1,0 +1,27 @@
+name: Tarea técnica
+description: Configuración, infraestructura, refactor o documentación
+title: "Tarea: "
+labels: ["tarea"]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+    validations:
+      required: true
+  - type: textarea
+    id: definicion-de-hecho
+    attributes:
+      label: Definición de hecho
+      description: Lista de verificación para considerarla terminada
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options: [web, api, scraper, mcp, docs, repo]
+    validations:
+      required: true

@@ -1,0 +1,323 @@
+{
+  "generated_at": "2026-12-13T22:30:51.645Z",
+  "stores": [
+    {
+      "id": "super-99",
+      "name": "Super 99",
+      "prices_updated_at": "2026-12-13T22:30:51.645Z",
+      "products": 12,
+      "pages": 1
+    },
+    {
+      "id": "riba-smith",
+      "name": "Riba Smith",
+      "prices_updated_at": "2026-12-13T22:30:51.645Z",
+      "products": 8,
+      "pages": 1
+    }
+  ],
+  "products": [
+    {
+      "store": "super-99",
+      "external_id": "sim-0",
+      "name": "Arroz Especial Super 99 5 lb",
+      "url": "https://example.com/0",
+      "price_cents": 349,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 2267.96,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "riba-smith",
+      "external_id": "sim-1",
+      "name": "ARROZ ESPECIAL 5 LBS PELIN 5 LBS",
+      "url": "https://example.com/1",
+      "price_cents": 429,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 2267.96,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "super-99",
+      "external_id": "sim-2",
+      "name": "Lentejas Super 99 1 lb",
+      "url": "https://example.com/2",
+      "price_cents": 125,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 453.59,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "riba-smith",
+      "external_id": "sim-3",
+      "name": "LENTEJAS 1 LBS",
+      "url": "https://example.com/3",
+      "price_cents": 149,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 453.59,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "riba-smith",
+      "external_id": "sim-4",
+      "name": "POROTOS ROJOS 16 OZ",
+      "url": "https://example.com/4",
+      "price_cents": 193,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 453.59,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "super-99",
+      "external_id": "sim-5",
+      "name": "Frijoles negros 1 lb",
+      "url": "https://example.com/5",
+      "price_cents": 155,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 453.59,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "super-99",
+      "external_id": "sim-6",
+      "name": "Melo Huevos Medianos 12 Unidades",
+      "url": "https://example.com/6",
+      "price_cents": 243,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 12,
+        "unit": "unit"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "riba-smith",
+      "external_id": "sim-7",
+      "name": "HUEVOS BLANCOS 30 UNIDADES",
+      "url": "https://example.com/7",
+      "price_cents": 629,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 30,
+        "unit": "unit"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "super-99",
+      "external_id": "sim-8",
+      "name": "Muslos de pollo 1 lb",
+      "url": "https://example.com/8",
+      "price_cents": 189,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 453.59,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "riba-smith",
+      "external_id": "sim-9",
+      "name": "PECHUGA DE POLLO 1 LBS",
+      "url": "https://example.com/9",
+      "price_cents": 299,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 453.59,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "riba-smith",
+      "external_id": "sim-10",
+      "name": "HARINA MAIZ BLANCA REGULAR 1KG 1 KG",
+      "url": "https://example.com/10",
+      "price_cents": 274,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 1000,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "super-99",
+      "external_id": "sim-11",
+      "name": "Harina de maíz blanca 1 kg",
+      "url": "https://example.com/11",
+      "price_cents": 229,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 1000,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "super-99",
+      "external_id": "sim-12",
+      "name": "Del Monte Guisantes y Zanahorias 425g",
+      "url": "https://example.com/12",
+      "price_cents": 179,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 425,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "super-99",
+      "external_id": "sim-13",
+      "name": "Del Monte Maíz en Grano 425g",
+      "url": "https://example.com/13",
+      "price_cents": 124,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 425,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "super-99",
+      "external_id": "sim-14",
+      "name": "Blue Pacific Atún Lomo en agua 140g",
+      "url": "https://example.com/14",
+      "price_cents": 189,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 140,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "riba-smith",
+      "external_id": "sim-15",
+      "name": "ATUN EN AGUA 140 GR",
+      "url": "https://example.com/15",
+      "price_cents": 215,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 140,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "super-99",
+      "external_id": "sim-16",
+      "name": "Pasta Spaghetti 500 g",
+      "url": "https://example.com/16",
+      "price_cents": 159,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 500,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "riba-smith",
+      "external_id": "sim-17",
+      "name": "SPAGHETTINI Nº 3 500 GR",
+      "url": "https://example.com/17",
+      "price_cents": 295,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 500,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "super-99",
+      "external_id": "sim-18",
+      "name": "Aceite vegetal de soya 1 L",
+      "url": "https://example.com/18",
+      "price_cents": 359,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 1000,
+        "unit": "ml"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    },
+    {
+      "store": "super-99",
+      "external_id": "sim-19",
+      "name": "Avena en hojuelas 800 g",
+      "url": "https://example.com/19",
+      "price_cents": 319,
+      "regular_price_cents": null,
+      "on_sale": false,
+      "size": {
+        "amount": 800,
+        "unit": "g"
+      },
+      "category": "x",
+      "scraped_at": "2026-12-13T22:30:51.645Z"
+    }
+  ],
+  "quarantined": [],
+  "_nota": "Datos de prueba para las pruebas E2E. No son precios reales; los reales los genera el scraper."
+}
