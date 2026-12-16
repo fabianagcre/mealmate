@@ -1,0 +1,24 @@
+{
+  "name": "mealmate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Planificación de comidas y optimización de compras según el presupuesto del usuario.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,blue \"npm run dev -w @mealmate/api\" \"npm run dev -w @mealmate/web\"",
+    "scrape": "npm run scrape -w @mealmate/scraper --",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "mcp": "npm run start -w @mealmate/mcp"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}

@@ -1,0 +1,390 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens del sistema visual de MealMate (docs/design/README.md).
+ * Cada color de señal tiene un uso fijo: verde = presupuesto y acción,
+ * mandarina = nutrición, frambuesa = ahorro y alertas.
+ */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', Inter, 'Helvetica Neue',
+    Arial, sans-serif;
+
+  --color-mm-green: #30d158;
+  --color-mm-green-ink: #1a7f37;
+  --color-mm-tangerine: #ff9f0a;
+  --color-mm-tangerine-ink: #c26a00;
+  --color-mm-raspberry: #ff375f;
+  --color-mm-raspberry-ink: #c4153c;
+  --color-mm-blue: #0a84ff;
+  --color-mm-link: #0071e3;
+  --color-mm-teal: #40c8e0;
+  --color-mm-purple: #bf5af2;
+
+  --color-ink: #1d1d1f;
+  --color-ink-2: #6e6e73;
+  --color-ink-3: #86868b;
+  --color-ink-dark-2: #4f6b57;
+  --color-fog: #f5f5f7;
+  --color-fill: #f2f2f5;
+  --color-fill-2: #e9e9ee;
+  --color-line: #e5e5ea;
+  --color-line-2: #d2d2d7;
+  --color-graphite: #d3efdc;
+  --color-graphite-2: #c3e6cf;
+  --color-mint: #eaf8ef;
+  --color-mint-ink: #1a7f37;
+
+  --radius-control: 10px;
+  --radius-card: 24px;
+  --radius-card-lg: 28px;
+
+  --tracking-tightest: -0.055em;
+  --tracking-display: -0.045em;
+  --tracking-title: -0.03em;
+
+  --animate-spin-slow: spin 2.4s linear infinite;
+  --animate-spin-rev: spin-rev 3s linear infinite;
+  --animate-spin-fast: spin 1.8s linear infinite;
+
+  @keyframes spin-rev {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+  body {
+    @apply bg-fog font-sans text-ink;
+    margin: 0;
+  }
+  button {
+    font-family: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-mm-blue) 60%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-gradient-green {
+    background: linear-gradient(90deg, #30d158, #40c8e0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-hero {
+    background: linear-gradient(90deg, #30d158 0%, #40c8e0 55%, #0a84ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+}
+
+/* Animaciones: entradas, flotación y barras que crecen. Todas se apagan con movimiento reducido. */
+@keyframes mm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes mm-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+}
+@keyframes mm-float {
+  50% {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+}
+@keyframes mm-drift {
+  33% {
+    transform: translate(40px, -30px) scale(1.08);
+  }
+  66% {
+    transform: translate(-30px, 20px) scale(0.95);
+  }
+}
+@keyframes mm-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes mm-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes mm-ring {
+  from {
+    stroke-dasharray: 0 1000;
+  }
+}
+@keyframes mm-shine {
+  to {
+    background-position: 200% center;
+  }
+}
+@keyframes mm-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes mm-wiggle {
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes mm-drawer {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes mm-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mm-tick {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes pan-toss {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  12% {
+    transform: rotate(-4deg) translateY(-10px);
+  }
+  24% {
+    transform: rotate(2deg) translateY(2px);
+  }
+  36% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+@keyframes pan-food {
+  0% {
+    transform: translate(0, 10px) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(var(--dx), var(--h)) rotate(200deg);
+  }
+  88% {
+    transform: translate(calc(var(--dx) * 0.15), 14px) rotate(380deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 14px) rotate(380deg);
+    opacity: 0;
+  }
+}
+@keyframes pan-flame {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.78);
+  }
+}
+@keyframes pan-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  40% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+@keyframes pan-sizzle {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-40deg);
+  }
+}
+
+@layer utilities {
+  .rise {
+    animation: mm-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .pop {
+    animation: mm-pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1.2) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .float {
+    animation: mm-float 5s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+  .blob {
+    animation: mm-drift 18s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+  .grow-x {
+    transform-origin: left;
+    animation: mm-grow-x 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .grow-y {
+    transform-origin: bottom;
+    animation: mm-grow-y 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .ring-draw {
+    animation: mm-ring 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .shine {
+    background-size: 200% auto;
+    animation: mm-shine 6s linear infinite;
+  }
+  .page-enter {
+    animation: mm-fade 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .stagger > * {
+    animation: mm-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .stagger > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .stagger > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .stagger > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+  .stagger > :nth-child(5) {
+    animation-delay: 280ms;
+  }
+  .stagger > :nth-child(n + 6) {
+    animation-delay: 350ms;
+  }
+  .lift {
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+  }
+  .wiggle-hover:hover {
+    animation: mm-wiggle 0.5s ease;
+  }
+  .pan-cooking .pan-body {
+    transform-box: fill-box;
+    transform-origin: 70% 100%;
+    animation: pan-toss 2.4s ease-in-out infinite;
+  }
+  .pan-cooking .pan-food {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: pan-food 2.4s cubic-bezier(0.3, 0.1, 0.4, 1) infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .pan-cooking .pan-flame {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: pan-flame 0.5s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .pan-cooking .pan-steam {
+    animation: pan-steam 2.6s ease-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .pan-cooking .pan-sizzle {
+    animation: pan-sizzle 0.3s ease-in-out infinite;
+  }
+  .pan-food {
+    opacity: 0;
+  }
+  .slot-in {
+    animation: slot-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
+  }
+  .nav-pill {
+    transition: transform 0.45s cubic-bezier(0.3, 1.35, 0.5, 1);
+  }
+  .drawer-in {
+    animation: mm-drawer 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .drawer-fade {
+    animation: mm-fade-in 0.3s ease both;
+  }
+  .tick {
+    animation: mm-tick 1s steps(1) infinite;
+  }
+  /* Las piezas con data-reveal esperan a verse en pantalla para animarse. */
+  [data-reveal]:not(.is-in),
+  [data-reveal]:not(.is-in) * {
+    animation-play-state: paused !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-spin,
+  .rise,
+  .pop,
+  .float,
+  .blob,
+  .grow-x,
+  .grow-y,
+  .ring-draw,
+  .shine,
+  .page-enter,
+  .pan-cooking .pan-body,
+  .pan-cooking .pan-food,
+  .pan-cooking .pan-flame,
+  .pan-cooking .pan-steam,
+  .pan-cooking .pan-sizzle,
+  .slot-in,
+  .drawer-in,
+  .drawer-fade,
+  .tick,
+  .stagger > *,
+  .wiggle-hover:hover {
+    animation: none !important;
+  }
+  .lift:hover {
+    transform: none;
+  }
+  .nav-pill {
+    transition: none;
+  }
+}
