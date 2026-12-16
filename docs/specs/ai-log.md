@@ -163,3 +163,12 @@ Bitácora del trabajo con IA en MealMate. Cada entrada registra qué agente trab
 - **Resultado:** cada una de las 23 recetas tiene su propio dibujo vista desde arriba con los alimentos reales (arroz con granos, lentejas, frijoles, tajadas de maduro, huevo frito, tortillas de maíz, pasta con salsa, ensaladas) y el sancocho, la sopa y la avena se sirven en tazón. Los detalles salen de un generador con semilla, así cada plato se ve siempre igual.
 - **Decisión humana:** la directora pidió el cambio después de revisar la app.
 - **Evidencia:** commit `feat(web)` del 2026-12-13 en la rama `agent/backend-dev/10-api-scraper`
+
+## 2026-12-13 · Nueva experiencia mientras se genera el plan
+
+- **Agente / modelo:** Frontend Dev · Claude Opus 5.5 (Claude Code)
+- **Fase:** Desarrollo (UX)
+- **Objetivo:** pedido de la directora: la olla no se veía bien y la pantalla tenía mucho espacio vacío a los lados.
+- **Resultado:** pantalla en dos columnas. A la izquierda, un sartén de cobre que saltea y lanza ingredientes, y la cuadrícula "Tu semana" que se llena de platos según el avance. A la derecha, el porcentaje, los pasos con su estado y datos de cómo decide MealMate (reglas BR-01, BR-05, BR-09, BR-10 y BR-12). Las animaciones se apagan con movimiento reducido.
+- **Decisión humana:** la directora pidió el cambio después de revisar la app.
+- **Evidencia:** PR de `agent/frontend-dev/10-experiencia-generando` hacia `dev`

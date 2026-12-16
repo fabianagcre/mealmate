@@ -170,6 +170,75 @@
   }
 }
 
+@keyframes pan-toss {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  12% {
+    transform: rotate(-4deg) translateY(-10px);
+  }
+  24% {
+    transform: rotate(2deg) translateY(2px);
+  }
+  36% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+@keyframes pan-food {
+  0% {
+    transform: translate(0, 10px) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(var(--dx), var(--h)) rotate(200deg);
+  }
+  88% {
+    transform: translate(calc(var(--dx) * 0.15), 14px) rotate(380deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 14px) rotate(380deg);
+    opacity: 0;
+  }
+}
+@keyframes pan-flame {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.78);
+  }
+}
+@keyframes pan-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  40% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+@keyframes pan-sizzle {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-40deg);
+  }
+}
+
 @layer utilities {
   .rise {
     animation: mm-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -238,6 +307,37 @@
   .wiggle-hover:hover {
     animation: mm-wiggle 0.5s ease;
   }
+  .pan-cooking .pan-body {
+    transform-box: fill-box;
+    transform-origin: 70% 100%;
+    animation: pan-toss 2.4s ease-in-out infinite;
+  }
+  .pan-cooking .pan-food {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: pan-food 2.4s cubic-bezier(0.3, 0.1, 0.4, 1) infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .pan-cooking .pan-flame {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: pan-flame 0.5s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .pan-cooking .pan-steam {
+    animation: pan-steam 2.6s ease-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .pan-cooking .pan-sizzle {
+    animation: pan-sizzle 0.3s ease-in-out infinite;
+  }
+  .pan-food {
+    opacity: 0;
+  }
+  .slot-in {
+    animation: slot-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
+  }
   .nav-pill {
     transition: transform 0.45s cubic-bezier(0.3, 1.35, 0.5, 1);
   }
@@ -268,6 +368,12 @@
   .ring-draw,
   .shine,
   .page-enter,
+  .pan-cooking .pan-body,
+  .pan-cooking .pan-food,
+  .pan-cooking .pan-flame,
+  .pan-cooking .pan-steam,
+  .pan-cooking .pan-sizzle,
+  .slot-in,
   .drawer-in,
   .drawer-fade,
   .tick,
